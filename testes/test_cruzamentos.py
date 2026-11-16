@@ -69,6 +69,10 @@ def test_isentos():
     assert r["admissao_por_ano"]["2021"] == 153 and r["admissao_por_ano"]["2022"] == 59 and r["admissao_por_ano"]["2023"] == 85
     assert r["maiores_lotes_por_dia"][1] == {"dia": "2021-02-15", "n": 124}
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 83, "so_contrato_pagante": 67, "titulo_isento_na_base": 41}
+    fl = r["fluxo_2025_2026"]
+    assert [fl["participacao"][a]["isentos"] for a in ("2024", "2025", "2026")] == [3305, 2996, 3365]
+    assert (fl["entraram"], fl["sairam"], fl["isentos_2026_ja_isentos_em_2025"]) == (420, 53, 2945)
+    assert fl["entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["entraram_por_origem"]["fora_de_2024_e_2025"] == 161
 
 
 def test_dados_sem_contagem_abaixo_de_cinco():
@@ -77,5 +81,15 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, dict): return sum(pequenos(v) for v in o.values())
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
-    for nome in ("cruzamentos.json", "isentos.json"):
+    for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
+
+
+def test_comparacao_das_tres_listas():
+    import comparacao
+    r = comparacao.main()
+    sem = lambda ano, f: r[ano]["por_faixa"][f]["sem_contrato"]
+    assert (sem("2024", "C"), sem("2024", "P"), sem("2024", "I")) == (162, 60, 29) and r["2024"]["por_faixa"]["C"]["aptos"] == 7341
+    assert (sem("2025", "C"), sem("2025", "P"), sem("2025", "I")) == (0, 0, 0) and r["2025"]["sem_contrato"] == 1
+    assert [r["2025"]["por_faixa"][f]["aptos"] for f in "CPI"] == [2084, 1082, 2996]
+    assert (sem("2026", "C"), sem("2026", "P"), sem("2026", "I")) == (496, 102, 83) and r["2026"]["sem_contrato"] == 681

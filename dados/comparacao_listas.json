@@ -1,0 +1,56 @@
+{
+ "2024": {
+  "total": 13535,
+  "sem_contrato": 251,
+  "por_faixa": {
+   "C": {
+    "aptos": 7341,
+    "sem_contrato": 162
+   },
+   "P": {
+    "aptos": 2889,
+    "sem_contrato": 60
+   },
+   "I": {
+    "aptos": 3305,
+    "sem_contrato": 29
+   }
+  }
+ },
+ "2025": {
+  "total": 6163,
+  "sem_contrato": "menos de 5",
+  "por_faixa": {
+   "C": {
+    "aptos": 2084,
+    "sem_contrato": 0
+   },
+   "P": {
+    "aptos": 1082,
+    "sem_contrato": 0
+   },
+   "I": {
+    "aptos": 2996,
+    "sem_contrato": 0
+   }
+  }
+ },
+ "2026": {
+  "total": 6778,
+  "sem_contrato": 681,
+  "por_faixa": {
+   "C": {
+    "aptos": 2180,
+    "sem_contrato": 496
+   },
+   "P": {
+    "aptos": 1233,
+    "sem_contrato": 102
+   },
+   "I": {
+    "aptos": 3365,
+    "sem_contrato": 83
+   }
+  }
+ }
+}

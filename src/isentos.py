@@ -14,7 +14,7 @@ def categoria(s: str) -> str | None:
 
 
 def main() -> dict:
-    cad, l26, base = c.caderno_2024(), c.listagem_2026(), c.base_contratos()
+    cad, l25, l26, base = c.caderno_2024(), c.lista_2025(), c.listagem_2026(), c.base_contratos()
     i24 = [r for r in cad if r["faixa"] == "I"]
     i26 = [r for r in l26 if r["faixa"] == "I"]
     n_i24 = {r["nome"] for r in i24}
@@ -33,9 +33,36 @@ def main() -> dict:
     novos = [r for r in i26 if r["nome"] not in n_i24]
     antigos = [r for r in i26 if r["nome"] in n_i24]
     cls = collections.Counter((classe(r), categoria(r["cat"])) for r in novos)
+    s26_ = {r["nome"] for r in i26}
     sem_titulo = [r for r in novos if classe(r) != "titulo_isento_na_base"]
     s26 = {r["nome"] for r in i26}
+    # fluxo 2025 -> 2026: a lista de 2025 não traz categoria; a faixa vem do caderno de 2024 e, na falta, da base
+    kn = collections.defaultdict(list)
+    for r in cad: kn[r["nome"]].append(r)
+
+    def faixa25(nome):
+        if nome in kn: return min(kn[nome], key=lambda k: k["urna"])["faixa"]
+        v = [x for x in por_nome.get(nome, []) if x["faixa"]]
+        return (([x for x in v if x["ativo"]] or v)[0]["faixa"]) if v else "sem"
+    f25 = {r["nome"]: faixa25(r["nome"]) for r in l25}
+    i25 = {n for n, f in f25.items() if f == "I"}
+
+    def origem(r) -> str:
+        n = r["nome"]
+        if n in f25: return "lista_2025_como_pagante"
+        if n in n_i24: return "isento_2024_fora_de_2025"
+        if n in kn: return "pagante_2024_fora_de_2025"
+        return "fora_de_2024_e_2025"
+    entraram = [r for r in i26 if r["nome"] not in i25]
+    part = lambda rs, ano: dict(aptos=len(rs), isentos=sum(1 for f in rs if f == "I"))
+    fluxo = dict(
+        participacao={"2024": part([r["faixa"] for r in cad], 2024), "2025": part([faixa25(r["nome"]) for r in l25], 2025), "2026": part([r["faixa"] for r in l26], 2026)},
+        isentos_2026_ja_isentos_em_2025=len(i26) - len(entraram),
+        entraram=len(entraram), entraram_por_origem=dict(collections.Counter(origem(r) for r in entraram)),
+        sairam=len(i25 - s26_),
+    )
     out = dict(
+        fluxo_2025_2026=fluxo,
         categorias_2024=dict(collections.Counter(categoria(r["cat"]) for r in i24)),
         categorias_2026=dict(collections.Counter(categoria(r["cat"]) for r in i26)),
         admissao_por_ano={str(a): sum(adm[(a, k)] for _, k in CATS) for a in sorted({a for a, _ in adm}) if a >= 2009},
@@ -56,4 +83,4 @@ def main() -> dict:
 
 if __name__ == "__main__":
     r = main()
-    print({k: r[k] for k in ("nomes_novos_2026", "sem_titulo_isento_na_base", "sem_titulo_com_vizinho_aproximado", "controle_vizinho", "isentos_2024_fora_de_2026", "cobertura_base")})
+    print(r["fluxo_2025_2026"]); print({k: r[k] for k in ("nomes_novos_2026", "sem_titulo_isento_na_base", "sem_titulo_com_vizinho_aproximado", "controle_vizinho", "isentos_2024_fora_de_2026", "cobertura_base")})

@@ -19,3 +19,37 @@
 - `carregar.mascarar` troca contagem de pessoas entre 1 e 4 por "menos de 5" ao gravar `dados/cruzamentos.json` e `dados/isentos.json`. A carga inicial tinha 27 células assim.
 - `dados/isentos.json` passa a trazer admissões por ano só no total, e os lotes de categoria a partir de 25.
 - Teste novo: `test_dados_sem_contagem_abaixo_de_cinco`.
+
+## 2026-11-16 · painel e pedidos
+
+- Painel: Isentos na aba Tese (A26 a A29), dez pedidos revistos, afirmações A26 a A30 na aba Verificação.
+- `docs/pedidos.md`: resumo dos dez pedidos e o que mudou.
+
+## 2026-11-16 · dossiê do candidato
+
+- `dossie/`: fonte dos 13 slides do dossiê (fundo claro), com os números de A01 a A30. Substitui o PDF de 13/11, que usava o excesso de 196 votantes (A20) e a projeção antiga.
+
+## 2026-11-16 · foco na gestão atual
+
+- `src/comparacao.py` e `dados/comparacao_listas.json`: aptos sem contrato na base de 29/11/2025 nas listas de 2024, 2025 e 2026 (A31).
+- A32: trecho do parecer (item 4) com as 6.028 faturas; A33: datas da Imply e da BaladApp.
+- `docs/auditoria.md`: pedidos à Imply e à BaladApp e doze testes.
+- Painel e dossiê: sai o contraponto sobre quem conduziu 2025; o voto em separado passa a ser tratado como canal aberto em 2026.
+
+## 2026-11-16 · origem do contrato com a BaladApp
+
+- A34: o contrato é de 26/11/2025, da gestão anterior. Painel, dossiê e roteiro deixam de tratar a troca de sistema como ato da gestão atual; o alvo é a operação de 2026.
+
+## 2026-11-16 · números sob tarja no parecer
+
+- O PDF do parecer de 19/10/2026 foi publicado com os números de faturas e de pagamentos antecipados sob tarja preta. Os valores que usávamos (A16, A17, A32) vieram da camada de texto do arquivo, que a tarja não removeu.
+- A16, A17 e A32 passam a `rebaixada`: não são dado divulgado. Saem do dossiê e do documento de pedidos; no painel ficam marcados como uso interno.
+- Pedido 8 passa a pedir o parecer sem as tarjas.
+- Dossiê: sai a assinatura e entra o preto como segunda cor.
+
+## 2026-11-16 · tarja atestada, Ata de 2025 e revisão dos pedidos
+
+- A16, A17 e A32 voltam a confirmadas. No PDF do parecer cada tarja numérica cobre um único número na camada de texto, e os números à vista fecham com os cobertos. Uso interno; nenhum pedido os cita.
+- A35: resultado oficial da Ata de Proclamação. O total passa de 1.685 (soma por urna) para 1.683 cédulas.
+- A36 a A38: participação dos Isentos (24,4%, 48,6%, 49,6%) e fluxo 2025 para 2026 em `src/isentos.py`. A30 passa de não verificada a estimativa.
+- A39 e `docs/pedidos.md`: pedidos revistos, de dez para nove, com a forma usada pela Comissão em 2025.

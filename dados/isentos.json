@@ -1,4 +1,29 @@
 {
+ "fluxo_2025_2026": {
+  "participacao": {
+   "2024": {
+    "aptos": 13535,
+    "isentos": 3305
+   },
+   "2025": {
+    "aptos": 6163,
+    "isentos": 2996
+   },
+   "2026": {
+    "aptos": 6778,
+    "isentos": 3365
+   }
+  },
+  "isentos_2026_ja_isentos_em_2025": 2945,
+  "entraram": 420,
+  "entraram_por_origem": {
+   "isento_2024_fora_de_2025": 235,
+   "fora_de_2024_e_2025": 161,
+   "lista_2025_como_pagante": 16,
+   "pagante_2024_fora_de_2025": 8
+  },
+  "sairam": 53
+ },
  "categorias_2024": {
   "Remido": 1654,
   "Benemérito": 162,
