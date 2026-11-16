@@ -13,8 +13,8 @@ Texto completo dos pedidos no documento do Igor; aqui ficam a lógica e os teste
 | Transição Imply para BaladApp | 13/01/2026 | Portaria 002/2026-CE |
 | Último pagamento na Imply | 20/01/2026, 6h30 | parecer de 19/10/2026, item 2 |
 | Exportação da Imply entregue ao clube | 05/02/2026 | parecer, item 1 |
-| Contratos criados no BaladApp; 6.028 faturas de regularização | 17/03/2026 | parecer, itens 2 e 4 |
-| Posição das faturas: 1.750 pagas, 1.478 em aberto, 1.737 anuladas | 14/10/2026 | parecer, item 4 (A32) |
+| Contratos criados no BaladApp; faturas de regularização emitidas | 17/03/2026 | parecer, itens 2 e 4 |
+| Posição das faturas: números sob tarja no PDF publicado | 14/10/2026 | parecer, item 4 (A32, rebaixada) |
 
 O alvo é a operação de 2026 (quem entrou na lista, quem pagou, quem vota em separado), não a escolha do fornecedor.
 O que está no sistema novo e não está na Imply nasceu depois da posse.
@@ -31,7 +31,7 @@ O que está no sistema novo e não está na Imply nasceu depois da posse.
 | I6 | Imply | Disponibilidade de entregar a base nominal mascarada à Comissão, ao auditor ou ao juízo |
 | B1 | BaladApp, pela Comissão | Data de criação e origem de cada cadastro e contrato |
 | B2 | BaladApp, pela Comissão | Trilha de alteração de admissão, categoria, situação e marca de apto |
-| B3 | BaladApp, pela Comissão | As 6.028 faturas com histórico; das anuladas, usuário, data, hora e motivo |
+| B3 | BaladApp, pela Comissão | As faturas de regularização com histórico; das anuladas, usuário, data, hora e motivo |
 | B4 | BaladApp, pela Comissão | Pagamentos com identificador, meio, NSU ou Pix, pagador mascarado, maquininha ou IP, operador |
 | B5 | BaladApp, pela Comissão | Baixas manuais com usuário, data, valor e documento de suporte |
 | B6 | BaladApp, pela Comissão | Regra de aptidão aplicada a cada apto: admissão e nove competências |
@@ -51,7 +51,7 @@ Cada teste roda sobre todos os registros e devolve contagem, sem nome. Limiares 
 | T6 | Concentração por meio | Quitações em sequência na mesma maquininha ou IP, em 30 minutos | Distribuição igual à dos outros meses |
 | T7 | Baixa sem dinheiro | Baixa sem NSU nem Pix; espécie acima do padrão | Crédito de mesmo valor e data no extrato |
 | T8 | Anulações | Fatura anulada depois de 30/06 de titular apto; anulação em lote | Duplicidade, com a substituta paga |
-| T9 | Fecho das 6.028 | Faturas fora das três posições do parecer | As 1.063 classificadas |
+| T9 | Fecho das faturas | Faturas fora das três posições do parecer | Todas classificadas, com o parecer sem tarja |
 | T10 | Entradas tardias | Nome que entra depois de 27/11 sem motivo | Comprovante datado até o prazo |
 | T11 | Voto e atendimento em separado | Voto de quem não consta em nenhuma versão da lista | Envelope ligado a matrícula apta |
 | T12 | Títulos isentos | Titular novo sem processo de transferência | Processo com parecer e data |

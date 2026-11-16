@@ -39,3 +39,10 @@
 ## 2026-11-16 · origem do contrato com a BaladApp
 
 - A34: o contrato é de 26/11/2025, da gestão anterior. Painel, dossiê e roteiro deixam de tratar a troca de sistema como ato da gestão atual; o alvo é a operação de 2026.
+
+## 2026-11-16 · números sob tarja no parecer
+
+- O PDF do parecer de 19/10/2026 foi publicado com os números de faturas e de pagamentos antecipados sob tarja preta. Os valores que usávamos (A16, A17, A32) vieram da camada de texto do arquivo, que a tarja não removeu.
+- A16, A17 e A32 passam a `rebaixada`: não são dado divulgado. Saem do dossiê e do documento de pedidos; no painel ficam marcados como uso interno.
+- Pedido 8 passa a pedir o parecer sem as tarjas.
+- Dossiê: sai a assinatura e entra o preto como segunda cor.
