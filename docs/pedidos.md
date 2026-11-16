@@ -21,7 +21,7 @@ O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. A
 | 3 dias úteis depois | Fim do prazo pedido. Sem resposta, reiterar no mesmo processo |
 | Ao receber os dados | Contar cada grupo e protocolar o pedido 8, de auditoria, citando o que chegou |
 | 27/11 | Lista oficial dos aptos. Contar os grupos A e C pelas colunas do pedido 1 |
-| Antes da portaria dos mesários | Cobrar a decisão do pedido 6. Essa portaria saiu em 06/12 em 2024 e em 09/12 em 2025 |
+| Antes de 27/11 | Cobrar a decisão do pedido 6. A Portaria 003/2026-CE, de 09/11, já nomeou os mesários das 18 seções |
 | Até 10/12 | Protocolar o pedido 9 |
 | 10/12 | Vencimento da mensalidade de novembro |
 | 11/12 | Conferência final dos pagamentos; quantitativo do pedido 7 |
@@ -102,7 +102,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
 
 ## Etapa 2 · Segregar e restringir
 
-Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções de 2026 estão no art. 13 da Portaria 047; a mudança tem de sair antes da portaria dos mesários, que em 2024 saiu em 06/12 e em 2025 em 09/12.
+Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções de 2026 estão no art. 13 da Portaria 047; a Portaria 003/2026-CE, de 09/11, já nomeou os mesários, e a mudança depende de complemento às duas.
 
 ### Pedido 6. Urna própria para cada grupo de risco
 
@@ -111,7 +111,7 @@ Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções 
 - Fundamento: Seções da [Portaria 061/2024](https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf) e da [Portaria 002/2025-CD](https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf); [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia, como a Comissão fez com julgados do TSE em 2025.
 - Objeto: Seções próprias para os sócios de aptidão controvertida, com apuração separada.
 - Requer:
-  1. Que o art. 13 da Portaria 047/2026 seja complementado para criar urna própria para: sócio cujo plano atual começou depois de 12/12/2024; sócio apto só por força da Portaria 002/2026-CE; titular de título isento cadastrado ou transferido desde 19/12/2025; sócio com a mensalidade de novembro quitada por terceiro; e sócio incluído depois da lista de 27/11.
+  1. Que o art. 13 da Portaria 047/2026 e a Portaria 003/2026-CE sejam complementados para criar urna própria para: sócio cujo plano atual começou depois de 12/12/2024; sócio apto só por força da Portaria 002/2026-CE; titular de título isento cadastrado ou transferido desde 19/12/2025; sócio com a mensalidade de novembro quitada por terceiro; e sócio incluído depois da lista de 27/11.
   2. Apuração e boletim próprios de cada uma dessas urnas.
   3. Cédulas dessas urnas guardadas em invólucro lacrado até o julgamento de eventual impugnação.
   4. Fiscal de cada chapa em cada uma delas.

@@ -94,3 +94,11 @@
 - Dossiê: o slide do voto em separado passa a tratar só de Contribuintes.
 - Documento geral: "portaria das seções" corrigido para o art. 13 da Portaria 047 e a portaria dos mesários.
 - Drive: pasta da eleição em cinco subpastas, com índice; dossiê em PDF; a Decisão 001/2024 passa a ser citada por cópia sem o carimbo da assinatura digital, aberta por link.
+
+## 2026-11-16 · página Eleições 2026 e lembretes
+
+- Achada a página de 2026 do clube, com 17 documentos. Corrigido: o painel dizia que não havia documento de 2026 publicado.
+- A portaria dos mesários de 2026 já saiu (Portaria 003/2026-CE, 09/11). O pedido 6 passa a pedir o complemento dela e do art. 13 da Portaria 047; a cobrança deixa de ter a portaria como prazo.
+- Em 2026 a oposição é a Chapa 20 e a situação, a Chapa 10. Nos dados de 2025 os números são os daquela eleição.
+- Lembretes refeitos: saem agência, PDF da listagem, conferência do CSV e data da Portaria 047; entram consulta de aptidão, Decisão 004, relatórios mensais e antecipação.
+
