@@ -93,3 +93,4 @@
 - A50: voto de Contribuinte na lista e na urna 9. A Chapa 20 fez 59% dentro e fora da lista; o ganho foi de volume (251 votos, contra 14 em 2024).
 - Dossiê: o slide do voto em separado passa a tratar só de Contribuintes.
 - Documento geral: "portaria das seções" corrigido para o art. 13 da Portaria 047 e a portaria dos mesários.
+- Drive: pasta da eleição em cinco subpastas, com índice; dossiê em PDF; a Decisão 001/2024 passa a ser citada por cópia sem o carimbo da assinatura digital, aberta por link.

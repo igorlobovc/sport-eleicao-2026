@@ -49,7 +49,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
 
 - Grupos: A, C
 - Lógica: A listagem provisória só traz nome e categoria. Com data de admissão, início do plano e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 895 Contribuintes que não estavam em 2024 nem em 2025.
-- Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/14w6e8dlZiHvjsbjCEhm6c1nEZSYu9XXG/view) da Comissão.
+- Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/1J-ESFm0jdaKko08rA-g80BRphkaaq8Ms/view) da Comissão.
 - Objeto: Lista de sócios aptos em planilha, com a regra de aptidão de cada sócio.
 - Requer:
   1. A lista oficial de 27/11 em planilha, com matrícula, CPF mascarado, categoria, data de admissão no clube, data de início do plano atual e urna.
@@ -136,7 +136,7 @@ Só entra depois que a Comissão entregar o que foi pedido na etapa 1. O pedido 
 
 - Grupos: todos
 - Lógica: Só entra com os dados na mão: sem a lista em planilha e sem os retratos, o auditor não tem o que testar. Aplica os seis testes do Anexo B e fecha a contagem de cada grupo.
-- Fundamento: [Decisão 001/2024](https://drive.google.com/file/d/14w6e8dlZiHvjsbjCEhm6c1nEZSYu9XXG/view) da Comissão; dados entregues em resposta aos pedidos da etapa 1.
+- Fundamento: [Decisão 001/2024](https://drive.google.com/file/d/1J-ESFm0jdaKko08rA-g80BRphkaaq8Ms/view) da Comissão; dados entregues em resposta aos pedidos da etapa 1.
 - Objeto: Credenciamento de auditoria técnica externa, custeada pelo requerente.
 - Requer:
   1. Credenciar o auditor indicado pelo requerente.
