@@ -73,3 +73,9 @@
 - `docs/pedidos.md`: oito pedidos em cronologia. Etapa 1, dados (1 a 5); etapa 2, auditoria externa, só depois de recebidos os dados (6); etapa 3, dia da eleição (7 e 8). Cada pedido com lógica, fundamento e modelo.
 - Sai dos pedidos e dos lembretes o registro nominal de quem votou em cada urna nas eleições passadas.
 - O texto passa a morar no Google Doc "Sport 2026: pedidos em três etapas".
+
+## 2026-11-16 · premissa nova: isolar o voto fabricado
+
+- `docs/pedidos.md`: nove pedidos em quatro etapas (escrutinar, segregar e restringir, provar, impugnar), em torno de quatro grupos de risco: sem 24 meses, novos isentos, regularizados depois do prazo pela Portaria 002 e novembro pago por terceiro.
+- Entram a urna própria para cada grupo (pedido 6) e a restrição ao pagamento de novembro por CPF diferente do titular ou por CNPJ, com quantitativo se a Comissão admitir (pedido 7).
+- A auditoria externa continua condicionada à entrega dos dados (pedido 8).

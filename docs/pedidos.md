@@ -1,28 +1,41 @@
-# Pedidos em três etapas
+# Pedidos para isolar o voto fabricado
 
-Versão de 16/11/2026, 17h40. Mesma versão na aba Pedidos do painel e no [Google Doc](https://docs.google.com/document/d/1koPdWgL-rz2OXEAqEKYzL4HwArC3D4YMFlek4a7xhe0/edit). Primeiro os dados, depois a auditoria: a auditoria externa só é pedida quando a Comissão atual entregar as listas e os registros da etapa 1.
+Versão de 16/11/2026, 18h. Mesma versão na aba Pedidos do painel e no [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit).
+
+O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. Antes da eleição: identificar os grupos de risco, provar o volume e pôr cada grupo em urna própria. Quem quiser mobilizar esse voto terá de fazê-lo à vista, numa urna que se impugna inteira.
+
+## Grupos de risco
+
+| Grupo | Quem é | Critério objetivo | O que já está medido |
+|---|---|---|---|
+| A | Sem 24 meses de casa | Admissão ou início do plano atual depois de 12/12/2024 | 895 Contribuintes da listagem não estão no caderno de 2024 nem na lista de 2025; 489 deles não têm contrato na base de 29/11/2025 |
+| B | Novos isentos | Título isento cadastrado ou transferido desde 19/12/2025 | 150 titulares de 2026 não tinham título isento na base de 29/11/2025 |
+| C | Regularizados depois do prazo | Apto pela regra da Portaria 002/2026-CE | O parecer traz 207, sob tarja: uso interno, até a Comissão entregar o documento inteiro |
+| D | Novembro pago por terceiro | Mensalidade de novembro quitada por CPF diferente do titular ou por CNPJ | Sem medida: nenhuma base mostra quem pagou |
 
 ## Cronologia
 
 | Quando | Passo |
 |---|---|
-| Já | Protocolar os pedidos 1 a 5, um por petição |
+| Já | Protocolar os pedidos 1 a 7, um por petição |
 | 3 dias úteis depois | Fim do prazo pedido. Sem resposta, reiterar no mesmo processo |
-| Ao receber os dados | Protocolar o pedido 6, de auditoria, citando o que chegou |
-| 27/11 | Lista oficial dos aptos. Conferir contra os pedidos 1 e 4 |
-| Até 10/12 | Protocolar os pedidos 7 e 8 |
+| Ao receber os dados | Contar cada grupo e protocolar o pedido 8, de auditoria, citando o que chegou |
+| 27/11 | Lista oficial dos aptos. Contar os grupos A e C pelas colunas do pedido 1 |
+| Antes da portaria das seções | Cobrar a decisão do pedido 6. A portaria saiu em 06/12 em 2024 e em 09/12 em 2025 |
+| Até 10/12 | Protocolar o pedido 9 |
 | 10/12 | Vencimento da mensalidade de novembro |
-| 11/12 | Conferência final dos pagamentos, com o auditor |
-| 12/12 | Eleição, das 8h às 18h. Lista atualizada chega às mesas antes das 8h |
+| 11/12 | Conferência final dos pagamentos; quantitativo do pedido 7 |
+| 12/12 | Eleição, das 8h às 18h. Fiscal em cada urna própria; impugnação por urna |
 
-## Etapa 1 · Dados
+## Etapa 1 · Escrutinar
 
-Protocolar agora, uma petição por pedido. Resposta pedida em 3 dias úteis.
+Dados para identificar e contar cada grupo. Protocolar agora, uma petição por pedido, com resposta pedida em 3 dias úteis.
 
-### Pedido 1. Lista oficial em planilha, com a origem da aptidão
+### Pedido 1. Lista oficial em planilha, com admissão, início do plano e regra de aptidão
 
-- Lógica: A listagem provisória só traz nome e categoria. Sem data de admissão e sem a regra que tornou cada sócio apto, não se separa sócio antigo de sócio novo. É o dado que confere os 496 Contribuintes sem contrato na base de 29/11/2025.
-- Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf); [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/14w6e8dlZiHvjsbjCEhm6c1nEZSYu9XXG/view) da Comissão.
+- Grupos: A, C
+- Lógica: A listagem provisória só traz nome e categoria. Com data de admissão, início do plano e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 895 Contribuintes que não estavam em 2024 nem em 2025.
+- Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/14w6e8dlZiHvjsbjCEhm6c1nEZSYu9XXG/view) da Comissão.
 - Objeto: Lista de sócios aptos em planilha, com a regra de aptidão de cada sócio.
 - Requer:
   1. A lista oficial de 27/11 em planilha, com matrícula, CPF mascarado, categoria, data de admissão no clube, data de início do plano atual e urna.
@@ -31,37 +44,19 @@ Protocolar agora, uma petição por pedido. Resposta pedida em 3 dias úteis.
 
 ### Pedido 2. Portaria 002 na íntegra e o seu alcance
 
-- Lógica: O parecer que embasa a Portaria saiu com os números cobertos. Com o documento inteiro na mão, os números passam a poder ser citados. Nenhum pedido os cita antes disso.
+- Grupos: C
+- Lógica: Define o grupo C. O parecer saiu com os números cobertos; com o documento inteiro, o número de regularizados depois do prazo passa a poder ser citado.
 - Fundamento: [Portaria 002/2026-CE](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-002.2026-CE-Competencias-de-Janeiro-Fevereiro-Marco-26-transicao-de-gestao-de-socios.pdf), art. 1º, que faz do [parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) parte integrante do ato; Estatuto, art. 107, §2º, e art. 65, §2º.
 - Objeto: Íntegra do Anexo I da Portaria 002/2026-CE e alcance do ato.
 - Requer:
   1. O Anexo I sem as tarjas.
-  2. O número de sócios alcançados pela Portaria, por categoria.
+  2. O número de sócios que só estão aptos por força da Portaria, por categoria.
   3. Relação, sem nome, das faturas de regularização de 17/03/2026 que foram anuladas, com data, usuário, motivo e categoria.
 
-### Pedido 3. Preservação dos registros do sistema
+### Pedido 3. Títulos isentos com titular novo desde 19/12/2025
 
-- Lógica: Sem ordem de guarda, o que se pedir depois pode não existir mais. Não depende da resposta aos outros pedidos.
-- Fundamento: [Parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) anexo à Portaria 002, item 6; troca de sistema em 13/01/2026 ([nota do clube](https://sportrecife.com.br/o-clube/nota-oficial-aos-socios-e-torcedores-do-sport/)).
-- Objeto: Guarda dos registros do sistema de sócios até o fim dos recursos da eleição.
-- Requer:
-  1. Ordem escrita ao clube, à BaladApp e à Imply para preservar toda alteração de cadastro, categoria e situação de apto desde 13/01/2026.
-  2. Preservar cada fatura anulada, com usuário, data e motivo.
-  3. Preservar, de cada pagamento, o meio, o NSU ou identificador Pix, a maquininha, a data e a hora.
-
-### Pedido 4. Ordem à ticketeira: retratos e janelas
-
-- Lógica: Compara três momentos: os aptos de 2025, a última posição da Imply e a primeira da BaladApp. Tem de explicar 1.167 Contribuintes de 2025 fora da listagem e 895 de agora que não estavam em 2024 nem em 2025.
-- Fundamento: Estatuto, arts. 107 e 110; [parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) anexo à Portaria 002, itens 1, 2 e 6.
-- Objeto: Entrega, pelas empresas que operam ou operaram o sistema de sócios, dos retratos e das janelas do Anexo A.
-- Requer:
-  1. Que a Comissão determine à Imply e à BaladApp a entrega dos itens T1 a T7 do Anexo A.
-  2. Totais ao requerente, por categoria e por dia.
-  3. Base nominal guardada para o auditor que vier a ser credenciado.
-
-### Pedido 5. Títulos isentos com titular novo desde 19/12/2025
-
-- Lógica: 150 titulares de título isento de 2026 não tinham esse título na base de 29/11/2025. O recorte é a posse da gestão atual; não toca em Isento antigo.
+- Grupos: B
+- Lógica: Define o grupo B. O recorte é a posse da gestão atual; não toca em Isento antigo.
 - Fundamento: Estatuto, arts. 10, 19 e 34, §§3º e 4º.
 - Objeto: Movimentação de títulos isentos desde 19/12/2025.
 - Requer:
@@ -69,13 +64,64 @@ Protocolar agora, uma petição por pedido. Resposta pedida em 3 dias úteis.
   2. O parecer jurídico de cada transferência.
   3. As atas do Conselho Deliberativo que concederam título de Benemérito no período.
 
-## Etapa 2 · Auditoria
+### Pedido 4. Ordem à ticketeira: retratos e janelas
+
+- Grupos: A, D
+- Lógica: Compara os aptos de 2025, a última posição da Imply e a primeira da BaladApp, e conta pagamento por terceiro. É o que prova entrada em massa: cadastros criados e quitações concentradas por dia.
+- Fundamento: Estatuto, arts. 107 e 110; [parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) anexo à Portaria 002, itens 1, 2 e 6.
+- Objeto: Entrega, pelas empresas que operam ou operaram o sistema de sócios, dos retratos e das janelas do Anexo A.
+- Requer:
+  1. Que a Comissão determine à Imply e à BaladApp a entrega dos itens T1 a T7 do Anexo A.
+  2. Totais ao requerente, por categoria e por dia.
+  3. Base nominal guardada para o auditor que vier a ser credenciado.
+
+### Pedido 5. Preservação dos registros do sistema
+
+- Grupos: todos
+- Lógica: Sem ordem de guarda, a prova pode não existir quando for pedida. Não depende da resposta aos outros pedidos.
+- Fundamento: [Parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) anexo à Portaria 002, item 6; troca de sistema em 13/01/2026 ([nota do clube](https://sportrecife.com.br/o-clube/nota-oficial-aos-socios-e-torcedores-do-sport/)).
+- Objeto: Guarda dos registros do sistema de sócios até o fim dos recursos da eleição.
+- Requer:
+  1. Ordem escrita ao clube, à BaladApp e à Imply para preservar toda alteração de cadastro, categoria e situação de apto desde 13/01/2026.
+  2. Preservar cada fatura anulada, com usuário, data e motivo.
+  3. Preservar, de cada pagamento, o meio, o NSU ou identificador Pix, o CPF ou CNPJ do pagador, a maquininha, a data e a hora.
+
+## Etapa 2 · Segregar e restringir
+
+Não espera a etapa 1: a Comissão já tem o dado de cada grupo. Tem de estar decidido antes da portaria das seções, que em 2024 saiu em 06/12 e em 2025 em 09/12.
+
+### Pedido 6. Urna própria para cada grupo de risco
+
+- Grupos: A, B, C, D
+- Lógica: Misturado nas dezoito urnas, o voto fabricado some. Em urna própria, o volume aparece no boletim e a urna se impugna inteira. As seções já separam por categoria e já têm duas urnas de voto em separado.
+- Fundamento: Seções da [Portaria 061/2024](https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf) e da [Portaria 002/2025-CD](https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf); [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia, como a Comissão fez com julgados do TSE em 2025.
+- Objeto: Seções próprias para os sócios de aptidão controvertida, com apuração separada.
+- Requer:
+  1. Que a portaria das seções crie urna própria para: sócio cujo plano atual começou depois de 12/12/2024; sócio apto só por força da Portaria 002/2026-CE; titular de título isento cadastrado ou transferido desde 19/12/2025; sócio com a mensalidade de novembro quitada por terceiro; e sócio incluído depois da lista de 27/11.
+  2. Apuração e boletim próprios de cada uma dessas urnas.
+  3. Cédulas dessas urnas guardadas em invólucro lacrado até o julgamento de eventual impugnação.
+  4. Fiscal de cada chapa em cada uma delas.
+
+### Pedido 7. Mensalidade de novembro paga só pelo titular
+
+- Grupos: D
+- Lógica: A mensalidade de novembro vence em 10/12, dois dias antes do voto, e a regra de 2026 não repete a proibição de 2024. É a janela para quitar em lote. Se a Comissão não restringir, que conte e separe.
+- Fundamento: [Portaria 050/2024](https://sportrecife.com.br/wp-content/uploads/2024/11/Portaria-no-050.2024-PREXEC-calendario-e-normas-regulamentares-Eleicao-bienio-2025-2026-rev-14112024-assinado-final-1.pdf), arts. 4º e 7º, §1º, que dizia “terminantemente proibido”; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que não repete a regra; Estatuto, art. 107.
+- Objeto: Pagamento da mensalidade de novembro por terceiros.
+- Requer:
+  1. Que a mensalidade de novembro só conte para a aptidão quando paga pelo próprio titular, como em 2024.
+  2. Que o pagamento feito por CPF diferente do titular ou por CNPJ não habilite o voto.
+  3. Se a Comissão admitir esse pagamento: a entrega às chapas, em 11/12, do número de quitações por CPF diferente do titular e por CNPJ, por dia, e do número de pagadores que quitaram mais de três sócios.
+  4. Nesse caso, que esses sócios votem na urna própria do pedido 6.
+
+## Etapa 3 · Provar
 
 Só entra depois que a Comissão entregar o que foi pedido na etapa 1. O pedido cita os dados recebidos.
 
-### Pedido 6. Auditoria externa credenciada, paga pela chapa
+### Pedido 8. Auditoria externa credenciada, paga pela chapa
 
-- Lógica: Só entra com os dados na mão: sem a lista em planilha e sem os retratos, o auditor não tem o que testar. Aplica os seis testes do Anexo B.
+- Grupos: todos
+- Lógica: Só entra com os dados na mão: sem a lista em planilha e sem os retratos, o auditor não tem o que testar. Aplica os seis testes do Anexo B e fecha a contagem de cada grupo.
 - Fundamento: [Decisão 001/2024](https://drive.google.com/file/d/14w6e8dlZiHvjsbjCEhm6c1nEZSYu9XXG/view) da Comissão; dados entregues em resposta aos pedidos da etapa 1.
 - Objeto: Credenciamento de auditoria técnica externa, custeada pelo requerente.
 - Requer:
@@ -84,31 +130,21 @@ Só entra depois que a Comissão entregar o que foi pedido na etapa 1. O pedido 
   3. Permitir que acompanhe a geração e as alterações da lista, a conferência de pagamentos de 10 e 11/12 e os cadernos das mesas.
   4. Receber o relatório dos seis testes do Anexo B e dar ciência às chapas.
 
-## Etapa 3 · Dia da eleição
+## Etapa 4 · Impugnar
 
-Regras para a votação de 12/12. Não dependem das etapas anteriores.
+Regras do dia da votação, para que a impugnação seja por urna e com registro.
 
-### Pedido 7. Regra e registro do voto em separado
+### Pedido 9. Voto em separado e controle da lista até 12/12
 
-- Lógica: Em 2025, 556 votos foram em separado. Regra escrita e fiscal, sem proibir: o canal também serve a quem saiu da lista sem motivo.
-- Fundamento: [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), art. 13; seções de voto em separado na [Portaria 061/2024](https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf) e na [Portaria 002/2025-CD](https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf).
-- Objeto: Regra e registro do voto em separado em 12/12/2026.
+- Grupos: todos
+- Lógica: Em 2025, 556 votos foram em separado. Toda inclusão depois de 27/11 fica registrada antes de a urna abrir, e cada voto em separado tem matrícula e motivo.
+- Fundamento: [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), art. 7º, §3º, e art. 13; [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia.
+- Objeto: Regra e registro do voto em separado e das alterações da lista entre 27/11 e 12/12/2026.
 - Requer:
   1. Critério escrito de quem vota em separado, igual para todas as categorias.
-  2. Voto em envelope identificado, apurado só depois de conferida a aptidão.
-  3. Ata com matrícula e motivo de cada caso.
-  4. Fiscal de cada chapa nas duas mesas de voto em separado.
-
-### Pedido 8. Controle da lista entre 27/11 e 12/12
-
-- Lógica: Toda inclusão ou exclusão depois da lista oficial fica registrada antes de a urna abrir.
-- Fundamento: [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), art. 7º, §3º.
-- Objeto: Alterações da lista de aptos entre 27/11 e 12/12/2026.
-- Requer:
-  1. Relação de inclusões e exclusões, com motivo, entregue às chapas antes das 8h de 12/12.
-  2. Fiscal de cada chapa no atendimento separado.
-  3. Atendimento separado só para quem já está na lista de 27/11.
-  4. Ao sócio que pedir, o motivo da sua exclusão.
+  2. Voto em envelope identificado, apurado só depois de conferida a aptidão, com matrícula e motivo de cada caso em ata.
+  3. Relação de inclusões e exclusões da lista, com motivo, entregue às chapas antes das 8h de 12/12.
+  4. Fiscal de cada chapa nas mesas de voto em separado e no atendimento separado.
 
 ## Cabeçalho e fecho
 
@@ -153,7 +189,6 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 - Registro nominal de quem votou em cada urna nas eleições passadas. Não existe em forma que a Comissão vá entregar; pedir não adianta.
 - Número lido sob a tarja do parecer. O pedido 2 pede o documento inteiro.
 - A lista de 2025 e o contrato com a BaladApp, que é de 26/11/2025, da gestão anterior.
-- Proibição de pagamento por terceiros. Virou contagem por dia pedida à ticketeira (T6).
 
 ## Como protocolar (A39)
 
