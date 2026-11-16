@@ -41,6 +41,14 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 ## Chapa 20 de 2024 (arquivos fora do repositório, ver fontes/MANIFESTO.csv)
 - Análise de requisitos da Comissão para o conselho da Chapa 20 de 2024, em três leituras por OCR do mesmo PDF (A43).
 
+## Lealdade ao Sport, 2022 (arquivo fora do repositório)
+- Lista de contatos do conselho da chapa de Luciano Bivar e Augusto Caldas, 154 nomes (A45). Tem telefone: não transcrever.
+
+## Achados no computador em 16/11/2026, ainda não lidos
+- "Documentos chapa Yuri.pdf" (Internxt, 159 MB, só na nuvem).
+- "Conselhos Deliberativos" e "Hora 20 Chapa" (planilhas no Drive igor@sharkfm.net, de 2021).
+- Ata da Comissão de 12/12/2024, "ajuste de condutas", na página de eleições do clube.
+
 ## Página do clube com todos os documentos
 - https://sportrecife.com.br/eleicoes/
 

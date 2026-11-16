@@ -114,3 +114,21 @@ def test_chapa20_2024():
     assert r["lidos"] == 191 and r["localizados_no_caderno_2024"] == {"n": 160, "na_lista_2025": 88, "na_listagem_2026": 96}
     assert r["por_faixa_2024"]["C"] == {"n": 62, "na_lista_2025": 29, "na_listagem_2026": 23}
     assert r["por_faixa_2024"]["I"]["na_listagem_2026"] == 36
+
+
+def test_lealdade_2022():
+    import pytest
+    pytest.importorskip("rapidfuzz")
+    import carregar, lealdade_2022
+    if not (carregar.FONTES / "lealdade_2022.csv").exists(): pytest.skip("fonte fora do repositório")
+    r = lealdade_2022.main()
+    assert r["integrantes"] == 154 and r["presentes"] == {"2024": 101, "2025": 70, "2026": 93, "base": 137}
+    assert r["fora_de_2026"] == {"n": 61, "na_base": 46, "faixa_na_base": {"C": 32, "nao_localizado": 15, "P": 14}}
+    assert r["por_faixa_2024"]["I"] == {"n": 30, "na_lista_2025": 26, "na_listagem_2026": 30}
+
+
+def test_csv_em_dia():
+    """dados/csv/ tem de ser exatamente o que src/exportar_csv.py gera a partir dos JSON."""
+    import carregar, exportar_csv
+    for nome, linhas in exportar_csv.tabelas().items():
+        assert (carregar.RAIZ / "dados" / "csv" / f"{nome}.csv").read_text(encoding="utf-8") == exportar_csv.texto(linhas), nome

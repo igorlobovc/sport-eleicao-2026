@@ -1,0 +1,57 @@
+{
+ "integrantes": 154,
+ "presentes": {
+  "2024": 101,
+  "2025": 70,
+  "2026": 93,
+  "base": 137
+ },
+ "modo_da_correspondencia": {
+  "2024": {
+   "exato": 82,
+   "grafia": 12,
+   "parcial": 7
+  },
+  "2025": {
+   "exato": 57,
+   "grafia": 10,
+   "parcial": "menos de 5"
+  },
+  "2026": {
+   "exato": 80,
+   "grafia": 9,
+   "parcial": "menos de 5"
+  },
+  "base": {
+   "exato": 112,
+   "grafia": 17,
+   "parcial": 8
+  }
+ },
+ "por_faixa_2024": {
+  "C": {
+   "n": 31,
+   "na_lista_2025": 17,
+   "na_listagem_2026": 20
+  },
+  "P": {
+   "n": 40,
+   "na_lista_2025": 27,
+   "na_listagem_2026": 32
+  },
+  "I": {
+   "n": 30,
+   "na_lista_2025": 26,
+   "na_listagem_2026": 30
+  }
+ },
+ "fora_de_2026": {
+  "n": 61,
+  "na_base": 46,
+  "faixa_na_base": {
+   "C": 32,
+   "nao_localizado": 15,
+   "P": 14
+  }
+ }
+}

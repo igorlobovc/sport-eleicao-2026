@@ -60,3 +60,10 @@
 - `src/chapa20_2024.py` e `dados/chapa20_2024.json`: integrantes do conselho da Chapa 20 de 2024 que seguem aptos (A43, estimativa: fonte em OCR).
 - `docs/pedidos.md`: o pedido 7 vira ordem à ticketeira; sete itens por retrato e janela (T1 a T7). O pagamento por terceiros passa a contagem por dia.
 - A35: resultado de 2025 conferido em mais duas fontes. A Ata registra nenhum branco; a nota do clube e o NE45, dois.
+
+## 2026-11-16 · Lealdade de 2022, área de CSV e premissas
+
+- `src/lealdade_2022.py` e `dados/lealdade_2022.json`: conselho da chapa de Luciano Bivar e Augusto Caldas (2022) contra as listas (A45, A46).
+- `dados/csv/`: onze tabelas conferidas para análise comparativa, geradas por `src/exportar_csv.py`, com teste de sincronia.
+- `docs/metodo.md` e `docs/premissas.md`: como o método foi conferido e as onze premissas da versão atual. A47: a lista publicada de 2025 não é o rol completo.
+- Painel: aba Dados; lembretes revistos.
