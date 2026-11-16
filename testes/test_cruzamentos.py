@@ -69,6 +69,10 @@ def test_isentos():
     assert r["admissao_por_ano"]["2021"] == 153 and r["admissao_por_ano"]["2022"] == 59 and r["admissao_por_ano"]["2023"] == 85
     assert r["maiores_lotes_por_dia"][1] == {"dia": "2021-02-15", "n": 124}
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 83, "so_contrato_pagante": 67, "titulo_isento_na_base": 41}
+    fl = r["fluxo_2025_2026"]
+    assert [fl["participacao"][a]["isentos"] for a in ("2024", "2025", "2026")] == [3305, 2996, 3365]
+    assert (fl["entraram"], fl["sairam"], fl["isentos_2026_ja_isentos_em_2025"]) == (420, 53, 2945)
+    assert fl["entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["entraram_por_origem"]["fora_de_2024_e_2025"] == 161
 
 
 def test_dados_sem_contagem_abaixo_de_cinco():

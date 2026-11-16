@@ -14,7 +14,7 @@ Texto completo dos pedidos no documento do Igor; aqui ficam a lógica e os teste
 | Último pagamento na Imply | 20/01/2026, 6h30 | parecer de 19/10/2026, item 2 |
 | Exportação da Imply entregue ao clube | 05/02/2026 | parecer, item 1 |
 | Contratos criados no BaladApp; faturas de regularização emitidas | 17/03/2026 | parecer, itens 2 e 4 |
-| Posição das faturas: números sob tarja no PDF publicado | 14/10/2026 | parecer, item 4 (A32, rebaixada) |
+| Posição das 6.028 faturas: 1.750 pagas, 1.478 em aberto, 1.737 anuladas. Sob tarja no PDF publicado: uso interno, fora dos pedidos | 14/10/2026 | parecer, item 4 (A32) |
 
 O alvo é a operação de 2026 (quem entrou na lista, quem pagou, quem vota em separado), não a escolha do fornecedor.
 O que está no sistema novo e não está na Imply nasceu depois da posse.
@@ -51,7 +51,7 @@ Cada teste roda sobre todos os registros e devolve contagem, sem nome. Limiares 
 | T6 | Concentração por meio | Quitações em sequência na mesma maquininha ou IP, em 30 minutos | Distribuição igual à dos outros meses |
 | T7 | Baixa sem dinheiro | Baixa sem NSU nem Pix; espécie acima do padrão | Crédito de mesmo valor e data no extrato |
 | T8 | Anulações | Fatura anulada depois de 30/06 de titular apto; anulação em lote | Duplicidade, com a substituta paga |
-| T9 | Fecho das faturas | Faturas fora das três posições do parecer | Todas classificadas, com o parecer sem tarja |
+| T9 | Fecho das faturas | As 1.063 fora das três posições do parecer | Todas classificadas, com o parecer sem tarja |
 | T10 | Entradas tardias | Nome que entra depois de 27/11 sem motivo | Comprovante datado até o prazo |
 | T11 | Voto e atendimento em separado | Voto de quem não consta em nenhuma versão da lista | Envelope ligado a matrícula apta |
 | T12 | Títulos isentos | Titular novo sem processo de transferência | Processo com parecer e data |

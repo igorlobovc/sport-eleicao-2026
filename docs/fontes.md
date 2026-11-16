@@ -28,8 +28,14 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - Lista de aptos: https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf
 - Apuração por urna: https://x.com/sportrecife/status/1868769044981334065
 
+## Recebidos em 16/11/2026 (arquivos fora do repositório)
+- Ata de Proclamação de 15/12/2025: 1.683 cédulas, 1.670 válidos, 13 nulos, 0 brancos; 795, 737 e 138 votos; sem impugnação (A35).
+- Processos de Inscrição 001/2025-CE (Chapa 10) e 003/2025-CE (Chapa 30): despachos, ofícios, petições e decisões de 02 a 09/12/2025 (A39). Têm documentos pessoais: não transcrever.
+- Parecer técnico de 19/10/2026, Anexo I da Portaria 002/2026-CE: números sob tarja atestados pela camada de texto (A16, A17, A32). Uso interno.
+- E-mail de 06/12/2025 com o requerimento da lista de aptos e a resposta da Comissão.
+
 ## Página do clube com todos os documentos
 - https://sportrecife.com.br/eleicoes/
 
 ## Ainda não lidos
-- Ata de proclamação de 2025 (o leitor automático falhou), ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.
+- Ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.

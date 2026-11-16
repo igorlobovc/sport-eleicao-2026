@@ -46,3 +46,10 @@
 - A16, A17 e A32 passam a `rebaixada`: não são dado divulgado. Saem do dossiê e do documento de pedidos; no painel ficam marcados como uso interno.
 - Pedido 8 passa a pedir o parecer sem as tarjas.
 - Dossiê: sai a assinatura e entra o preto como segunda cor.
+
+## 2026-11-16 · tarja atestada, Ata de 2025 e revisão dos pedidos
+
+- A16, A17 e A32 voltam a confirmadas. No PDF do parecer cada tarja numérica cobre um único número na camada de texto, e os números à vista fecham com os cobertos. Uso interno; nenhum pedido os cita.
+- A35: resultado oficial da Ata de Proclamação. O total passa de 1.685 (soma por urna) para 1.683 cédulas.
+- A36 a A38: participação dos Isentos (24,4%, 48,6%, 49,6%) e fluxo 2025 para 2026 em `src/isentos.py`. A30 passa de não verificada a estimativa.
+- A39 e `docs/pedidos.md`: pedidos revistos, de dez para nove, com a forma usada pela Comissão em 2025.
