@@ -17,6 +17,12 @@ Versão de 16/11/2026.
 - Fontes digitadas ou lidas por OCR. Correspondência em três passos: exata; de grafia (semelhança de 92 ou mais, ou de 85 com folga de 5 sobre o segundo candidato, e mesma geração, para não casar pai e filho); e parcial (sobrenome omitido, mesmo primeiro e último nome, candidato único).
 - O resultado é estimativa (A43, A45). O modo de cada correspondência fica em `dados/lealdade_2022.json`.
 
+## Definições
+- **Situação em 29/11/2025**: `ativo` (Ativo, Ativo-não-renovado, Permuta), `inadimplente` (Inativo-inadimplente), `encerrado` (Cancelado, Finalizado, Inativo-não-renovado, Desligado), `sem_contrato`.
+- **Sensibilidade de nome**: busca de nome truncado, abreviado ou com grafia próxima, com grupo de controle para descontar vizinhos falsos (`src/aproximado.py`).
+- **Seções**: 1 Remido; 2 Proprietário, Subscritor e Benemérito; 3 voto em separado Patrimonial; 4 a 8 Patrimonial; 9 voto em separado Contribuinte; 10 a 18 Contribuinte.
+- **Projeção**: taxa de comparecimento de 2025 por faixa aplicada à listagem de 2026; voto de 2025 por faixa, com oposição = Chapa 10 + Chapa 30. A taxa varia entre "só quem estava na lista" e "lista mais voto em separado". Simulação desloca o voto com desvio de 5 pontos (dispersão entre urnas em 2025).
+
 ## Garantias
 - Cada número publicado está em `afirmacoes/afirmacoes.csv`, com fonte, teste, situação e limite.
 - 19 testes refazem os cruzamentos e o modelo a cada mudança.
