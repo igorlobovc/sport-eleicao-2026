@@ -19,3 +19,8 @@
 - `carregar.mascarar` troca contagem de pessoas entre 1 e 4 por "menos de 5" ao gravar `dados/cruzamentos.json` e `dados/isentos.json`. A carga inicial tinha 27 células assim.
 - `dados/isentos.json` passa a trazer admissões por ano só no total, e os lotes de categoria a partir de 25.
 - Teste novo: `test_dados_sem_contagem_abaixo_de_cinco`.
+
+## 2026-11-16 · painel e pedidos
+
+- Painel: Isentos na aba Tese (A26 a A29), dez pedidos revistos, afirmações A26 a A30 na aba Verificação.
+- `docs/pedidos.md`: resumo dos dez pedidos e o que mudou.
