@@ -28,3 +28,10 @@
 ## 2026-11-16 · dossiê do candidato
 
 - `dossie/`: fonte dos 13 slides do dossiê (fundo claro), com os números de A01 a A30. Substitui o PDF de 13/11, que usava o excesso de 196 votantes (A20) e a projeção antiga.
+
+## 2026-11-16 · foco na gestão atual
+
+- `src/comparacao.py` e `dados/comparacao_listas.json`: aptos sem contrato na base de 29/11/2025 nas listas de 2024, 2025 e 2026 (A31).
+- A32: trecho do parecer (item 4) com as 6.028 faturas; A33: datas da Imply e da BaladApp.
+- `docs/auditoria.md`: pedidos à Imply e à BaladApp e doze testes.
+- Painel e dossiê: sai o contraponto sobre quem conduziu 2025; o voto em separado passa a ser tratado como canal aberto em 2026.

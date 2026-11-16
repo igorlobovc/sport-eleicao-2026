@@ -77,5 +77,15 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, dict): return sum(pequenos(v) for v in o.values())
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
-    for nome in ("cruzamentos.json", "isentos.json"):
+    for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
+
+
+def test_comparacao_das_tres_listas():
+    import comparacao
+    r = comparacao.main()
+    sem = lambda ano, f: r[ano]["por_faixa"][f]["sem_contrato"]
+    assert (sem("2024", "C"), sem("2024", "P"), sem("2024", "I")) == (162, 60, 29) and r["2024"]["por_faixa"]["C"]["aptos"] == 7341
+    assert (sem("2025", "C"), sem("2025", "P"), sem("2025", "I")) == (0, 0, 0) and r["2025"]["sem_contrato"] == 1
+    assert [r["2025"]["por_faixa"][f]["aptos"] for f in "CPI"] == [2084, 1082, 2996]
+    assert (sem("2026", "C"), sem("2026", "P"), sem("2026", "I")) == (496, 102, 83) and r["2026"]["sem_contrato"] == 681
