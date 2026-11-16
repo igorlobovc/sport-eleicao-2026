@@ -35,3 +35,7 @@
 - A32: trecho do parecer (item 4) com as 6.028 faturas; A33: datas da Imply e da BaladApp.
 - `docs/auditoria.md`: pedidos à Imply e à BaladApp e doze testes.
 - Painel e dossiê: sai o contraponto sobre quem conduziu 2025; o voto em separado passa a ser tratado como canal aberto em 2026.
+
+## 2026-11-16 · origem do contrato com a BaladApp
+
+- A34: o contrato é de 26/11/2025, da gestão anterior. Painel, dossiê e roteiro deixam de tratar a troca de sistema como ato da gestão atual; o alvo é a operação de 2026.

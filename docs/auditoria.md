@@ -7,6 +7,7 @@ Texto completo dos pedidos no documento do Igor; aqui ficam a lógica e os teste
 
 | Marco | Data | Fonte |
 |---|---|---|
+| Contrato com a BaladApp assinado pela gestão anterior; Imply avisada do fim em 31/12/2025 | 26/11/2025 | nota do clube de 27/11/2025 (A34) |
 | Base de contratos do clube | 29/11/2025 | arquivo em `fontes/` (ver MANIFESTO) |
 | Posse da gestão atual | 19/12/2025 | imprensa |
 | Transição Imply para BaladApp | 13/01/2026 | Portaria 002/2026-CE |
@@ -15,6 +16,7 @@ Texto completo dos pedidos no documento do Igor; aqui ficam a lógica e os teste
 | Contratos criados no BaladApp; 6.028 faturas de regularização | 17/03/2026 | parecer, itens 2 e 4 |
 | Posição das faturas: 1.750 pagas, 1.478 em aberto, 1.737 anuladas | 14/10/2026 | parecer, item 4 (A32) |
 
+O alvo é a operação de 2026 (quem entrou na lista, quem pagou, quem vota em separado), não a escolha do fornecedor.
 O que está no sistema novo e não está na Imply nasceu depois da posse.
 
 ## Pedidos a fornecedores
