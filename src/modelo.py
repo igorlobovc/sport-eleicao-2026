@@ -1,0 +1,122 @@
+"""Projeção para 12/12/2026 a partir da apuração de 2025 por seção.
+Seções (Portaria 001/2025-CD, art. 13): 1 Remido; 2 Proprietário/Subscritor/Benemérito; 3 voto em separado Patrimonial;
+4-8 Patrimonial; 9 voto em separado Contribuinte; 10-18 Contribuinte.
+Oposição em 2026 = Chapa 10 + Chapa 30 de 2025; situação = Chapa 20.
+Uso: python3 src/modelo.py"""
+from __future__ import annotations
+import csv, json, random
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def apuracao(ano: str) -> dict[int, dict[str, int]]:
+    out: dict[int, dict[str, int]] = {}
+    with open(RAIZ / "dados" / "apuracao_urnas.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["eleicao"] == ano and r["votos"] != "":
+                out.setdefault(int(r["urna"]), {})[r["candidato"]] = int(r["votos"])
+    return out
+
+
+def blocos_2025() -> dict:
+    U = apuracao("2025")
+    def soma(urnas):
+        s = dict(sit=0, opp=0, nb=0)
+        for u in urnas:
+            for k, v in U[u].items():
+                if k.startswith("Chapa 20"): s["sit"] += v
+                elif k.startswith("Chapa"): s["opp"] += v
+                else: s["nb"] += v
+        s["votantes"] = s["sit"] + s["opp"] + s["nb"]
+        return s
+    return dict(isentos=soma([1, 2]), patrimonial_lista=soma(range(4, 9)), patrimonial_separado=soma([3]),
+                contribuinte_lista=soma(range(10, 19)), contribuinte_separado=soma([9]))
+
+
+APTOS_2025 = dict(I=2996, P=1082, C=2084)            # lista final de 2025, faixa pela lista de 2024 (dados/cruzamentos.json)
+ATIVOS_FORA_LISTA_2025 = dict(P=758, C=670)          # nomes com plano ativo em 29/11/2025 fora da lista final de 2025
+LISTAGEM_2026 = dict(I=3365, P=1233, C=2180)
+GRUPO = 981                                          # Contribuintes da listagem sem contrato vigente em 29/11/2025 (485 encerrados + 496 sem registro)
+
+
+def taxas() -> dict:
+    b = blocos_2025()
+    P = b["patrimonial_lista"]["votantes"] + b["patrimonial_separado"]["votantes"]
+    C = b["contribuinte_lista"]["votantes"] + b["contribuinte_separado"]["votantes"]
+    return dict(I=(b["isentos"]["votantes"] / APTOS_2025["I"],) * 2,
+                P=(b["patrimonial_lista"]["votantes"] / APTOS_2025["P"], P / (APTOS_2025["P"] + ATIVOS_FORA_LISTA_2025["P"])),
+                C=(b["contribuinte_lista"]["votantes"] / APTOS_2025["C"], C / (APTOS_2025["C"] + ATIVOS_FORA_LISTA_2025["C"])))
+
+
+def voto() -> dict:
+    """Parte da situação entre os válidos e parte de válidos entre os votantes, por faixa (lista + separado)."""
+    b = blocos_2025(); out = {}
+    for f, ks in (("I", ["isentos"]), ("P", ["patrimonial_lista", "patrimonial_separado"]), ("C", ["contribuinte_lista", "contribuinte_separado"])):
+        s = sum(b[k]["sit"] for k in ks); o = sum(b[k]["opp"] for k in ks); v = sum(b[k]["votantes"] for k in ks)
+        out[f] = dict(sit=s / (s + o), validos=(s + o) / v)
+    return out
+
+
+def projetar(pos: float = .5, x_grupo: float | None = None, y_grupo: float | None = None, separado_c: int = 0, desloc: float = 0.0) -> dict:
+    """pos: posição entre a taxa só da lista (0) e a taxa com o voto em separado (1). x_grupo, y_grupo: comparecimento e voto
+    na situação do grupo sem contrato vigente em 29/11/2025. separado_c: votos em separado de Contribuinte, no padrão de 2025."""
+    T, V = taxas(), voto(); r = {f: T[f][0] + pos * (T[f][1] - T[f][0]) for f in "IPC"}
+    S = O = vot = 0.0
+    for f in "IP":
+        v = LISTAGEM_2026[f] * r[f]; val = v * V[f]["validos"]; s = min(1, max(0, V[f]["sit"] + desloc))
+        S += val * s; O += val * (1 - s); vot += v
+    sc = min(1, max(0, V["C"]["sit"] + desloc))
+    v = (LISTAGEM_2026["C"] - GRUPO) * r["C"]; val = v * V["C"]["validos"]; S += val * sc; O += val * (1 - sc); vot += v
+    vg = GRUPO * (r["C"] if x_grupo is None else x_grupo); yg = sc if y_grupo is None else y_grupo
+    val = vg * V["C"]["validos"]; S += val * yg; O += val * (1 - yg); vot += vg
+    b = blocos_2025()["contribuinte_separado"]; k = separado_c / b["votantes"]
+    S += k * b["sit"]; O += k * b["opp"]; vot += separado_c
+    return dict(votantes=vot, situacao=S, oposicao=O, saldo=O - S, grupo=vg, taxas=r)
+
+
+def simular(n: int = 20000, semente: int = 26, **kw) -> dict:
+    rnd = random.Random(semente); saldos = []; vots = []
+    for _ in range(n):
+        p = projetar(pos=rnd.random(), desloc=rnd.gauss(0, .05), **kw)
+        val = round(p["situacao"] + p["oposicao"]); ps = p["situacao"] / (p["situacao"] + p["oposicao"])
+        s = sum(1 for _ in range(val) if rnd.random() < ps) if val < 400 else round(rnd.gauss(val * ps, (val * ps * (1 - ps)) ** .5))
+        saldos.append(val - 2 * s); vots.append(p["votantes"])
+    saldos.sort(); vots.sort(); q = lambda a, x: a[int(x * (len(a) - 1))]
+    hist = [0] * 20
+    for s in saldos:
+        i = int((s + 400) // 50)
+        if 0 <= i < 20: hist[i] += 1
+    return dict(n=n, saldo_p10=q(saldos, .1), saldo_p50=q(saldos, .5), saldo_p90=q(saldos, .9), prob_oposicao_frente=sum(1 for s in saldos if s > 0) / n,
+                votantes_p10=round(q(vots, .1)), votantes_p50=round(q(vots, .5)), votantes_p90=round(q(vots, .9)), histograma_de_menos400_passo50=hist)
+
+
+def decomposicao_2025() -> dict:
+    """Saldo Chapa 20 menos Chapa 30 por seção, e situação contra oposição somada."""
+    U = apuracao("2025")
+    def d(urnas): return sum(U[u]["Chapa 20 Matheus Souto Maior"] - U[u]["Chapa 30 Severino Otávio"] for u in urnas)
+    b = blocos_2025()
+    return dict(chapa20_menos_chapa30=dict(isentos=d([1, 2]), patrimonial_lista=d(range(4, 9)), patrimonial_separado=d([3]),
+                                           contribuinte_lista=d(range(10, 19)), contribuinte_separado=d([9]), total=d(range(1, 19))),
+                votantes=dict(lista=sum(b[k]["votantes"] for k in ("isentos", "patrimonial_lista", "contribuinte_lista")),
+                              separado=b["patrimonial_separado"]["votantes"] + b["contribuinte_separado"]["votantes"]), blocos=b)
+
+
+def virada(y: float, pos: float = .5) -> float | None:
+    a = projetar(pos, 0, y)["saldo"]; b = projetar(pos, 1, y)["saldo"]
+    return a / (a - b) if b < 0 else None
+
+
+if __name__ == "__main__":
+    base = {k: projetar(p) for k, p in (("so_lista", 0), ("central", .5), ("com_separado", 1))}
+    out = dict(taxas_2025=taxas(), voto_2025=voto(), decomposicao_2025=decomposicao_2025(),
+               projecao={k: {a: (round(b, 1) if not isinstance(b, dict) else {x: round(y, 4) for x, y in b.items()}) for a, b in v.items()} for k, v in base.items()},
+               simulacao_sem_mobilizacao=simular(),
+               simulacao_grupo_50_85=simular(x_grupo=.5, y_grupo=.85),
+               simulacao_separado_250=simular(separado_c=250),
+               virada_pessoas={str(int(y * 100)): (round(virada(y) * GRUPO) if virada(y) else None) for y in (.7, .8, .9, 1.0)},
+               grade_saldo={str(y): {str(x): round(projetar(.5, x / 100, y / 100)["saldo"]) for x in (20, 26, 40, 50, 65, 80)} for y in (60, 70, 80, 90)})
+    (RAIZ / "dados" / "modelo.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("taxas_2025", "voto_2025", "projecao", "virada_pessoas", "grade_saldo")}, ensure_ascii=False, indent=1))
+    print(json.dumps(out["decomposicao_2025"]["chapa20_menos_chapa30"]), out["decomposicao_2025"]["votantes"])
+    for k in ("simulacao_sem_mobilizacao", "simulacao_grupo_50_85", "simulacao_separado_250"): print(k, {a: b for a, b in out[k].items() if a != "n"})

@@ -1,0 +1,11 @@
+# Dados pessoais nunca entram no repositório
+fontes/*
+!fontes/MANIFESTO.csv
+!fontes/LEIA-ME.md
+*.sqlite
+*.xlsx
+*.pkl
+__pycache__/
+.pytest_cache/
+.env*
+site_segredos/

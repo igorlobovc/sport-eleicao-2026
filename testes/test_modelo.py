@@ -1,0 +1,49 @@
+"""Testa a apuração por seção e o modelo. Só usa dados/apuracao_urnas.csv, que é público."""
+import sys
+from pathlib import Path
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+import modelo as m
+
+
+def total(ano):
+    U = m.apuracao(ano); t = {}
+    for u in U.values():
+        for k, v in u.items(): t[k] = t.get(k, 0) + v
+    return t
+
+
+def test_totais_oficiais():
+    assert total("2025") == {"Chapa 10 Paulo Bivar": 138, "Chapa 20 Matheus Souto Maior": 795, "Chapa 30 Severino Otávio": 737, "Nulos": 13, "Brancos": 2}
+    t = total("2024"); assert (t["Yuri Romão"], t["Rafael Arruda"], t["Nulos"], t["Brancos"]) == (1770, 371, 26, 1)
+    t = total("2022"); assert (t["Luciano Bivar"], t["Yuri Romão"]) == (53, 1463)
+    t = total("2021"); assert t["Milton Bivar"] == 1023 and t["Nelo Campos"] == 985 and t["Leonardo Lopes"] == 1083
+
+
+def test_separado():
+    d = m.decomposicao_2025()["votantes"]
+    assert d == {"lista": 1129, "separado": 556}
+    U = m.apuracao("2024"); assert sum(U[3].values()) + sum(U[9].values()) == 26
+
+
+def test_decomposicao():
+    d = m.decomposicao_2025()["chapa20_menos_chapa30"]
+    assert d["total"] == 58 and d["patrimonial_separado"] + d["contribuinte_separado"] == 56
+    assert d["isentos"] + d["patrimonial_lista"] + d["contribuinte_lista"] == 2
+
+
+def test_taxas():
+    T = m.taxas()
+    assert round(100 * T["I"][0], 1) == 11.8 and round(100 * T["P"][0], 1) == 24.1 and round(100 * T["C"][0], 1) == 24.7
+
+
+def test_projecao():
+    p = m.projetar(.5)
+    assert 1290 < p["votantes"] < 1320 and 85 < p["saldo"] < 97
+    assert m.projetar(.5, .5, .85)["saldo"] < 0            # grupo mobilizado vira
+    assert abs(m.projetar(0)["saldo"] - m.projetar(1)["saldo"]) < 5   # saldo pouco sensível à taxa
+
+
+def test_simulacao():
+    s = m.simular(n=4000)
+    assert .70 < s["prob_oposicao_frente"] < .80 and s["saldo_p10"] < 0 < s["saldo_p90"]

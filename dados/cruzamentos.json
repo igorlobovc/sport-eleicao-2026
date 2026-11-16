@@ -1,0 +1,509 @@
+{
+ "listas": {
+  "caderno_2024": {
+   "linhas": 13535,
+   "nomes_distintos": 13407,
+   "nomes_repetidos": 113
+  },
+  "lista_2025": {
+   "linhas": 6163,
+   "nomes_distintos": 6115,
+   "nomes_repetidos": 47
+  },
+  "listagem_2026": {
+   "linhas": 6778,
+   "nomes_distintos": 6732,
+   "nomes_repetidos": 46
+  },
+  "base_contratos": {
+   "linhas": 65065,
+   "linhas_deslocadas": 153,
+   "nomes_distintos": 48564,
+   "contratos_ativos": {
+    "C": 2320,
+    "P": 1809,
+    "I": 3279
+   },
+   "por_status": {
+    "Inativo-inadimplente": 28392,
+    "Finalizado": 13984,
+    "Cancelado": 10276,
+    "Ativo": 4441,
+    "Permuta": 2667,
+    "Inativo-não-renovado": 2633,
+    "Desligado": 2205,
+    "Ativo-não-renovado": 300,
+    "(vazio)": 153,
+    "Upgrade": 13,
+    "Downgrade": 1
+   }
+  }
+ },
+ "aptos_2024": {
+  "por_faixa": {
+   "I": 3305,
+   "P": 2889,
+   "C": 7341
+  },
+  "por_urna": {
+   "1": 1654,
+   "2": 1651,
+   "4": 575,
+   "5": 606,
+   "6": 676,
+   "7": 448,
+   "8": 584,
+   "10": 815,
+   "11": 996,
+   "12": 805,
+   "13": 700,
+   "14": 837,
+   "15": 572,
+   "16": 742,
+   "17": 993,
+   "18": 881
+  },
+  "admissao_maxima": "2023-12-16",
+  "contribuintes_por_ano_admissao": {
+   "2018": 87,
+   "2019": 168,
+   "2020": 99,
+   "2021": 243,
+   "2022": 1206,
+   "2023": 4294
+  },
+  "segue_em_2026_por_urna": {
+   "1": 1571,
+   "2": 1607,
+   "4": 170,
+   "5": 195,
+   "6": 194,
+   "7": 144,
+   "8": 182,
+   "10": 157,
+   "11": 181,
+   "12": 122,
+   "13": 137,
+   "14": 117,
+   "15": 111,
+   "16": 147,
+   "17": 191,
+   "18": 159
+  }
+ },
+ "aptos_2025": {
+  "por_faixa": {
+   "C": 2084,
+   "I": 2996,
+   "P": 1082,
+   "sem": 1
+  },
+  "origem_da_faixa": {
+   "caderno": 6120,
+   "base": 42,
+   "nenhuma": 1
+  },
+  "admissao_maxima": "2023-12-15",
+  "sem_plano_ativo_em_nov2025": {
+   "C": 445,
+   "P": 43,
+   "I": 22
+  }
+ },
+ "listagem_2026": {
+  "por_faixa": {
+   "I": 3365,
+   "P": 1233,
+   "C": 2180
+  },
+  "por_categoria": {
+   "BENEMÉRITO": 165,
+   "SUBSCRITOR": 1276,
+   "REMIDO": 1701,
+   "PROPRIETÁRIO": 223,
+   "PATRIMONIAIS": 1233,
+   "CONTRIBUINTES": 2180
+  },
+  "faixa_historico_situacao": [
+   {
+    "faixa": "C",
+    "historico": "lista_2025",
+    "situacao": "ativo",
+    "n": 697
+   },
+   {
+    "faixa": "C",
+    "historico": "lista_2025",
+    "situacao": "encerrado",
+    "n": 133
+   },
+   {
+    "faixa": "C",
+    "historico": "lista_2025",
+    "situacao": "inadimplente",
+    "n": 65
+   },
+   {
+    "faixa": "C",
+    "historico": "lista_2025",
+    "situacao": "sem_contrato",
+    "n": 1
+   },
+   {
+    "faixa": "C",
+    "historico": "nenhuma_lista",
+    "situacao": "ativo",
+    "n": 38
+   },
+   {
+    "faixa": "C",
+    "historico": "nenhuma_lista",
+    "situacao": "encerrado",
+    "n": 275
+   },
+   {
+    "faixa": "C",
+    "historico": "nenhuma_lista",
+    "situacao": "inadimplente",
+    "n": 93
+   },
+   {
+    "faixa": "C",
+    "historico": "nenhuma_lista",
+    "situacao": "sem_contrato",
+    "n": 489
+   },
+   {
+    "faixa": "C",
+    "historico": "so_lista_2024",
+    "situacao": "ativo",
+    "n": 205
+   },
+   {
+    "faixa": "C",
+    "historico": "so_lista_2024",
+    "situacao": "encerrado",
+    "n": 77
+   },
+   {
+    "faixa": "C",
+    "historico": "so_lista_2024",
+    "situacao": "inadimplente",
+    "n": 101
+   },
+   {
+    "faixa": "C",
+    "historico": "so_lista_2024",
+    "situacao": "sem_contrato",
+    "n": 6
+   },
+   {
+    "faixa": "I",
+    "historico": "lista_2025",
+    "situacao": "ativo",
+    "n": 2946
+   },
+   {
+    "faixa": "I",
+    "historico": "lista_2025",
+    "situacao": "encerrado",
+    "n": 8
+   },
+   {
+    "faixa": "I",
+    "historico": "lista_2025",
+    "situacao": "inadimplente",
+    "n": 7
+   },
+   {
+    "faixa": "I",
+    "historico": "nenhuma_lista",
+    "situacao": "ativo",
+    "n": 33
+   },
+   {
+    "faixa": "I",
+    "historico": "nenhuma_lista",
+    "situacao": "encerrado",
+    "n": 31
+   },
+   {
+    "faixa": "I",
+    "historico": "nenhuma_lista",
+    "situacao": "inadimplente",
+    "n": 14
+   },
+   {
+    "faixa": "I",
+    "historico": "nenhuma_lista",
+    "situacao": "sem_contrato",
+    "n": 83
+   },
+   {
+    "faixa": "I",
+    "historico": "so_lista_2024",
+    "situacao": "ativo",
+    "n": 236
+   },
+   {
+    "faixa": "I",
+    "historico": "so_lista_2024",
+    "situacao": "encerrado",
+    "n": 2
+   },
+   {
+    "faixa": "I",
+    "historico": "so_lista_2024",
+    "situacao": "inadimplente",
+    "n": 5
+   },
+   {
+    "faixa": "P",
+    "historico": "lista_2025",
+    "situacao": "ativo",
+    "n": 571
+   },
+   {
+    "faixa": "P",
+    "historico": "lista_2025",
+    "situacao": "encerrado",
+    "n": 11
+   },
+   {
+    "faixa": "P",
+    "historico": "lista_2025",
+    "situacao": "inadimplente",
+    "n": 15
+   },
+   {
+    "faixa": "P",
+    "historico": "nenhuma_lista",
+    "situacao": "ativo",
+    "n": 128
+   },
+   {
+    "faixa": "P",
+    "historico": "nenhuma_lista",
+    "situacao": "encerrado",
+    "n": 37
+   },
+   {
+    "faixa": "P",
+    "historico": "nenhuma_lista",
+    "situacao": "inadimplente",
+    "n": 79
+   },
+   {
+    "faixa": "P",
+    "historico": "nenhuma_lista",
+    "situacao": "sem_contrato",
+    "n": 101
+   },
+   {
+    "faixa": "P",
+    "historico": "so_lista_2024",
+    "situacao": "ativo",
+    "n": 143
+   },
+   {
+    "faixa": "P",
+    "historico": "so_lista_2024",
+    "situacao": "encerrado",
+    "n": 7
+   },
+   {
+    "faixa": "P",
+    "historico": "so_lista_2024",
+    "situacao": "inadimplente",
+    "n": 140
+   },
+   {
+    "faixa": "P",
+    "historico": "so_lista_2024",
+    "situacao": "sem_contrato",
+    "n": 1
+   }
+  ],
+  "faixa_situacao": [
+   {
+    "faixa": "C",
+    "situacao": "ativo",
+    "n": 940
+   },
+   {
+    "faixa": "C",
+    "situacao": "encerrado",
+    "n": 485
+   },
+   {
+    "faixa": "C",
+    "situacao": "inadimplente",
+    "n": 259
+   },
+   {
+    "faixa": "C",
+    "situacao": "sem_contrato",
+    "n": 496
+   },
+   {
+    "faixa": "I",
+    "situacao": "ativo",
+    "n": 3215
+   },
+   {
+    "faixa": "I",
+    "situacao": "encerrado",
+    "n": 41
+   },
+   {
+    "faixa": "I",
+    "situacao": "inadimplente",
+    "n": 26
+   },
+   {
+    "faixa": "I",
+    "situacao": "sem_contrato",
+    "n": 83
+   },
+   {
+    "faixa": "P",
+    "situacao": "ativo",
+    "n": 842
+   },
+   {
+    "faixa": "P",
+    "situacao": "encerrado",
+    "n": 55
+   },
+   {
+    "faixa": "P",
+    "situacao": "inadimplente",
+    "n": 234
+   },
+   {
+    "faixa": "P",
+    "situacao": "sem_contrato",
+    "n": 102
+   }
+  ]
+ },
+ "fluxo_2025_2026": [
+  {
+   "movimento": "entra",
+   "faixa": "C",
+   "n": 1284
+  },
+  {
+   "movimento": "entra",
+   "faixa": "I",
+   "n": 404
+  },
+  {
+   "movimento": "entra",
+   "faixa": "P",
+   "n": 636
+  },
+  {
+   "movimento": "fica",
+   "faixa": "C",
+   "n": 916
+  },
+  {
+   "movimento": "fica",
+   "faixa": "I",
+   "n": 2902
+  },
+  {
+   "movimento": "fica",
+   "faixa": "P",
+   "n": 589
+  },
+  {
+   "movimento": "fica",
+   "faixa": "sem",
+   "n": 1
+  },
+  {
+   "movimento": "sai",
+   "faixa": "C",
+   "n": 1166
+  },
+  {
+   "movimento": "sai",
+   "faixa": "I",
+   "n": 53
+  },
+  {
+   "movimento": "sai",
+   "faixa": "P",
+   "n": 488
+  }
+ ],
+ "ativos_nov2025": {
+  "C": {
+   "nomes": 2316,
+   "na_lista_2025": 1646,
+   "na_listagem_2026": 963,
+   "nas_duas": 718,
+   "em_nenhuma": 425
+  },
+  "P": {
+   "nomes": 1807,
+   "na_lista_2025": 1049,
+   "na_listagem_2026": 855,
+   "nas_duas": 579,
+   "em_nenhuma": 482
+  },
+  "I": {
+   "nomes": 3217,
+   "na_lista_2025": 2932,
+   "na_listagem_2026": 3159,
+   "nas_duas": 2894,
+   "em_nenhuma": 20
+  }
+ },
+ "sensibilidade_nome": {
+  "C": {
+   "sem_contrato_exato": 496,
+   "com_vizinho_aproximado": 61,
+   "taxa_no_controle": 0.0667,
+   "grafia_diferente_estimada": 30,
+   "sem_contrato_corrigido": 466,
+   "piso": 435
+  },
+  "P": {
+   "sem_contrato_exato": 102,
+   "com_vizinho_aproximado": 34,
+   "taxa_no_controle": 0.0973,
+   "grafia_diferente_estimada": 27,
+   "sem_contrato_corrigido": 75,
+   "piso": 68
+  },
+  "I": {
+   "sem_contrato_exato": 83,
+   "com_vizinho_aproximado": 15,
+   "taxa_no_controle": 0.0817,
+   "grafia_diferente_estimada": 9,
+   "sem_contrato_corrigido": 74,
+   "piso": 68
+  }
+ },
+ "validacao_nome": {
+  "lista2025_x_base": {
+   "pares_comparaveis": 5844,
+   "cpf_confere": 5844
+  },
+  "lista2025_x_caderno2024": {
+   "pares_comparaveis": 6120,
+   "dia_mes_nascimento_confere": 6120
+  },
+  "cobertura_da_base": {
+   "caderno_2024": 13284,
+   "de": 13535,
+   "lista_2025": 6162,
+   "de_2025": 6163,
+   "listagem_2026": 6097,
+   "de_2026": 6778
+  }
+ }
+}

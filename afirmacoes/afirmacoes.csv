@@ -1,0 +1,26 @@
+id,afirmacao,valor,tipo,fonte,como_verificar,situacao,limite
+A01,Listagem preliminar de 04/11/2026: nomes,6778,documento,Decisão 001/2026-CE (anexo),testes/test_cruzamentos.py::test_listas,confirmada,Preliminar; lista oficial em 27/11
+A02,Listagem 2026 por faixa (Isentos / Patrimoniais / Contribuintes),3365 / 1233 / 2180,documento,Decisão 001/2026-CE (anexo),testes/test_cruzamentos.py::test_listas,confirmada,
+A03,Lista final de 2025: aptos,6163,documento,Interseccao-Votacao.pdf,testes/test_cruzamentos.py::test_listas,confirmada,A lista é interseção do caderno de 2024 com a planilha da Imply (ata da Comissão de 12/12/2025)
+A04,Lista de 2024: aptos e admissão máxima,13535 / 16-12-2023,documento,Lista-Geral-Bienio-25-26.pdf,testes/test_cruzamentos.py::test_listas,confirmada,Regra de 2024 era um ano de casa
+A05,Cruzamento por nome confere com CPF mascarado (lista 2025 x base),5844 de 5844,validacao,dados/cruzamentos.json validacao_nome,testes/test_cruzamentos.py::test_validacao_nome,confirmada,Vale entre bases do clube; a listagem de 2026 só tem nome
+A06,Contribuintes da listagem sem plano ativo em 29/11/2025,1240 (57%),cruzamento,listagem 2026 x base de contratos,testes/test_cruzamentos.py::test_situacao_2026,confirmada,Situação na base não é pagamento: o parecer fala em 6.553 em dia em dez/2025 contra 4.123 nomes ativos na base
+A07,Contribuintes da listagem sem nenhum contrato na base de 29/11/2025,496 (piso 420),cruzamento,listagem 2026 x base de contratos,testes/test_cruzamentos.py::test_sem_registro,confirmada,"Piso desconta grafia diferente (30) e falha de cobertura da base medida no caderno de 2024 (2,2%)"
+A08,Contribuintes da listagem com contrato encerrado em 29/11/2025,485,cruzamento,listagem 2026 x base de contratos,testes/test_cruzamentos.py::test_situacao_2026,confirmada,Podem ter refeito o plano; falta a data de início do plano atual
+A09,Contribuintes com plano ativo em 29/11/2025 e na lista de 2025 que não estão na listagem,928,cruzamento,base x lista 2025 x listagem 2026,testes/test_cruzamentos.py::test_sumiram,confirmada,Motivo da saída desconhecido
+A10,Voto em separado em 2025 (urnas 3 e 9),556 de 1685 (33%),documento,Apuração no X do clube; Portaria 002/2025-CD (seções),testes/test_modelo.py::test_separado,confirmada,Não se sabe quem votou em separado nem por quê
+A11,Voto em separado em 2024 (urnas 3 e 9),26 de 2168 (1%),documento,Apuração no X do clube; Portaria 061/2024-PREXEC (seções),testes/test_modelo.py::test_separado,confirmada,
+A12,Saldo Chapa 20 menos Chapa 30 em 2025: lista / separado,+2 / +56,documento,Apuração no X do clube,testes/test_modelo.py::test_decomposicao,confirmada,
+A13,Estatuto art. 107 §2º veda anistia ou promoção para quitar débito após 30/06 em ano de eleição,texto,documento,Estatuto (AGE 04/10/2024),leitura do texto,confirmada,OCR do PDF; conferir a redação no original antes de citar
+A14,Portaria 050/2024 proibia pagamento por terceiros; 001/2025-CD e 047/2026 não trazem a proibição,texto,documento,Portarias 050/2024-PREXEC; 001/2025-CD; 047/2026-PREXEC,leitura do texto,confirmada,
+A15,Portaria 002/2026-CE desconsidera jan a mar/2026: aferição em 9 competências,texto,documento,Portaria 002/2026-CE (19/10/2026),leitura do texto,confirmada,
+A16,Faturas de regularização de 17/03/2026: emitidas / pagas / abertas / anuladas,6028 / 1750 / 1478 / 1737,documento,Parecer técnico anexo à Portaria 002,leitura do texto,confirmada,Pagas + abertas + anuladas somam 4.965; faltam 1.063 no próprio parecer
+A17,Efeito estimado da Portaria 002,207 aptos,documento,Parecer técnico anexo à Portaria 002,leitura do texto,confirmada,Número do clube
+A18,Projeção sem mobilização: votantes / saldo da oposição,1307 / +91,modelo,src/modelo.py,testes/test_modelo.py::test_projecao,estimativa,Taxas de 2025 por faixa; supõe soma integral de Paulo Bivar e Severino Otávio
+A19,Oposição à frente nas simulações sem mobilização,75%,modelo,src/modelo.py,testes/test_modelo.py::test_simulacao,estimativa,Deslocamento de voto de 5 p.p. é premissa (dispersão entre urnas em 2025)
+A20,Excesso de 196 votantes do Contribuinte em 2025,-,modelo,versão de 13/11,-,retirada,Era efeito do voto em separado da urna 9
+A21,"Comparecimento de 2025 por bloco (22,5% e 36,8%)",-,modelo,versão de 13/11,-,retirada,Somava voto em separado a quem estava na lista
+A22,857 Contribuintes fora das listas de 2025 e de 2024 e sem plano ativo,857,cruzamento,listagem 2026 x listas x base,testes/test_cruzamentos.py::test_situacao_2026,rebaixada,A lista de 2025 era interseção e a de 2024 usava um ano de casa: estar fora delas não prova irregularidade
+A23,A situação pagou mensalidades de terceiros,-,hipotese,-,Pedidos 2 e 6 (pagador por CPF ou CNPJ),nao verificada,Nenhuma base mostra quem pagou
+A24,Urnas 9 a 18 de 2025 são de Contribuinte (9 é voto em separado),texto,documento,Portaria 002/2025-CD,leitura do texto,confirmada,
+A25,Comparecimento em 2025 de quem estava na lista: Isentos / Patrimoniais / Contribuintes,"11,8% / 24,1% / 24,7%",cruzamento,apuração por seção x lista de 2025,testes/test_modelo.py::test_taxas,confirmada,Faixa de 2025 pela lista de 2024

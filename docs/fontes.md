@@ -1,0 +1,35 @@
+# Índice de fontes
+
+Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conferido.
+
+## Estatuto
+- Estatuto vigente (AGE de 04/10/2024): https://sportrecife.com.br/portal-transparencia/estatuto/ . Lido por OCR; arts. 65, 107, 108, 110.
+- Estatuto anterior (AGE de 23/02/2017), usado em 2024: https://sportrecife.com.br/wp-content/uploads/2024/11/Estatuto-consolidado-A.G.E.23-02.201714032017.pdf
+
+## 2026
+- Portaria 047/2026-PREXEC, calendário e normas: https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf
+- Edital: https://sportrecife.com.br/wp-content/uploads/2026/10/EDITAL-ELEICOES-2026-TRIENIO-2027-2029.pdf
+- Portaria 002/2026-CE (19/10/2026): https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-002.2026-CE-Competencias-de-Janeiro-Fevereiro-Marco-26-transicao-de-gestao-de-socios.pdf . Lido em 16/11/2026.
+- Parecer técnico anexo (19/10/2026): https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf . Lido em 16/11/2026.
+- Nota de 12/10/2026: https://sportrecife.com.br/o-clube/eleicoes-2026-proxima-terca-13-e-ultimo-dia-para-regularizacao-de-adimplencia/ . Lida em 16/11/2026.
+- Decisão 001/2026-CE: https://sportrecife.com.br/wp-content/uploads/2026/11/Decisao-requerimento-no-001.2026-CE-PAULO-BIVAR-Relacao-atualizada-de-associados-ass.pdf
+
+## 2025 (suplementar, 15/12/2025)
+- Portaria 001/2025-CD, calendário e normas: https://sportrecife.com.br/wp-content/uploads/2025/11/Portaria-001.2025-Eleicao-Suplementar.pdf . Lida em 16/11/2026.
+- Portaria 002/2025-CD, mesários e seções: https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf . Lida em 16/11/2026.
+- Ata da Comissão Eleitoral de 12/12/2025: https://sportrecife.com.br/wp-content/uploads/2025/12/ATA-DE-REUNIAO-12.12.2025-COMISSAO-ELEITORAL.pdf . Lida em 16/11/2026.
+- Ofício 053/2025-CD, envio da lista: https://sportrecife.com.br/wp-content/uploads/2025/12/OFICIO-No-053.2025-CD-ENVIO-LISTA-DE-APTOS.pdf
+- Lista final: https://sportrecife.com.br/wp-content/uploads/2025/12/Interseccao-Votacao.pdf
+- Apuração por urna: https://x.com/sportrecife/status/2000684206108590583
+
+## 2024 (16/12/2024)
+- Portaria 050/2024-PREXEC, calendário e normas: https://sportrecife.com.br/wp-content/uploads/2024/11/Portaria-no-050.2024-PREXEC-calendario-e-normas-regulamentares-Eleicao-bienio-2025-2026-rev-14112024-assinado-final-1.pdf . Lida em 16/11/2026.
+- Portaria 061/2024-PREXEC, mesários e seções: https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf . Lida em 16/11/2026.
+- Lista de aptos: https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf
+- Apuração por urna: https://x.com/sportrecife/status/1868769044981334065
+
+## Página do clube com todos os documentos
+- https://sportrecife.com.br/eleicoes/
+
+## Ainda não lidos
+- Ata de proclamação de 2025 (o leitor automático falhou), ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.

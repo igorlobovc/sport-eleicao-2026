@@ -1,0 +1,60 @@
+"""Recalcula das fontes os números do registro de afirmações. Precisa de fontes/ preenchida (ver fontes/MANIFESTO.csv)."""
+import json, sys
+from pathlib import Path
+import pytest
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+pytestmark = pytest.mark.skipif(not (RAIZ / "fontes" / "contratos_nov2025.csv").exists(), reason="fontes ausentes")
+
+
+@pytest.fixture(scope="session")
+def d():
+    import construir
+    return construir.main()
+
+
+def seg(d, faixa, **f):
+    return sum(r["n"] for r in d["listagem_2026"]["faixa_historico_situacao"] if r["faixa"] == faixa and all(r[k] == v for k, v in f.items()))
+
+
+def test_listas(d):
+    L = d["listas"]
+    assert L["listagem_2026"]["linhas"] == 6778 and L["lista_2025"]["linhas"] == 6163 and L["caderno_2024"]["linhas"] == 13535
+    assert d["listagem_2026"]["por_faixa"] == {"I": 3365, "P": 1233, "C": 2180}
+    assert d["aptos_2024"]["por_faixa"] == {"I": 3305, "P": 2889, "C": 7341}
+    assert d["aptos_2024"]["admissao_maxima"] == "2023-12-16" and d["aptos_2025"]["admissao_maxima"] == "2023-12-15"
+    assert sum(d["aptos_2025"]["por_faixa"].values()) == 6163 and d["aptos_2025"]["por_faixa"]["C"] == 2084
+
+
+def test_validacao_nome(d):
+    v = d["validacao_nome"]
+    assert v["lista2025_x_base"]["pares_comparaveis"] == v["lista2025_x_base"]["cpf_confere"] == 5844
+    assert v["lista2025_x_caderno2024"]["pares_comparaveis"] == v["lista2025_x_caderno2024"]["dia_mes_nascimento_confere"] == 6120
+
+
+def test_situacao_2026(d):
+    assert seg(d, "C", situacao="ativo") == 940
+    assert seg(d, "C", situacao="inadimplente") == 259 and seg(d, "C", situacao="encerrado") == 485 and seg(d, "C", situacao="sem_contrato") == 496
+    assert 2180 - seg(d, "C", situacao="ativo") == 1240
+    assert sum(seg(d, "C", historico="nenhuma_lista", situacao=s) for s in ("inadimplente", "encerrado", "sem_contrato")) == 857
+    assert seg(d, "P", situacao="ativo") == 842 and seg(d, "P", situacao="sem_contrato") == 102
+
+
+def test_sem_registro(d):
+    s = d["sensibilidade_nome"]["C"]
+    assert s["sem_contrato_exato"] == 496 and 25 <= s["grafia_diferente_estimada"] <= 35
+    cob = d["validacao_nome"]["cobertura_da_base"]
+    assert cob["caderno_2024"] / cob["de"] > .98
+
+
+def test_sumiram(d):
+    a = d["ativos_nov2025"]["C"]
+    assert a["na_lista_2025"] - a["nas_duas"] == 928 and a["nomes"] == 2316
+
+
+def test_registro_de_afirmacoes_bem_formado():
+    import csv, pathlib
+    linhas = list(csv.reader(open(pathlib.Path(__file__).parents[1] / "afirmacoes" / "afirmacoes.csv", encoding="utf-8")))
+    validas = {"confirmada", "estimativa", "rebaixada", "retirada", "nao verificada"}
+    assert all(len(l) == 8 for l in linhas if l)
+    assert all(l[6] in validas for l in linhas[1:] if l)
