@@ -86,3 +86,10 @@
 - A48: votos de 2025 na lista e em separado, por chapa. A49: o que a Portaria 047 diz do voto em separado em 2026.
 - Pedido 6: as seções de 2026 estão no art. 13 da Portaria 047; o pedido passa a pedir o complemento desse artigo.
 - Dossiê: slide novo "Por que o canal segue aberto em 2026"; a base auditável lista as fontes.
+
+## 2026-11-16 · rascunhos das petições e Contribuintes em separado
+
+- Nove rascunhos de petição em Google Docs, um por pedido, com link aberto; ligados no documento geral, em `docs/pedidos.md` e na aba Pedidos.
+- A50: voto de Contribuinte na lista e na urna 9. A Chapa 20 fez 59% dentro e fora da lista; o ganho foi de volume (251 votos, contra 14 em 2024).
+- Dossiê: o slide do voto em separado passa a tratar só de Contribuintes.
+- Documento geral: "portaria das seções" corrigido para o art. 13 da Portaria 047 e a portaria dos mesários.

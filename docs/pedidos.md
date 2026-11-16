@@ -27,6 +27,20 @@ O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. A
 | 11/12 | Conferência final dos pagamentos; quantitativo do pedido 7 |
 | 12/12 | Eleição, das 8h às 18h. Fiscal em cada urna própria; impugnação por urna |
 
+## Rascunhos das petições
+
+Um Google Doc por pedido, já no formato de petição, aberto a quem tiver o link. O documento geral continua restrito.
+
+- [Pedido 1 · Lista oficial em planilha](https://docs.google.com/document/d/1ANe5reGk0poNWV1GwzmFE5tmfKCa_Nz0KMZXM5rI0Co/edit?usp=sharing)
+- [Pedido 2 · Portaria 002 na íntegra](https://docs.google.com/document/d/14jz1GiFqUik_QzhZCxOoh-YDMX76R8uYNm9eOG36pjI/edit?usp=sharing)
+- [Pedido 3 · Títulos isentos com titular novo](https://docs.google.com/document/d/1MvolOSS1zUJW9sZu4nE6AZeMdSXb3IyoRyg1jNXxlDk/edit?usp=sharing)
+- [Pedido 4 · Ordem à ticketeira](https://docs.google.com/document/d/1r_4xSv2-v0660KkuuUdeEUu6CQKgVwP61xMPg5sUgQQ/edit?usp=sharing)
+- [Pedido 5 · Preservação dos registros](https://docs.google.com/document/d/1b6O-XnhZo4oYvyVtrV7rVIQD5Ks79YsGh5CTqQD-NDo/edit?usp=sharing)
+- [Pedido 6 · Urna própria por grupo](https://docs.google.com/document/d/17HfXkiWeQymdks4GtcHRZZjezfxegeoml5uy85asW9I/edit?usp=sharing)
+- [Pedido 7 · Mensalidade de novembro pelo titular](https://docs.google.com/document/d/1fvIyWJZXLzO9K-NLV916HDUicrgvyVbFC1HIiOf2qB4/edit?usp=sharing)
+- [Pedido 8 · Auditoria externa](https://docs.google.com/document/d/13bC2Ne6o8SGEVbRKITne0Bo9VY65IQKFadr2Zl2fdLM/edit?usp=sharing)
+- [Pedido 9 · Voto em separado e controle da lista](https://docs.google.com/document/d/1k9N6F_T4KX5AaKM2o1gxNvxFfk8MJaQlRJ0eJkJzR-E/edit?usp=sharing)
+
 ## Etapa 1 · Escrutinar
 
 Dados para identificar e contar cada grupo. Protocolar agora, uma petição por pedido, com resposta pedida em 3 dias úteis.
