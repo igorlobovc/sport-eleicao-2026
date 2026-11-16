@@ -1,0 +1,57 @@
+"""Isentos (Remido, Subscritor, Proprietário, Benemérito): admissões por ano no caderno de 2024
+e nomes novos na listagem de 2026, classificados pela base de contratos de 29/11/2025.
+Grava dados/isentos.json. Não imprime nem grava dado pessoal."""
+from __future__ import annotations
+import collections, json
+import aproximado, carregar as c
+
+CATS = (("REMID", "Remido"), ("SUBSCRITOR", "Subscritor"), ("PROPRIETARI", "Proprietário"), ("BENEMERIT", "Benemérito"))
+
+
+def categoria(s: str) -> str | None:
+    n = c.norm(s)
+    return next((v for k, v in CATS if n.startswith(k)), None)
+
+
+def main() -> dict:
+    cad, l26, base = c.caderno_2024(), c.listagem_2026(), c.base_contratos()
+    i24 = [r for r in cad if r["faixa"] == "I"]
+    i26 = [r for r in l26 if r["faixa"] == "I"]
+    n_i24 = {r["nome"] for r in i24}
+    por_nome = collections.defaultdict(list)
+    for r in base: por_nome[r["nome"]].append(r)
+    idx = (aproximado.indice(base), aproximado.indice(cad))
+    viz = lambda r: bool(aproximado.vizinho(r, idx[0]) or aproximado.vizinho(r, idx[1]))
+
+    def classe(r) -> str:
+        b = por_nome.get(r["nome"], [])
+        if any(x["faixa"] == "I" for x in b): return "titulo_isento_na_base"
+        return "so_contrato_pagante" if b else "sem_contrato"
+
+    adm = collections.Counter((r["adm"].year, categoria(r["cat"])) for r in i24 if r["adm"])
+    dia = collections.Counter(r["adm"] for r in i24 if r["adm"])
+    novos = [r for r in i26 if r["nome"] not in n_i24]
+    antigos = [r for r in i26 if r["nome"] in n_i24]
+    cls = collections.Counter((classe(r), categoria(r["cat"])) for r in novos)
+    sem_titulo = [r for r in novos if classe(r) != "titulo_isento_na_base"]
+    s26 = {r["nome"] for r in i26}
+    out = dict(
+        categorias_2024=dict(collections.Counter(categoria(r["cat"]) for r in i24)),
+        categorias_2026=dict(collections.Counter(categoria(r["cat"]) for r in i26)),
+        admissao_por_ano={str(a): {k: adm[(a, k)] for _, k in CATS if adm[(a, k)]} for a in sorted({a for a, _ in adm}) if a >= 2009},
+        maiores_lotes_por_dia=[dict(dia=str(d), n=n) for d, n in dia.most_common(3)],
+        nomes_novos_2026=len(novos),
+        nomes_novos_por_classe={f"{k}|{cat}": n for (k, cat), n in sorted(cls.items())},
+        sem_titulo_isento_na_base=len(sem_titulo),
+        sem_titulo_com_vizinho_aproximado=sum(viz(r) for r in sem_titulo),
+        controle_vizinho=dict(n=len(antigos), com_vizinho=sum(viz(r) for r in antigos)),
+        isentos_2024_fora_de_2026=sum(1 for n in n_i24 if n not in s26),
+        cobertura_base=dict(isentos_2024=len(n_i24), com_titulo_isento_na_base=len(n_i24 & {r["nome"] for r in base if r["faixa"] == "I"})),
+    )
+    (c.RAIZ / "dados" / "isentos.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    r = main()
+    print({k: r[k] for k in ("nomes_novos_2026", "sem_titulo_isento_na_base", "sem_titulo_com_vizinho_aproximado", "controle_vizinho", "isentos_2024_fora_de_2026", "cobertura_base")})

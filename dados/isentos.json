@@ -1,0 +1,136 @@
+{
+ "categorias_2024": {
+  "Remido": 1654,
+  "Benemérito": 162,
+  "Proprietário": 215,
+  "Subscritor": 1274
+ },
+ "categorias_2026": {
+  "Benemérito": 165,
+  "Subscritor": 1276,
+  "Remido": 1701,
+  "Proprietário": 223
+ },
+ "admissao_por_ano": {
+  "2009": {
+   "Remido": 34,
+   "Subscritor": 18,
+   "Proprietário": 1
+  },
+  "2010": {
+   "Remido": 14,
+   "Subscritor": 5,
+   "Proprietário": 4,
+   "Benemérito": 2
+  },
+  "2011": {
+   "Remido": 28,
+   "Subscritor": 16,
+   "Proprietário": 3
+  },
+  "2012": {
+   "Remido": 15,
+   "Subscritor": 9,
+   "Proprietário": 1,
+   "Benemérito": 1
+  },
+  "2013": {
+   "Remido": 22,
+   "Subscritor": 5,
+   "Proprietário": 1
+  },
+  "2014": {
+   "Remido": 10,
+   "Subscritor": 4,
+   "Proprietário": 1
+  },
+  "2015": {
+   "Remido": 18,
+   "Subscritor": 3
+  },
+  "2016": {
+   "Remido": 31,
+   "Subscritor": 16
+  },
+  "2017": {
+   "Remido": 34,
+   "Subscritor": 10,
+   "Proprietário": 1,
+   "Benemérito": 29
+  },
+  "2018": {
+   "Remido": 20,
+   "Subscritor": 8,
+   "Proprietário": 1,
+   "Benemérito": 1
+  },
+  "2019": {
+   "Remido": 29,
+   "Subscritor": 15,
+   "Proprietário": 19
+  },
+  "2020": {
+   "Remido": 6,
+   "Subscritor": 3,
+   "Proprietário": 6,
+   "Benemérito": 3
+  },
+  "2021": {
+   "Remido": 17,
+   "Subscritor": 5,
+   "Proprietário": 130,
+   "Benemérito": 1
+  },
+  "2022": {
+   "Remido": 31,
+   "Subscritor": 21,
+   "Proprietário": 7
+  },
+  "2023": {
+   "Remido": 59,
+   "Subscritor": 16,
+   "Proprietário": 8,
+   "Benemérito": 2
+  }
+ },
+ "maiores_lotes_por_dia": [
+  {
+   "dia": "2008-07-17",
+   "n": 859
+  },
+  {
+   "dia": "2021-02-15",
+   "n": 124
+  },
+  {
+   "dia": "1995-04-06",
+   "n": 57
+  }
+ ],
+ "nomes_novos_2026": 191,
+ "nomes_novos_por_classe": {
+  "sem_contrato|Benemérito": 5,
+  "sem_contrato|Proprietário": 9,
+  "sem_contrato|Remido": 52,
+  "sem_contrato|Subscritor": 17,
+  "so_contrato_pagante|Benemérito": 1,
+  "so_contrato_pagante|Proprietário": 5,
+  "so_contrato_pagante|Remido": 50,
+  "so_contrato_pagante|Subscritor": 11,
+  "titulo_isento_na_base|Benemérito": 1,
+  "titulo_isento_na_base|Proprietário": 2,
+  "titulo_isento_na_base|Remido": 30,
+  "titulo_isento_na_base|Subscritor": 8
+ },
+ "sem_titulo_isento_na_base": 150,
+ "sem_titulo_com_vizinho_aproximado": 22,
+ "controle_vizinho": {
+  "n": 3174,
+  "com_vizinho": 265
+ },
+ "isentos_2024_fora_de_2026": 129,
+ "cobertura_base": {
+  "isentos_2024": 3260,
+  "com_titulo_isento_na_base": 3228
+ }
+}

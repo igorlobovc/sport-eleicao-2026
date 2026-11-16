@@ -58,3 +58,12 @@ def test_registro_de_afirmacoes_bem_formado():
     validas = {"confirmada", "estimativa", "rebaixada", "retirada", "nao verificada"}
     assert all(len(l) == 8 for l in linhas if l)
     assert all(l[6] in validas for l in linhas[1:] if l)
+
+
+def test_isentos():
+    import isentos
+    r = isentos.main()
+    assert r["categorias_2024"] == {"Remido": 1654, "Benemérito": 162, "Proprietário": 215, "Subscritor": 1274}
+    assert r["categorias_2026"] == {"Remido": 1701, "Benemérito": 165, "Proprietário": 223, "Subscritor": 1276}
+    assert r["nomes_novos_2026"] == 191 and r["sem_titulo_isento_na_base"] == 150
+    assert sum(r["admissao_por_ano"]["2021"].values()) == 153 and r["maiores_lotes_por_dia"][1] == {"dia": "2021-02-15", "n": 124}
