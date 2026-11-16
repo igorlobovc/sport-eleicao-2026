@@ -34,6 +34,13 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - Parecer técnico de 19/10/2026, Anexo I da Portaria 002/2026-CE: números sob tarja atestados pela camada de texto (A16, A17, A32). Uso interno.
 - E-mail de 06/12/2025 com o requerimento da lista de aptos e a resposta da Comissão.
 
+## Resultado de 2025, duas fontes a mais (lidas em 16/11/2026)
+- Nota do clube de 15/12/2025, com a apuração urna a urna: https://sportrecife.com.br/o-clube/matheus-souto-maior-e-eleito-presidente-do-sport/ . Total de 1.683, 13 nulos e 2 brancos.
+- NE45 de 15/12/2025: https://ne45.com.br/2025/12/15/matheus-souto-maior-presidente-sport/ . 6.163 aptos, 1.683 votantes, 795, 737 e 138 votos, 13 nulos e 2 brancos.
+
+## Chapa 20 de 2024 (arquivos fora do repositório, ver fontes/MANIFESTO.csv)
+- Análise de requisitos da Comissão para o conselho da Chapa 20 de 2024, em três leituras por OCR do mesmo PDF (A43).
+
 ## Página do clube com todos os documentos
 - https://sportrecife.com.br/eleicoes/
 

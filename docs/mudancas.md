@@ -53,3 +53,10 @@
 - A35: resultado oficial da Ata de Proclamação. O total passa de 1.685 (soma por urna) para 1.683 cédulas.
 - A36 a A38: participação dos Isentos (24,4%, 48,6%, 49,6%) e fluxo 2025 para 2026 em `src/isentos.py`. A30 passa de não verificada a estimativa.
 - A39 e `docs/pedidos.md`: pedidos revistos, de dez para nove, com a forma usada pela Comissão em 2025.
+
+## 2026-11-16 · períodos, ticketeira e conselho de 2024
+
+- `src/fluxo.py` e `dados/fluxo_2025_2026.json`: quem ficou, quem saiu e de onde vem cada apto de 2026 (A40 a A42).
+- `src/chapa20_2024.py` e `dados/chapa20_2024.json`: integrantes do conselho da Chapa 20 de 2024 que seguem aptos (A43, estimativa: fonte em OCR).
+- `docs/pedidos.md`: o pedido 7 vira ordem à ticketeira; sete itens por retrato e janela (T1 a T7). O pagamento por terceiros passa a contagem por dia.
+- A35: resultado de 2025 conferido em mais duas fontes. A Ata registra nenhum branco; a nota do clube e o NE45, dois.

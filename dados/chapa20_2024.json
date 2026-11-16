@@ -1,0 +1,42 @@
+{
+ "lidos": 191,
+ "localizados_no_caderno_2024": {
+  "n": 160,
+  "na_lista_2025": 88,
+  "na_listagem_2026": 96
+ },
+ "por_tipo": {
+  "NATO": {
+   "n": 13,
+   "na_lista_2025": 6,
+   "na_listagem_2026": 11
+  },
+  "TITULAR": {
+   "n": 115,
+   "na_lista_2025": 66,
+   "na_listagem_2026": 69
+  },
+  "SUPLENTE": {
+   "n": 32,
+   "na_lista_2025": 16,
+   "na_listagem_2026": 16
+  }
+ },
+ "por_faixa_2024": {
+  "C": {
+   "n": 62,
+   "na_lista_2025": 29,
+   "na_listagem_2026": 23
+  },
+  "P": {
+   "n": 61,
+   "na_lista_2025": 30,
+   "na_listagem_2026": 37
+  },
+  "I": {
+   "n": 37,
+   "na_lista_2025": 29,
+   "na_listagem_2026": 36
+  }
+ }
+}
