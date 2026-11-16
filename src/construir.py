@@ -116,7 +116,7 @@ def main() -> dict:
                                                         lista_2025=sum(1 for x in L25 if x["nome"] in bn), de_2025=len(L25),
                                                         listagem_2026=sum(1 for x in L26 if x["nome"] in bn), de_2026=len(L26)))
     DADOS.mkdir(exist_ok=True)
-    (DADOS / "cruzamentos.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DADOS / "cruzamentos.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
 

@@ -66,4 +66,16 @@ def test_isentos():
     assert r["categorias_2024"] == {"Remido": 1654, "Benemérito": 162, "Proprietário": 215, "Subscritor": 1274}
     assert r["categorias_2026"] == {"Remido": 1701, "Benemérito": 165, "Proprietário": 223, "Subscritor": 1276}
     assert r["nomes_novos_2026"] == 191 and r["sem_titulo_isento_na_base"] == 150
-    assert sum(r["admissao_por_ano"]["2021"].values()) == 153 and r["maiores_lotes_por_dia"][1] == {"dia": "2021-02-15", "n": 124}
+    assert r["admissao_por_ano"]["2021"] == 153 and r["admissao_por_ano"]["2022"] == 59 and r["admissao_por_ano"]["2023"] == 85
+    assert r["maiores_lotes_por_dia"][1] == {"dia": "2021-02-15", "n": 124}
+    assert r["nomes_novos_por_classe"] == {"sem_contrato": 83, "so_contrato_pagante": 67, "titulo_isento_na_base": 41}
+
+
+def test_dados_sem_contagem_abaixo_de_cinco():
+    """AGENTS.md, regra 1: agregado de pessoas com menos de 5 não vai para dados/."""
+    def pequenos(o):
+        if isinstance(o, dict): return sum(pequenos(v) for v in o.values())
+        if isinstance(o, list): return sum(pequenos(v) for v in o)
+        return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
+    for nome in ("cruzamentos.json", "isentos.json"):
+        assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome

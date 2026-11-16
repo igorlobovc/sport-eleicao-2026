@@ -35,7 +35,7 @@
     "Ativo-não-renovado": 300,
     "(vazio)": 153,
     "Upgrade": 13,
-    "Downgrade": 1
+    "Downgrade": "menos de 5"
    }
   }
  },
@@ -96,12 +96,12 @@
    "C": 2084,
    "I": 2996,
    "P": 1082,
-   "sem": 1
+   "sem": "menos de 5"
   },
   "origem_da_faixa": {
    "caderno": 6120,
    "base": 42,
-   "nenhuma": 1
+   "nenhuma": "menos de 5"
   },
   "admissao_maxima": "2023-12-15",
   "sem_plano_ativo_em_nov2025": {
@@ -147,7 +147,7 @@
     "faixa": "C",
     "historico": "lista_2025",
     "situacao": "sem_contrato",
-    "n": 1
+    "n": "menos de 5"
    },
    {
     "faixa": "C",
@@ -249,7 +249,7 @@
     "faixa": "I",
     "historico": "so_lista_2024",
     "situacao": "encerrado",
-    "n": 2
+    "n": "menos de 5"
    },
    {
     "faixa": "I",
@@ -321,7 +321,7 @@
     "faixa": "P",
     "historico": "so_lista_2024",
     "situacao": "sem_contrato",
-    "n": 1
+    "n": "menos de 5"
    }
   ],
   "faixa_situacao": [
@@ -421,7 +421,7 @@
   {
    "movimento": "fica",
    "faixa": "sem",
-   "n": 1
+   "n": "menos de 5"
   },
   {
    "movimento": "sai",

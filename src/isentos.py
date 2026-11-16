@@ -38,17 +38,19 @@ def main() -> dict:
     out = dict(
         categorias_2024=dict(collections.Counter(categoria(r["cat"]) for r in i24)),
         categorias_2026=dict(collections.Counter(categoria(r["cat"]) for r in i26)),
-        admissao_por_ano={str(a): {k: adm[(a, k)] for _, k in CATS if adm[(a, k)]} for a in sorted({a for a, _ in adm}) if a >= 2009},
+        admissao_por_ano={str(a): sum(adm[(a, k)] for _, k in CATS) for a in sorted({a for a, _ in adm}) if a >= 2009},
+        admissao_por_ano_lotes={f"{a}|{k}": n for (a, k), n in sorted(adm.items()) if a >= 2009 and n >= 25 and k in ("Proprietário", "Benemérito")},
         maiores_lotes_por_dia=[dict(dia=str(d), n=n) for d, n in dia.most_common(3)],
         nomes_novos_2026=len(novos),
-        nomes_novos_por_classe={f"{k}|{cat}": n for (k, cat), n in sorted(cls.items())},
+        nomes_novos_por_classe=dict(collections.Counter(classe(r) for r in novos)),
+        sem_titulo_por_categoria=dict(collections.Counter(categoria(r["cat"]) for r in sem_titulo)),
         sem_titulo_isento_na_base=len(sem_titulo),
         sem_titulo_com_vizinho_aproximado=sum(viz(r) for r in sem_titulo),
         controle_vizinho=dict(n=len(antigos), com_vizinho=sum(viz(r) for r in antigos)),
         isentos_2024_fora_de_2026=sum(1 for n in n_i24 if n not in s26),
         cobertura_base=dict(isentos_2024=len(n_i24), com_titulo_isento_na_base=len(n_i24 & {r["nome"] for r in base if r["faixa"] == "I"})),
     )
-    (c.RAIZ / "dados" / "isentos.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (c.RAIZ / "dados" / "isentos.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
 
