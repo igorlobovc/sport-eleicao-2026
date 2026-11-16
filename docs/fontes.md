@@ -34,8 +34,32 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - Parecer técnico de 19/10/2026, Anexo I da Portaria 002/2026-CE: números sob tarja atestados pela camada de texto (A16, A17, A32). Uso interno.
 - E-mail de 06/12/2025 com o requerimento da lista de aptos e a resposta da Comissão.
 
-## Página do clube com todos os documentos
-- https://sportrecife.com.br/eleicoes/
+## Resultado de 2025, duas fontes a mais (lidas em 16/11/2026)
+- Nota do clube de 15/12/2025, com a apuração urna a urna: https://sportrecife.com.br/o-clube/matheus-souto-maior-e-eleito-presidente-do-sport/ . Total de 1.683, 13 nulos e 2 brancos.
+- NE45 de 15/12/2025: https://ne45.com.br/2025/12/15/matheus-souto-maior-presidente-sport/ . 6.163 aptos, 1.683 votantes, 795, 737 e 138 votos, 13 nulos e 2 brancos.
+
+## Chapa 20 de 2024 (arquivos fora do repositório, ver fontes/MANIFESTO.csv)
+- Análise de requisitos da Comissão para o conselho da Chapa 20 de 2024, em três leituras por OCR do mesmo PDF (A43).
+
+## Lealdade ao Sport, 2022 (arquivo fora do repositório)
+- Lista de contatos do conselho da chapa de Luciano Bivar e Augusto Caldas, 154 nomes (A45). Tem telefone: não transcrever.
+
+## Achados no computador em 16/11/2026, ainda não lidos
+- "Documentos chapa Yuri.pdf" (Internxt, 159 MB, só na nuvem).
+- "Conselhos Deliberativos" e "Hora 20 Chapa" (planilhas no Drive igor@sharkfm.net, de 2021).
+- Ata da Comissão de 12/12/2024, "ajuste de condutas", na página de eleições do clube.
+
+## Páginas do clube com os documentos
+- 2026: https://sportrecife.com.br/eleicoes2026/ (criada em 24/09/2026; 17 itens em 16/11). Era a página que faltava: a de baixo só tem 2024 e 2025.
+- 2024 e 2025: https://sportrecife.com.br/eleicoes/
+
+## Lidos em 16/11/2026 na página de 2026
+- Portaria 003/2026-CE, de 09/11: 18 seções, duas de voto em separado (03 e 09), dois mesários por seção, sem critério de quem vota em separado. https://sportrecife.com.br/wp-content/uploads/2026/11/PORTARIA-003.2026-CE.pdf
+- Despacho de 14/11 no Requerimento 003/2026-CE: Chapa 20 Pelo Sport Todos (requerente) e Chapa 10 Raça e Tradição; registros em análise; calendário mantido. https://sportrecife.com.br/wp-content/uploads/2026/11/decisao-requerimento-no-003.2026-CE-PAULO-BIVAR-antecipacao-da-eleicao-14.11.2026-1.pdf
+- Decisão 004/2026, de 11/11, cinco assinaturas: tempo de sócio dependente não conta para os dois anos. https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO-Requerimento-no-004.2026-CE-janderson-chaves-ass.pdf
+- Consulta de aptidão: 2 anos "corrido ou alternado"; formulário de relato de inconsistência. https://consulta-eleitoral.sportrecife.com.br/
+- Portaria 047/2026: arquivo subido ao site em 10/10/2026, 14h23 (biblioteca de mídia do site).
+- Não lidos: minuta da Portaria 048/2026-PREXEC, Ofício 060/2026, Portaria 050/2026, Portaria 001/2026-CE, editais, relatórios mensais de sócios. https://sportrecife.com.br/wp-content/uploads/2026/11/Relatorio-Socios-_-Assinaturas-Adm-OUTUBRO.pdf
 
 ## Ainda não lidos
 - Ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.

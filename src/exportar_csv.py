@@ -1,0 +1,53 @@
+"""Área de dados comparativos: grava em dados/csv/ as tabelas conferidas, uma medida por linha.
+Lê só os JSON de dados/ (agregados, sem dado pessoal). testes/test_cruzamentos.py::test_csv_em_dia garante que estão em dia."""
+from __future__ import annotations
+import csv, io, json
+import carregar as c
+
+D = c.RAIZ / "dados"
+FX = {"C": "Contribuinte", "P": "Patrimonial", "I": "Isento"}
+
+
+def tabelas() -> dict[str, list[list]]:
+    j = lambda n: json.loads((D / n).read_text(encoding="utf-8"))
+    cmp_, flx, ise, ch, le, cr = j("comparacao_listas.json"), j("fluxo_2025_2026.json"), j("isentos.json"), j("chapa20_2024.json"), j("lealdade_2022.json"), j("cruzamentos.json")
+    t = {}
+    t["aptos_por_lista_e_faixa"] = [["lista", "faixa", "aptos", "sem_contrato_na_base_29_11_2025"]] + [[a, FX[f], v["aptos"], v["sem_contrato"]] for a, d in cmp_.items() for f, v in d["por_faixa"].items()]
+    t["fluxo_2025_2026"] = [["faixa_em_2025", "seguem_em_2026", "sairam"]] + [[FX[f], v["seguem"], v["sairam"]] for f, v in flx["aptos_2025"].items()]
+    t["origem_aptos_2026"] = [["faixa_em_2026", "origem", "aptos"]] + [[FX[f], o, n] for f, d in flx["aptos_2026_por_origem"].items() for o, n in d.items()]
+    t["novos_2026_situacao_na_base"] = [["faixa_em_2026", "situacao_em_29_11_2025", "aptos"]] + [[FX[f], s, n] for f, d in flx["nem_2024_nem_2025_por_situacao_na_base"].items() for s, n in d.items()]
+    t["isentos_categorias"] = [["lista", "categoria", "aptos"]] + [[a, k, n] for a in ("2024", "2026") for k, n in sorted(ise[f"categorias_{a}"].items())]
+    t["isentos_admissao_por_ano"] = [["ano_de_admissao", "isentos_aptos_em_2024"]] + [[a, n] for a, n in ise["admissao_por_ano"].items()]
+    p = ise["fluxo_2025_2026"]
+    t["isentos_participacao"] = [["lista", "aptos", "isentos"]] + [[a, v["aptos"], v["isentos"]] for a, v in p["participacao"].items()]
+    t["isentos_titular_novo"] = [["grupo", "nomes"]] + [["isentos em 2026 que não eram isentos em 2024", ise["nomes_novos_2026"]]] + [[k, n] for k, n in ise["nomes_novos_por_classe"].items()] + [["entraram desde a lista de 2025", p["entraram"]], ["saíram desde a lista de 2025", p["sairam"]]]
+    t["conselhos"] = [["conselho", "faixa_no_caderno_2024", "localizados_no_caderno_2024", "na_lista_2025", "na_listagem_2026"]] \
+        + [["Chapa 20 de 2024", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in ch["por_faixa_2024"].items()] \
+        + [["Lealdade ao Sport de 2022", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in le["por_faixa_2024"].items()]
+    t["resultado_2025"] = [["fonte", "total", "validos", "nulos", "brancos", "chapa_20", "chapa_30", "chapa_10"],
+                           ["Ata de Proclamação de 15/12/2025", 1683, 1670, 13, 0, 795, 737, 138],
+                           ["Nota do clube de 15/12/2025", 1683, 1670, 13, 2, 795, 737, 138],
+                           ["NE45 de 15/12/2025", 1683, 1670, 13, 2, 795, 737, 138]]
+    v = cr["validacao_nome"]
+    t["validacao_do_metodo"] = [["teste", "pares_comparaveis", "conferem"],
+                                ["lista de 2025 x base: CPF mascarado igual", v["lista2025_x_base"]["pares_comparaveis"], v["lista2025_x_base"]["cpf_confere"]],
+                                ["lista de 2025 x caderno de 2024: dia e mês de nascimento iguais", v["lista2025_x_caderno2024"]["pares_comparaveis"], v["lista2025_x_caderno2024"]["dia_mes_nascimento_confere"]],
+                                ["caderno de 2024: nomes presentes na base", v["cobertura_da_base"]["de"], v["cobertura_da_base"]["caderno_2024"]],
+                                ["lista de 2025: nomes presentes na base", v["cobertura_da_base"]["de_2025"], v["cobertura_da_base"]["lista_2025"]],
+                                ["listagem de 2026: nomes presentes na base", v["cobertura_da_base"]["de_2026"], v["cobertura_da_base"]["listagem_2026"]]]
+    return t
+
+
+def texto(linhas) -> str:
+    o = io.StringIO(); csv.writer(o, lineterminator="\n").writerows(linhas); return o.getvalue()
+
+
+def main() -> dict:
+    (D / "csv").mkdir(exist_ok=True)
+    t = tabelas()
+    for nome, linhas in t.items(): (D / "csv" / f"{nome}.csv").write_text(texto(linhas), encoding="utf-8")
+    return {k: len(v) - 1 for k, v in t.items()}
+
+
+if __name__ == "__main__":
+    print(main())

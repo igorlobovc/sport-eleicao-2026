@@ -53,3 +53,52 @@
 - A35: resultado oficial da Ata de Proclamação. O total passa de 1.685 (soma por urna) para 1.683 cédulas.
 - A36 a A38: participação dos Isentos (24,4%, 48,6%, 49,6%) e fluxo 2025 para 2026 em `src/isentos.py`. A30 passa de não verificada a estimativa.
 - A39 e `docs/pedidos.md`: pedidos revistos, de dez para nove, com a forma usada pela Comissão em 2025.
+
+## 2026-11-16 · períodos, ticketeira e conselho de 2024
+
+- `src/fluxo.py` e `dados/fluxo_2025_2026.json`: quem ficou, quem saiu e de onde vem cada apto de 2026 (A40 a A42).
+- `src/chapa20_2024.py` e `dados/chapa20_2024.json`: integrantes do conselho da Chapa 20 de 2024 que seguem aptos (A43, estimativa: fonte em OCR).
+- `docs/pedidos.md`: o pedido 7 vira ordem à ticketeira; sete itens por retrato e janela (T1 a T7). O pagamento por terceiros passa a contagem por dia.
+- A35: resultado de 2025 conferido em mais duas fontes. A Ata registra nenhum branco; a nota do clube e o NE45, dois.
+
+## 2026-11-16 · Lealdade de 2022, área de CSV e premissas
+
+- `src/lealdade_2022.py` e `dados/lealdade_2022.json`: conselho da chapa de Luciano Bivar e Augusto Caldas (2022) contra as listas (A45, A46).
+- `dados/csv/`: onze tabelas conferidas para análise comparativa, geradas por `src/exportar_csv.py`, com teste de sincronia.
+- `docs/metodo.md` e `docs/premissas.md`: como o método foi conferido e as onze premissas da versão atual. A47: a lista publicada de 2025 não é o rol completo.
+- Painel: aba Dados; lembretes revistos.
+
+## 2026-11-16 · pedidos em três etapas
+
+- `docs/pedidos.md`: oito pedidos em cronologia. Etapa 1, dados (1 a 5); etapa 2, auditoria externa, só depois de recebidos os dados (6); etapa 3, dia da eleição (7 e 8). Cada pedido com lógica, fundamento e modelo.
+- Sai dos pedidos e dos lembretes o registro nominal de quem votou em cada urna nas eleições passadas.
+- O texto passa a morar no Google Doc "Sport 2026: pedidos em três etapas".
+
+## 2026-11-16 · premissa nova: isolar o voto fabricado
+
+- `docs/pedidos.md`: nove pedidos em quatro etapas (escrutinar, segregar e restringir, provar, impugnar), em torno de quatro grupos de risco: sem 24 meses, novos isentos, regularizados depois do prazo pela Portaria 002 e novembro pago por terceiro.
+- Entram a urna própria para cada grupo (pedido 6) e a restrição ao pagamento de novembro por CPF diferente do titular ou por CNPJ, com quantitativo se a Comissão admitir (pedido 7).
+- A auditoria externa continua condicionada à entrega dos dados (pedido 8).
+
+## 2026-11-16 · dossiê: 928, voto em separado e canal de 2026
+
+- Corrigido: o 928 conta Contribuintes com plano ativo em 29/11/2025 e aptos em 2025 que saíram da listagem. O dossiê e um indicador do painel diziam "votaram"; não há registro de quem votou.
+- A48: votos de 2025 na lista e em separado, por chapa. A49: o que a Portaria 047 diz do voto em separado em 2026.
+- Pedido 6: as seções de 2026 estão no art. 13 da Portaria 047; o pedido passa a pedir o complemento desse artigo.
+- Dossiê: slide novo "Por que o canal segue aberto em 2026"; a base auditável lista as fontes.
+
+## 2026-11-16 · rascunhos das petições e Contribuintes em separado
+
+- Nove rascunhos de petição em Google Docs, um por pedido, com link aberto; ligados no documento geral, em `docs/pedidos.md` e na aba Pedidos.
+- A50: voto de Contribuinte na lista e na urna 9. A Chapa 20 fez 59% dentro e fora da lista; o ganho foi de volume (251 votos, contra 14 em 2024).
+- Dossiê: o slide do voto em separado passa a tratar só de Contribuintes.
+- Documento geral: "portaria das seções" corrigido para o art. 13 da Portaria 047 e a portaria dos mesários.
+- Drive: pasta da eleição em cinco subpastas, com índice; dossiê em PDF; a Decisão 001/2024 passa a ser citada por cópia sem o carimbo da assinatura digital, aberta por link.
+
+## 2026-11-16 · página Eleições 2026 e lembretes
+
+- Achada a página de 2026 do clube, com 17 documentos. Corrigido: o painel dizia que não havia documento de 2026 publicado.
+- A portaria dos mesários de 2026 já saiu (Portaria 003/2026-CE, 09/11). O pedido 6 passa a pedir o complemento dela e do art. 13 da Portaria 047; a cobrança deixa de ter a portaria como prazo.
+- Em 2026 a oposição é a Chapa 20 e a situação, a Chapa 10. Nos dados de 2025 os números são os daquela eleição.
+- Lembretes refeitos: saem agência, PDF da listagem, conferência do CSV e data da Portaria 047; entram consulta de aptidão, Decisão 004, relatórios mensais e antecipação.
+

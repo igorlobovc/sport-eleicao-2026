@@ -1,0 +1,50 @@
+{
+ "aptos_2025": {
+  "C": {
+   "seguem": 917,
+   "sairam": 1167
+  },
+  "P": {
+   "seguem": 593,
+   "sairam": 489
+  },
+  "I": {
+   "seguem": 2943,
+   "sairam": 53
+  }
+ },
+ "aptos_2026_por_origem": {
+  "C": {
+   "lista_2025": 896,
+   "so_caderno_2024": 389,
+   "nem_2024_nem_2025": 895
+  },
+  "P": {
+   "lista_2025": 597,
+   "so_caderno_2024": 291,
+   "nem_2024_nem_2025": 345
+  },
+  "I": {
+   "lista_2025": 2961,
+   "so_caderno_2024": 243,
+   "nem_2024_nem_2025": 161
+  }
+ },
+ "nem_2024_nem_2025_por_situacao_na_base": {
+  "C": {
+   "ativo": 38,
+   "parado": 368,
+   "sem_contrato": 489
+  },
+  "P": {
+   "ativo": 128,
+   "parado": 116,
+   "sem_contrato": 101
+  },
+  "I": {
+   "ativo": 33,
+   "parado": 45,
+   "sem_contrato": 83
+  }
+ }
+}

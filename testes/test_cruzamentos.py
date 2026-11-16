@@ -93,3 +93,42 @@ def test_comparacao_das_tres_listas():
     assert (sem("2025", "C"), sem("2025", "P"), sem("2025", "I")) == (0, 0, 0) and r["2025"]["sem_contrato"] == 1
     assert [r["2025"]["por_faixa"][f]["aptos"] for f in "CPI"] == [2084, 1082, 2996]
     assert (sem("2026", "C"), sem("2026", "P"), sem("2026", "I")) == (496, 102, 83) and r["2026"]["sem_contrato"] == 681
+
+
+def test_fluxo_2025_2026():
+    import fluxo
+    r = fluxo.main()
+    assert r["aptos_2025"] == {"C": {"seguem": 917, "sairam": 1167}, "P": {"seguem": 593, "sairam": 489}, "I": {"seguem": 2943, "sairam": 53}}
+    o = r["aptos_2026_por_origem"]
+    assert o["C"] == {"lista_2025": 896, "so_caderno_2024": 389, "nem_2024_nem_2025": 895}
+    assert sum(sum(v.values()) for v in o.values()) == 6778
+    assert r["nem_2024_nem_2025_por_situacao_na_base"]["C"] == {"ativo": 38, "parado": 368, "sem_contrato": 489}
+
+
+def test_chapa20_2024():
+    import pytest
+    pytest.importorskip("rapidfuzz"); pytest.importorskip("docx")
+    import carregar, chapa20_2024
+    if not (carregar.FONTES / "chapa20_2024.xlsx").exists(): pytest.skip("fonte fora do repositório")
+    r = chapa20_2024.main()
+    assert r["lidos"] == 191 and r["localizados_no_caderno_2024"] == {"n": 160, "na_lista_2025": 88, "na_listagem_2026": 96}
+    assert r["por_faixa_2024"]["C"] == {"n": 62, "na_lista_2025": 29, "na_listagem_2026": 23}
+    assert r["por_faixa_2024"]["I"]["na_listagem_2026"] == 36
+
+
+def test_lealdade_2022():
+    import pytest
+    pytest.importorskip("rapidfuzz")
+    import carregar, lealdade_2022
+    if not (carregar.FONTES / "lealdade_2022.csv").exists(): pytest.skip("fonte fora do repositório")
+    r = lealdade_2022.main()
+    assert r["integrantes"] == 154 and r["presentes"] == {"2024": 101, "2025": 70, "2026": 93, "base": 137}
+    assert r["fora_de_2026"] == {"n": 61, "na_base": 46, "faixa_na_base": {"C": 32, "nao_localizado": 15, "P": 14}}
+    assert r["por_faixa_2024"]["I"] == {"n": 30, "na_lista_2025": 26, "na_listagem_2026": 30}
+
+
+def test_csv_em_dia():
+    """dados/csv/ tem de ser exatamente o que src/exportar_csv.py gera a partir dos JSON."""
+    import carregar, exportar_csv
+    for nome, linhas in exportar_csv.tabelas().items():
+        assert (carregar.RAIZ / "dados" / "csv" / f"{nome}.csv").read_text(encoding="utf-8") == exportar_csv.texto(linhas), nome

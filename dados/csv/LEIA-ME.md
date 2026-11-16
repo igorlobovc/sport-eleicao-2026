@@ -1,0 +1,20 @@
+# CSV conferidos para análise comparativa
+
+Uma medida por linha, só agregados. Cada arquivo sai de `src/exportar_csv.py`, que lê os JSON de `dados/`; o teste `test_csv_em_dia` falha se algum CSV ficar diferente do que o código gera. Contagem de pessoas entre 1 e 4 aparece como "menos de 5".
+
+| Arquivo | O que traz | De onde sai | Teste ou afirmação |
+|---|---|---|---|
+| `aptos_por_lista_e_faixa.csv` | Aptos por lista (2024, 2025, 2026) e faixa, e quantos não têm contrato na base de 29/11/2025 | src/comparacao.py | test_comparacao_das_tres_listas |
+| `fluxo_2025_2026.csv` | Aptos de 2025 que seguem e que saíram em 2026, por faixa | src/fluxo.py | test_fluxo_2025_2026 |
+| `origem_aptos_2026.csv` | Aptos de 2026 por onde já apareciam: lista de 2025, só caderno de 2024, nenhum dos dois | src/fluxo.py | test_fluxo_2025_2026 |
+| `novos_2026_situacao_na_base.csv` | Aptos de 2026 fora de 2024 e de 2025, pela situação na base de 29/11/2025 | src/fluxo.py | test_fluxo_2025_2026 |
+| `isentos_categorias.csv` | Isentos por categoria em 2024 e 2026 | src/isentos.py | test_isentos |
+| `isentos_admissao_por_ano.csv` | Admissões de Isentos por ano entre os aptos de 2024 | src/isentos.py | test_isentos |
+| `isentos_participacao.csv` | Aptos e Isentos em cada lista | src/isentos.py | test_isentos |
+| `isentos_titular_novo.csv` | Isentos de 2026 com titular novo, pela base de 29/11/2025 | src/isentos.py | test_isentos |
+| `conselhos.csv` | Integrantes de dois conselhos que seguem aptos, por faixa | src/chapa20_2024.py e src/lealdade_2022.py | test_chapa20_2024 e test_lealdade_2022 |
+| `resultado_2025.csv` | Resultado de 15/12/2025 em três fontes | leitura da Ata, da nota do clube e do NE45 | A35 |
+| `validacao_do_metodo.csv` | Conferência do cruzamento por nome contra CPF mascarado e data de nascimento | src/construir.py | test_validacao_nome |
+| `../apuracao_urnas.csv` | Votos por urna e candidato, de 2021 a 2025 | apurações oficiais | test_modelo.py |
+
+Método em `docs/metodo.md`; premissas em `docs/premissas.md`.

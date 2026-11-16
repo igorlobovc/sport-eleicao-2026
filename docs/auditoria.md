@@ -59,3 +59,16 @@ Cada teste roda sobre todos os registros e devolve contagem, sem nome. Limiares 
 Resultado parcial de T1 com o que temos (A31): contra a base de 29/11/2025, ficam sem registro
 496 Contribuintes, 102 Patrimoniais e 83 Isentos da listagem de 2026. No caderno de 2024 eram
 162, 60 e 29; na lista de 2025, nenhum.
+
+## Retratos e janelas (16/11/2026)
+
+Pedidos T1 a T7 em `docs/pedidos.md`. Três retratos fixam o quadro: 15/12/2025 (aptos de 2025), 20/01/2026 (última posição da Imply) e 17/03/2026 (primeira posição da BaladApp). As alterações e os pagamentos são lidos em seis janelas:
+
+| Período | Por que olhar |
+|---|---|
+| 21/01 a 17/03/2026 | 56 dias sem canal de pagamento: qualquer baixa aqui é manual |
+| 18/03 a 30/06/2026 | Regularização antes do limite do art. 107, §2º |
+| 01/07 a 13/10/2026 | Depois do limite de anistia, até o prazo de regularização |
+| 14/10 a 04/11/2026 | Entre a base do parecer e a listagem provisória; Portaria 002 em 19/10 |
+| 05/11 a 27/11/2026 | Da provisória à lista oficial |
+| 28/11 a 12/12/2026 | Da lista oficial ao voto |

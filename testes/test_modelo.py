@@ -47,3 +47,36 @@ def test_projecao():
 def test_simulacao():
     s = m.simular(n=4000)
     assert .70 < s["prob_oposicao_frente"] < .80 and s["saldo_p10"] < 0 < s["saldo_p90"]
+
+
+def test_separado_por_chapa():
+    """A48: votos de 2025 na lista (16 urnas) e em separado (urnas 3 e 9), por chapa."""
+    import csv, collections, pathlib
+    arq = pathlib.Path(__file__).resolve().parents[1] / "dados" / "apuracao_urnas.csv"
+    v = collections.defaultdict(collections.Counter)
+    for r in csv.DictReader(open(arq, encoding="utf-8")):
+        if r["eleicao"] == "2025": v["sep" if r["urna"] in ("3", "9") else "lista"][r["candidato"].split()[1] if r["candidato"].startswith("Chapa") else r["candidato"]] += int(r["votos"])
+    assert (v["lista"]["20"], v["lista"]["30"], v["lista"]["10"], sum(v["lista"].values())) == (521, 519, 81, 1129)
+    assert (v["sep"]["20"], v["sep"]["30"], v["sep"]["10"], sum(v["sep"].values())) == (274, 218, 57, 556)
+
+
+def test_separado_contribuinte():
+    """A50: voto de Contribuinte na lista (urnas 10 a 18) e em separado (urna 9), 2024 e 2025."""
+    import csv, collections, pathlib
+    arq = pathlib.Path(__file__).resolve().parents[1] / "dados" / "apuracao_urnas.csv"
+    v = collections.defaultdict(collections.Counter)
+    tot = collections.Counter()
+    for r in csv.DictReader(open(arq, encoding="utf-8")):
+        if r["eleicao"] not in ("2024", "2025"):
+            continue
+        nome = r["candidato"].split()[1] if r["candidato"].startswith("Chapa") else r["candidato"]
+        if r["eleicao"] == "2025":
+            tot[nome] += int(r["votos"])
+        if "Contribuinte" in r["secao"]:
+            v[(r["eleicao"], "sep" if r["urna"] == "9" else "lista")][nome] += int(r["votos"])
+    assert (sum(v[("2024", "lista")].values()), sum(v[("2024", "sep")].values())) == (1159, 14)
+    lista, sep = v[("2025", "lista")], v[("2025", "sep")]
+    assert (lista["20"], lista["30"], lista["10"], sum(lista.values())) == (305, 178, 26, 515)
+    assert (sep["20"], sep["30"], sep["10"], sum(sep.values())) == (148, 78, 23, 251)
+    assert (round(100 * lista["20"] / 515, 1), round(100 * sep["20"] / 251, 1)) == (59.2, 59.0)
+    assert (tot["30"] - sep["30"], tot["20"] - sep["20"]) == (659, 647)
