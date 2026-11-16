@@ -13,3 +13,9 @@
 - `src/isentos.py` e `dados/isentos.json`: admissões de Isentos por ano no caderno de 2024 e nomes novos na listagem de 2026, classificados pela base de 29/11/2025.
 - Afirmações A26 a A30. A30 (ritmo da gestão atual) fica como não verificada: falta data de admissão de 2024 em diante.
 - Estatuto, art. 10: Remido, Subscritor e Proprietário não admitem sócios novos; art. 34 §3º: o título passa só a descendente, até o segundo grau; art. 19: Benemérito depende do Conselho Deliberativo.
+
+## 2026-11-16 · máscara de contagem pequena
+
+- `carregar.mascarar` troca contagem de pessoas entre 1 e 4 por "menos de 5" ao gravar `dados/cruzamentos.json` e `dados/isentos.json`. A carga inicial tinha 27 células assim.
+- `dados/isentos.json` passa a trazer admissões por ano só no total, e os lotes de categoria a partir de 25.
+- Teste novo: `test_dados_sem_contagem_abaixo_de_cinco`.

@@ -93,3 +93,11 @@ def lista_2025(caminho: Path | None = None) -> list[dict]:
 
 def listagem_2026(caminho: Path | None = None) -> list[dict]:
     return [dict(nome=norm(n), tok=tokens(n), faixa=faixa(c), cat=c) for n, c in _db(caminho).execute("select nome, categoria from socios_2026 order by id")]
+
+
+def mascarar(o):
+    """Regra do AGENTS.md: contagem de pessoas entre 1 e 4 não vai para dados/. Vira 'menos de 5'."""
+    if isinstance(o, dict): return {k: mascarar(v) for k, v in o.items()}
+    if isinstance(o, list): return [mascarar(v) for v in o]
+    if isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5: return "menos de 5"
+    return o

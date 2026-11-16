@@ -5,7 +5,7 @@ Leia inteiro antes de mexer. Vale para toda sessão.
 ## 1. Dado pessoal
 
 - Nome, CPF, e-mail, matrícula, data de nascimento e telefone de sócio **não entram** em arquivo, commit, issue, pull request ou comentário. Nem mascarados, nem como exemplo.
-- `dados/` só tem contagens e taxas. Um agregado com menos de 5 pessoas vira "menos de 5".
+- `dados/` só tem contagens e taxas. Um agregado com menos de 5 pessoas vira "menos de 5" (`carregar.mascarar`, coberto por teste). Voto apurado por urna é dado público e não entra na regra.
 - Os arquivos brutos ficam fora do Git (`fontes/` está no `.gitignore`). Não tente subir, colar ou resumir linha a linha.
 - Não escreva que uma pessoa determinada pagou, fraudou ou foi beneficiada. A base não liga pagamento a ninguém.
 
