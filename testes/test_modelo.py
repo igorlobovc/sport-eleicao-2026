@@ -47,3 +47,14 @@ def test_projecao():
 def test_simulacao():
     s = m.simular(n=4000)
     assert .70 < s["prob_oposicao_frente"] < .80 and s["saldo_p10"] < 0 < s["saldo_p90"]
+
+
+def test_separado_por_chapa():
+    """A48: votos de 2025 na lista (16 urnas) e em separado (urnas 3 e 9), por chapa."""
+    import csv, collections, pathlib
+    arq = pathlib.Path(__file__).resolve().parents[1] / "dados" / "apuracao_urnas.csv"
+    v = collections.defaultdict(collections.Counter)
+    for r in csv.DictReader(open(arq, encoding="utf-8")):
+        if r["eleicao"] == "2025": v["sep" if r["urna"] in ("3", "9") else "lista"][r["candidato"].split()[1] if r["candidato"].startswith("Chapa") else r["candidato"]] += int(r["votos"])
+    assert (v["lista"]["20"], v["lista"]["30"], v["lista"]["10"], sum(v["lista"].values())) == (521, 519, 81, 1129)
+    assert (v["sep"]["20"], v["sep"]["30"], v["sep"]["10"], sum(v["sep"].values())) == (274, 218, 57, 556)

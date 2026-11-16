@@ -79,3 +79,10 @@
 - `docs/pedidos.md`: nove pedidos em quatro etapas (escrutinar, segregar e restringir, provar, impugnar), em torno de quatro grupos de risco: sem 24 meses, novos isentos, regularizados depois do prazo pela Portaria 002 e novembro pago por terceiro.
 - Entram a urna própria para cada grupo (pedido 6) e a restrição ao pagamento de novembro por CPF diferente do titular ou por CNPJ, com quantitativo se a Comissão admitir (pedido 7).
 - A auditoria externa continua condicionada à entrega dos dados (pedido 8).
+
+## 2026-11-16 · dossiê: 928, voto em separado e canal de 2026
+
+- Corrigido: o 928 conta Contribuintes com plano ativo em 29/11/2025 e aptos em 2025 que saíram da listagem. O dossiê e um indicador do painel diziam "votaram"; não há registro de quem votou.
+- A48: votos de 2025 na lista e em separado, por chapa. A49: o que a Portaria 047 diz do voto em separado em 2026.
+- Pedido 6: as seções de 2026 estão no art. 13 da Portaria 047; o pedido passa a pedir o complemento desse artigo.
+- Dossiê: slide novo "Por que o canal segue aberto em 2026"; a base auditável lista as fontes.
