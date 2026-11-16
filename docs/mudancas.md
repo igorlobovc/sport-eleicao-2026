@@ -24,3 +24,7 @@
 
 - Painel: Isentos na aba Tese (A26 a A29), dez pedidos revistos, afirmações A26 a A30 na aba Verificação.
 - `docs/pedidos.md`: resumo dos dez pedidos e o que mudou.
+
+## 2026-11-16 · dossiê do candidato
+
+- `dossie/`: fonte dos 13 slides do dossiê (fundo claro), com os números de A01 a A30. Substitui o PDF de 13/11, que usava o excesso de 196 votantes (A20) e a projeção antiga.
