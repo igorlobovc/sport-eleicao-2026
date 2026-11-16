@@ -67,3 +67,9 @@
 - `dados/csv/`: onze tabelas conferidas para análise comparativa, geradas por `src/exportar_csv.py`, com teste de sincronia.
 - `docs/metodo.md` e `docs/premissas.md`: como o método foi conferido e as onze premissas da versão atual. A47: a lista publicada de 2025 não é o rol completo.
 - Painel: aba Dados; lembretes revistos.
+
+## 2026-11-16 · pedidos em três etapas
+
+- `docs/pedidos.md`: oito pedidos em cronologia. Etapa 1, dados (1 a 5); etapa 2, auditoria externa, só depois de recebidos os dados (6); etapa 3, dia da eleição (7 e 8). Cada pedido com lógica, fundamento e modelo.
+- Sai dos pedidos e dos lembretes o registro nominal de quem votou em cada urna nas eleições passadas.
+- O texto passa a morar no Google Doc "Sport 2026: pedidos em três etapas".
