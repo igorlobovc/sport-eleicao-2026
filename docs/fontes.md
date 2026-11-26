@@ -63,3 +63,13 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 
 ## Ainda não lidos
 - Ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.
+
+## Chapas de 2026 e chapas de comparação (lidas em 26/11/2026)
+- Relação final da Chapa 10 Raça e Tradição, publicada em 25/11/2026 (traz CPF; fora do Git): https://sportrecife.com.br/wp-content/uploads/2026/11/CHAPA-10-RACA-E-TRADICAO-LUCIANO-BIVAR-RELACAO-FINAL-DE-MEMBROS.pdf
+- Relação final deferida da Chapa 20 Pelo Sport Todos, publicada em 25/11/2026: https://sportrecife.com.br/wp-content/uploads/2026/11/Relacao-Final-de-membros-deferida-Chapa-20.pdf
+- Decisões colegiadas de deferimento de 25/11/2026: https://sportrecife.com.br/wp-content/uploads/2026/11/Decisao-10-COL-25112026-assinada.pdf e https://sportrecife.com.br/wp-content/uploads/2026/11/Decisao-COL-DEFERIMENTO-20-assinado.pdf (lidas por resumo automático)
+- Chapa 20 de 2024 consolidada em 17/12/2024, o Conselho eleito para 2025-2026: https://sportrecife.com.br/wp-content/uploads/2024/12/CHAPA-20-CONSOLIDADA-17.12.2024.pdf
+- Chapa 10 de 2024 consolidada, derrotada: https://sportrecife.com.br/wp-content/uploads/2024/12/CHAPA-10-CONSOLIDADA-1.pdf
+- As duas chapas de 2024 são PDF digitalizado: os nomes foram transcritos da leitura automática para `fontes/` (fora do Git).
+- Chapa 30 de 2024 (Sport para Todos) foi indeferida em 06/12/2024 e não tem relação publicada: https://sportrecife.com.br/wp-content/uploads/2024/12/Decisao-Chapa-30-INDEFERIMENTO-assinado.pdf
+- Planilha fonte da verdade (Sheets, sem nomes): https://claude.ai/artifact/8NW3mccMBNn5hqBy6kw9De

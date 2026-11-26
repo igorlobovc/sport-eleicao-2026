@@ -127,6 +127,26 @@ def test_lealdade_2022():
     assert r["por_faixa_2024"]["I"] == {"n": 30, "na_lista_2025": 26, "na_listagem_2026": 30}
 
 
+def test_chapas_2026():
+    """A51 a A55: relações finais de 2026 contra o Conselho eleito em 2024, a Chapa 10 de 2024 e a Lealdade de 2022."""
+    import shutil
+    pytest.importorskip("rapidfuzz")
+    import carregar, chapas_2026
+    if not (carregar.FONTES / "chapa10_2026.pdf").exists() or not shutil.which("pdftotext"): pytest.skip("fonte fora do repositório")
+    r = chapas_2026.main()
+    c10, c20 = r["chapas"]["10"], r["chapas"]["20"]
+    assert c10["por_cargo"] == {"ca": 5, "nato": 17, "mesa": 4, "titular": 133, "suplente": 50} and c10["registros"] == 209
+    assert c20["por_cargo"] == {"ca": 5, "nato": 17, "mesa": 4, "titular": 130, "suplente": 50} and c20["registros"] == 206
+    assert (c10["eletivos"], c10["no_conselho_atual"]["total"], c10["na_chapa10_2024"]["total"], c10["na_lealdade_2022"]["total"], c10["em_alguma_chapa_anterior"], c10["em_nenhuma"]) == (190, 23, 55, 50, 93, 97)
+    assert (c20["eletivos"], c20["no_conselho_atual"]["total"], c20["na_chapa10_2024"]["total"], c20["na_lealdade_2022"]["total"], c20["em_alguma_chapa_anterior"], c20["em_nenhuma"]) == (189, 23, 19, 15, 50, 139)
+    assert r["tamanho_das_referencias"] == {"cd_atual": 183, "chapa10_2024": 183, "lealdade_2022": 154}
+    assert r["destino_das_chapas_anteriores"]["cd_atual"] == {"membros": 183, "na_chapa10_2026": 23, "na_chapa20_2026": 23, "nas_duas": 0, "em_nenhuma": 137}
+    assert r["destino_das_chapas_anteriores"]["chapa10_2024"] == {"membros": 183, "na_chapa10_2026": 55, "na_chapa20_2026": 19, "nas_duas": 0, "em_nenhuma": 109}
+    assert r["mesmo_nome_nas_duas_chapas_de_2026"] == 0
+    assert c10["categoria_declarada"] == {"sem_categoria": 9, "I": 70, "C": 48, "P": 63} and c20["categoria_declarada"] == {"P": 62, "I": 42, "sem_categoria": 3, "C": 82}
+    assert r["natos"] == {"em_2026": 17, "iguais_nas_duas_relacoes": 17, "em_2024": 17, "de_2026_que_ja_eram_em_2024": 14, "categoria_declarada_diferente_entre_as_relacoes": 7}
+
+
 def test_csv_em_dia():
     """dados/csv/ tem de ser exatamente o que src/exportar_csv.py gera a partir dos JSON."""
     import carregar, exportar_csv

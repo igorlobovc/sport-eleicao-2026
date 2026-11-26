@@ -1,0 +1,25 @@
+chapa_de_2026,medida,valor
+Chapa 10,cargo: ca,5
+Chapa 10,cargo: nato,17
+Chapa 10,cargo: mesa,menos de 5
+Chapa 10,cargo: titular,133
+Chapa 10,cargo: suplente,50
+Chapa 20,cargo: ca,5
+Chapa 20,cargo: nato,17
+Chapa 20,cargo: mesa,menos de 5
+Chapa 20,cargo: titular,130
+Chapa 20,cargo: suplente,50
+Chapa 10,categoria declarada: sem categoria,9
+Chapa 10,categoria declarada: Isento,70
+Chapa 10,categoria declarada: Contribuinte,48
+Chapa 10,categoria declarada: Patrimonial,63
+Chapa 20,categoria declarada: Patrimonial,62
+Chapa 20,categoria declarada: Isento,42
+Chapa 20,categoria declarada: sem categoria,menos de 5
+Chapa 20,categoria declarada: Contribuinte,82
+Chapa 10,localizados por nome: caderno_2024,138
+Chapa 10,localizados por nome: lista_2025,101
+Chapa 10,localizados por nome: listagem_2026,163
+Chapa 20,localizados por nome: caderno_2024,138
+Chapa 20,localizados por nome: lista_2025,96
+Chapa 20,localizados por nome: listagem_2026,165

@@ -10,7 +10,7 @@ FX = {"C": "Contribuinte", "P": "Patrimonial", "I": "Isento"}
 
 def tabelas() -> dict[str, list[list]]:
     j = lambda n: json.loads((D / n).read_text(encoding="utf-8"))
-    cmp_, flx, ise, ch, le, cr = j("comparacao_listas.json"), j("fluxo_2025_2026.json"), j("isentos.json"), j("chapa20_2024.json"), j("lealdade_2022.json"), j("cruzamentos.json")
+    cmp_, flx, ise, ch, le, cr, c26 = j("comparacao_listas.json"), j("fluxo_2025_2026.json"), j("isentos.json"), j("chapa20_2024.json"), j("lealdade_2022.json"), j("cruzamentos.json"), j("chapas_2026.json")
     t = {}
     t["aptos_por_lista_e_faixa"] = [["lista", "faixa", "aptos", "sem_contrato_na_base_29_11_2025"]] + [[a, FX[f], v["aptos"], v["sem_contrato"]] for a, d in cmp_.items() for f, v in d["por_faixa"].items()]
     t["fluxo_2025_2026"] = [["faixa_em_2025", "seguem_em_2026", "sairam"]] + [[FX[f], v["seguem"], v["sairam"]] for f, v in flx["aptos_2025"].items()]
@@ -24,6 +24,17 @@ def tabelas() -> dict[str, list[list]]:
     t["conselhos"] = [["conselho", "faixa_no_caderno_2024", "localizados_no_caderno_2024", "na_lista_2025", "na_listagem_2026"]] \
         + [["Chapa 20 de 2024", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in ch["por_faixa_2024"].items()] \
         + [["Lealdade ao Sport de 2022", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in le["por_faixa_2024"].items()]
+    REF = (("no_conselho_atual", "Conselho atual (Chapa 20 de 2024, eleita)"), ("na_chapa10_2024", "Chapa 10 de 2024 (derrotada)"), ("na_lealdade_2022", "Lealdade ao Sport de 2022 (derrotada)"))
+    t["chapas_2026_semelhanca"] = [["chapa_de_2026", "eletivos", "referencia", "em_comum"]] \
+        + [[f"Chapa {k}", v["eletivos"], rot, v[ch_]["total"]] for k, v in c26["chapas"].items() for ch_, rot in REF] \
+        + [[f"Chapa {k}", v["eletivos"], "Alguma das três", v["em_alguma_chapa_anterior"]] for k, v in c26["chapas"].items()] \
+        + [[f"Chapa {k}", v["eletivos"], "Nenhuma das três", v["em_nenhuma"]] for k, v in c26["chapas"].items()]
+    t["chapas_2026_composicao"] = [["chapa_de_2026", "medida", "valor"]] \
+        + [[f"Chapa {k}", f"cargo: {a}", n] for k, v in c26["chapas"].items() for a, n in v["por_cargo"].items()] \
+        + [[f"Chapa {k}", f"categoria declarada: {FX.get(a, 'sem categoria')}", n] for k, v in c26["chapas"].items() for a, n in v["categoria_declarada"].items()] \
+        + [[f"Chapa {k}", f"localizados por nome: {a}", n] for k, v in c26["chapas"].items() for a, n in v["nas_listas_de_aptos"].items()]
+    t["chapas_anteriores_destino"] = [["chapa_anterior", "membros", "na_chapa_10_de_2026", "na_chapa_20_de_2026", "em_nenhuma"]] \
+        + [[rot, d["membros"], d["na_chapa10_2026"], d["na_chapa20_2026"], d["em_nenhuma"]] for a, rot in (("cd_atual", REF[0][1]), ("chapa10_2024", REF[1][1]), ("lealdade_2022", REF[2][1])) for d in [c26["destino_das_chapas_anteriores"][a]]]
     t["resultado_2025"] = [["fonte", "total", "validos", "nulos", "brancos", "chapa_20", "chapa_30", "chapa_10"],
                            ["Ata de Proclamação de 15/12/2025", 1683, 1670, 13, 0, 795, 737, 138],
                            ["Nota do clube de 15/12/2025", 1683, 1670, 13, 2, 795, 737, 138],

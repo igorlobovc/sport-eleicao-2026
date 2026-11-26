@@ -102,3 +102,10 @@
 - Em 2026 a oposição é a Chapa 20 e a situação, a Chapa 10. Nos dados de 2025 os números são os daquela eleição.
 - Lembretes refeitos: saem agência, PDF da listagem, conferência do CSV e data da Portaria 047; entram consulta de aptidão, Decisão 004, relatórios mensais e antecipação.
 
+## 2026-11-26 · chapas de 2026 e semelhança com chapas anteriores
+
+- A51 a A55: composição das relações finais deferidas em 25/11 e cruzamento com o Conselho eleito em 2024, a Chapa 10 de 2024 e a Lealdade de 2022.
+- `src/chapas_2026.py`, `dados/chapas_2026.json`, três tabelas novas em `dados/csv/` e teste `test_chapas_2026`.
+- O Conselho atual passa a ser lido da chapa consolidada de 17/12/2024 (133 titulares e 50 suplentes), e não mais só da análise de requisitos lida por OCR.
+- Não existe relação de Conselho de Severino Otávio em 2025: a eleição foi só para presidente e vice.
+

@@ -1,0 +1,222 @@
+{
+ "fontes": {
+  "chapa10_2026": "Relação final de membros, Chapa 10 Raça e Tradição, publicada em 25/11/2026",
+  "chapa20_2026": "Relação final de membros deferida, Chapa 20 Pelo Sport Todos, publicada em 25/11/2026",
+  "cd_atual": "Chapa 20 de 2024 consolidada em 17/12/2024: 133 titulares e 50 suplentes eleitos para 2025-2026",
+  "chapa10_2024": "Chapa 10 de 2024 consolidada (Leões pela Mudança), derrotada em 16/12/2024",
+  "lealdade_2022": "Conselho da chapa Lealdade ao Sport, derrotada em 2022"
+ },
+ "tamanho_das_referencias": {
+  "cd_atual": 183,
+  "chapa10_2024": 183,
+  "lealdade_2022": 154
+ },
+ "chapas": {
+  "10": {
+   "registros": 209,
+   "por_cargo": {
+    "ca": 5,
+    "nato": 17,
+    "mesa": "menos de 5",
+    "titular": 133,
+    "suplente": 50
+   },
+   "eletivos": 190,
+   "natos": 17,
+   "eletivos_que_tambem_sao_natos": 0,
+   "categoria_declarada": {
+    "sem_categoria": 9,
+    "I": 70,
+    "C": 48,
+    "P": 63
+   },
+   "no_conselho_atual": {
+    "total": 23,
+    "titulares_da_chapa": 16,
+    "suplentes_da_chapa": 6,
+    "direcao_da_chapa": "menos de 5",
+    "eram_titulares_em_2024": 20,
+    "eram_suplentes_em_2024": "menos de 5"
+   },
+   "na_chapa10_2024": {
+    "total": 55,
+    "titulares_da_chapa": 41,
+    "suplentes_da_chapa": 11,
+    "direcao_da_chapa": "menos de 5"
+   },
+   "na_lealdade_2022": {
+    "total": 50
+   },
+   "em_alguma_chapa_anterior": 93,
+   "em_nenhuma": 97,
+   "nas_listas_de_aptos": {
+    "caderno_2024": 138,
+    "lista_2025": 101,
+    "listagem_2026": 163
+   },
+   "fora_da_listagem_2026": {
+    "total": 27,
+    "por_cargo": {
+     "ca": "menos de 5",
+     "mesa": "menos de 5",
+     "titular": 18,
+     "suplente": 5
+    }
+   },
+   "faixa_na_listagem_2026": {
+    "I": 68,
+    "P": 52,
+    "C": 43
+   },
+   "modo_da_correspondencia": {
+    "cd_atual": {
+     "exato": 18,
+     "grafia": 5
+    },
+    "chapa10_2024": {
+     "grafia": 11,
+     "exato": 43,
+     "parcial": "menos de 5"
+    },
+    "lealdade_2022": {
+     "grafia": "menos de 5",
+     "exato": 46
+    },
+    "caderno_2024": {
+     "exato": 115,
+     "parcial": 8,
+     "grafia": 15
+    },
+    "lista_2025": {
+     "exato": 84,
+     "grafia": 13,
+     "parcial": "menos de 5"
+    },
+    "listagem_2026": {
+     "exato": 139,
+     "parcial": 5,
+     "grafia": 19
+    }
+   }
+  },
+  "20": {
+   "registros": 206,
+   "por_cargo": {
+    "ca": 5,
+    "nato": 17,
+    "mesa": "menos de 5",
+    "titular": 130,
+    "suplente": 50
+   },
+   "eletivos": 189,
+   "natos": 17,
+   "eletivos_que_tambem_sao_natos": "menos de 5",
+   "categoria_declarada": {
+    "P": 62,
+    "I": 42,
+    "sem_categoria": "menos de 5",
+    "C": 82
+   },
+   "no_conselho_atual": {
+    "total": 23,
+    "titulares_da_chapa": 16,
+    "suplentes_da_chapa": 7,
+    "direcao_da_chapa": 0,
+    "eram_titulares_em_2024": 19,
+    "eram_suplentes_em_2024": "menos de 5"
+   },
+   "na_chapa10_2024": {
+    "total": 19,
+    "titulares_da_chapa": 15,
+    "suplentes_da_chapa": "menos de 5",
+    "direcao_da_chapa": "menos de 5"
+   },
+   "na_lealdade_2022": {
+    "total": 15
+   },
+   "em_alguma_chapa_anterior": 50,
+   "em_nenhuma": 139,
+   "nas_listas_de_aptos": {
+    "caderno_2024": 138,
+    "lista_2025": 96,
+    "listagem_2026": 165
+   },
+   "fora_da_listagem_2026": {
+    "total": 24,
+    "por_cargo": {
+     "ca": "menos de 5",
+     "mesa": "menos de 5",
+     "titular": 18,
+     "suplente": "menos de 5"
+    }
+   },
+   "faixa_na_listagem_2026": {
+    "P": 63,
+    "I": 44,
+    "C": 58
+   },
+   "modo_da_correspondencia": {
+    "cd_atual": {
+     "exato": 17,
+     "grafia": 5,
+     "parcial": "menos de 5"
+    },
+    "chapa10_2024": {
+     "grafia": "menos de 5",
+     "exato": 16
+    },
+    "lealdade_2022": {
+     "grafia": "menos de 5",
+     "parcial": "menos de 5",
+     "exato": 12
+    },
+    "caderno_2024": {
+     "grafia": 20,
+     "exato": 117,
+     "parcial": "menos de 5"
+    },
+    "lista_2025": {
+     "grafia": 15,
+     "exato": 80,
+     "parcial": "menos de 5"
+    },
+    "listagem_2026": {
+     "exato": 145,
+     "grafia": 19,
+     "parcial": "menos de 5"
+    }
+   }
+  }
+ },
+ "mesmo_nome_nas_duas_chapas_de_2026": 0,
+ "destino_das_chapas_anteriores": {
+  "cd_atual": {
+   "membros": 183,
+   "na_chapa10_2026": 23,
+   "na_chapa20_2026": 23,
+   "nas_duas": 0,
+   "em_nenhuma": 137
+  },
+  "chapa10_2024": {
+   "membros": 183,
+   "na_chapa10_2026": 55,
+   "na_chapa20_2026": 19,
+   "nas_duas": 0,
+   "em_nenhuma": 109
+  },
+  "lealdade_2022": {
+   "membros": 154,
+   "na_chapa10_2026": 50,
+   "na_chapa20_2026": 15,
+   "nas_duas": 0,
+   "em_nenhuma": 89
+  }
+ },
+ "natos": {
+  "em_2026": 17,
+  "iguais_nas_duas_relacoes": 17,
+  "em_2024": 17,
+  "de_2026_que_ja_eram_em_2024": 14,
+  "categoria_declarada_diferente_entre_as_relacoes": 7
+ }
+}
