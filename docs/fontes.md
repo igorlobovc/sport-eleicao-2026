@@ -31,6 +31,8 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 ## Recebidos em 16/11/2026 (arquivos fora do repositório)
 - Ata de Proclamação de 15/12/2025: 1.683 cédulas, 1.670 válidos, 13 nulos, 0 brancos; 795, 737 e 138 votos; sem impugnação (A35).
 - Processos de Inscrição 001/2025-CE (Chapa 10) e 003/2025-CE (Chapa 30): despachos, ofícios, petições e decisões de 02 a 09/12/2025 (A39). Têm documentos pessoais: não transcrever.
+- Releitura de 26/11/2026 dos dois processos, página a página (155 e 54 páginas, OCR local): requerimento, certidões dos dois candidatos, checklist do art. 108 e decisão. Não há lista de sócios apoiadores (A56). O Processo 002/2025-CE, da Chapa 20, não está em mãos; a decisão é https://sportrecife.com.br/wp-content/uploads/2025/12/DECISAO-DEFERIMENTO-CHAPA-20-1.pdf
+- Portaria 001/2025-CD, relida em 26/11/2026: chapa de presidente e vice (arts. 3º a 5º); um fiscal por chapa em cada seção (art. 9º).
 - Parecer técnico de 19/10/2026, Anexo I da Portaria 002/2026-CE: números sob tarja atestados pela camada de texto (A16, A17, A32). Uso interno.
 - E-mail de 06/12/2025 com o requerimento da lista de aptos e a resposta da Comissão.
 

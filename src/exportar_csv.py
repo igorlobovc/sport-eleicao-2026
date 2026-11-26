@@ -33,6 +33,9 @@ def tabelas() -> dict[str, list[list]]:
         + [[f"Chapa {k}", f"cargo: {a}", n] for k, v in c26["chapas"].items() for a, n in v["por_cargo"].items()] \
         + [[f"Chapa {k}", f"categoria declarada: {FX.get(a, 'sem categoria')}", n] for k, v in c26["chapas"].items() for a, n in v["categoria_declarada"].items()] \
         + [[f"Chapa {k}", f"localizados por nome: {a}", n] for k, v in c26["chapas"].items() for a, n in v["nas_listas_de_aptos"].items()]
+    CG = dict(ca="Conselho de Administração", mesa="Mesa do Conselho Deliberativo", nato="Conselheiro nato", titular="Conselheiro titular", suplente="Conselheiro suplente")
+    t["candidatos_2025_em_2026"] = [["candidato_de_2025", "na_chapa_10_de_2026", "na_chapa_20_de_2026"]] \
+        + [[p_, *[" e ".join(CG[x] for x in v[f"chapa{k}_2026"]) or "não está" for k in ("10", "20")]] for p_, v in c26["candidatos_2025"].items()]
     t["chapas_anteriores_destino"] = [["chapa_anterior", "membros", "na_chapa_10_de_2026", "na_chapa_20_de_2026", "em_nenhuma"]] \
         + [[rot, d["membros"], d["na_chapa10_2026"], d["na_chapa20_2026"], d["em_nenhuma"]] for a, rot in (("cd_atual", REF[0][1]), ("chapa10_2024", REF[1][1]), ("lealdade_2022", REF[2][1])) for d in [c26["destino_das_chapas_anteriores"][a]]]
     t["resultado_2025"] = [["fonte", "total", "validos", "nulos", "brancos", "chapa_20", "chapa_30", "chapa_10"],

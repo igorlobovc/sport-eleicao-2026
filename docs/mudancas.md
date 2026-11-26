@@ -109,3 +109,9 @@
 - O Conselho atual passa a ser lido da chapa consolidada de 17/12/2024 (133 titulares e 50 suplentes), e não mais só da análise de requisitos lida por OCR.
 - Não existe relação de Conselho de Severino Otávio em 2025: a eleição foi só para presidente e vice.
 
+## 2026-11-26 · eleição de 2025 e candidatos de 2025 nas chapas de 2026
+
+- A56: a eleição de 15/12/2025 foi só para presidente e vice; cada chapa inscreveu dois candidatos e a Portaria 001/2025-CD não pedia lista de apoio. Os processos 001 e 003/2025-CE foram relidos inteiros e não trazem relação de sócios.
+- A57: onde estão os seis candidatos de 2025 nas relações de 2026. Tabela `dados/csv/candidatos_2025_em_2026.csv` e teste `test_candidatos_2025`.
+- Painel: linha "O que a chapa inscreve" na tabela de regras; lembrete da lista de Severino Otávio trocado pelo que falta de fato (relação de fiscais ou de apoiadores).
+

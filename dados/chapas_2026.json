@@ -188,6 +188,47 @@
    }
   }
  },
+ "candidatos_2025": {
+  "presidente_chapa10_2025": {
+   "chapa10_2026": [],
+   "chapa20_2026": [
+    "ca"
+   ]
+  },
+  "vice_chapa10_2025": {
+   "chapa10_2026": [],
+   "chapa20_2026": []
+  },
+  "presidente_chapa20_2025": {
+   "chapa10_2026": [
+    "nato"
+   ],
+   "chapa20_2026": [
+    "nato"
+   ]
+  },
+  "vice_chapa20_2025": {
+   "chapa10_2026": [
+    "titular"
+   ],
+   "chapa20_2026": []
+  },
+  "presidente_chapa30_2025": {
+   "chapa10_2026": [
+    "nato"
+   ],
+   "chapa20_2026": [
+    "mesa",
+    "nato"
+   ]
+  },
+  "vice_chapa30_2025": {
+   "chapa10_2026": [],
+   "chapa20_2026": [
+    "titular"
+   ]
+  }
+ },
  "mesmo_nome_nas_duas_chapas_de_2026": 0,
  "destino_das_chapas_anteriores": {
   "cd_atual": {

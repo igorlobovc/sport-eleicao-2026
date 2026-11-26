@@ -147,6 +147,21 @@ def test_chapas_2026():
     assert r["natos"] == {"em_2026": 17, "iguais_nas_duas_relacoes": 17, "em_2024": 17, "de_2026_que_ja_eram_em_2024": 14, "categoria_declarada_diferente_entre_as_relacoes": 7}
 
 
+def test_candidatos_2025():
+    """A57: onde estão, nas relações de 2026, os seis candidatos de 15/12/2025."""
+    import shutil
+    pytest.importorskip("rapidfuzz")
+    import carregar, chapas_2026
+    if not (carregar.FONTES / "candidatos_2025.csv").exists() or not shutil.which("pdftotext"): pytest.skip("fonte fora do repositório")
+    r = chapas_2026.main()["candidatos_2025"]
+    assert r["presidente_chapa10_2025"] == {"chapa10_2026": [], "chapa20_2026": ["ca"]}
+    assert r["presidente_chapa30_2025"] == {"chapa10_2026": ["nato"], "chapa20_2026": ["mesa", "nato"]}
+    assert r["vice_chapa30_2025"] == {"chapa10_2026": [], "chapa20_2026": ["titular"]}
+    assert r["presidente_chapa20_2025"] == {"chapa10_2026": ["nato"], "chapa20_2026": ["nato"]}
+    assert r["vice_chapa20_2025"] == {"chapa10_2026": ["titular"], "chapa20_2026": []}
+    assert r["vice_chapa10_2025"] == {"chapa10_2026": [], "chapa20_2026": []}
+
+
 def test_csv_em_dia():
     """dados/csv/ tem de ser exatamente o que src/exportar_csv.py gera a partir dos JSON."""
     import carregar, exportar_csv

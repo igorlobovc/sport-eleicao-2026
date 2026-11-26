@@ -1,6 +1,6 @@
 """Chapas de 2026 (relações finais deferidas em 25/11/2026): composição e semelhança com chapas anteriores.
 Entradas em fontes/ (fora do Git): chapa10_2026.pdf, chapa20_2026.pdf, chapa10_2024_final.txt, chapa20_2024_final.txt,
-lealdade_2022.csv. Grava dados/chapas_2026.json só com contagens. Precisa de pdftotext e rapidfuzz.
+lealdade_2022.csv, candidatos_2025.csv. Grava dados/chapas_2026.json só com contagens. Precisa de pdftotext e rapidfuzz.
 O PDF da Chapa 10 traz CPF: nada além de nome, cargo e categoria é lido."""
 from __future__ import annotations
 import collections, csv, json, re, subprocess
@@ -132,6 +132,14 @@ def main() -> dict:
             faixa_na_listagem_2026=dict(collections.Counter(f26[m["listagem_2026"][n][0]] for n in E if m["listagem_2026"][n][0])),
             modo_da_correspondencia={a: dict(collections.Counter(v[1] for v in m[a].values() if v[1])) for a in cas},
         )
+    # candidatos a presidente e vice de 15/12/2025 (Ata de Proclamação): cargo em cada relação de 2026, natos incluídos
+    todos = {k: Casador(v) for k, v in ch.items()}
+    out["candidatos_2025"] = {}
+    for papel, nome in list(csv.reader(open(F / "candidatos_2025.csv", encoding="utf-8")))[1:]:
+        out["candidatos_2025"][papel] = {}
+        for k in ch:
+            a = todos[k].acha(c.norm(nome), c.tokens(nome))[0]
+            out["candidatos_2025"][papel][f"chapa{k}_2026"] = sorted({r["tipo"] for r in ch[k] if r["nome"] == a}) if a else []
     out["mesmo_nome_nas_duas_chapas_de_2026"] = len(set(elet["10"]) & set(elet["20"]))
     # leitura inversa: para onde foi cada grupo anterior
     out["destino_das_chapas_anteriores"] = {}
