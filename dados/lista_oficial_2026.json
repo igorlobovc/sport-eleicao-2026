@@ -1,0 +1,316 @@
+{
+ "documento": {
+  "codigo": "LAV-F1444BED5E",
+  "emissao": "27/11/2026 19h23",
+  "base": "pagamentos registrados até 25/11/2026",
+  "linhas": 6590,
+  "nomes_distintos": 6586,
+  "nomes_repetidos": "menos de 5",
+  "por_categoria": {
+   "BENEMÉRITO": 164,
+   "SUBSCRITOR": 1238,
+   "REMIDO": 1699,
+   "PROPRIETÁRIO": 223,
+   "PATRIMONIAIS": 1192,
+   "CONTRIBUINTES": 2074
+  }
+ },
+ "lista_oficial": {
+  "total": 6590,
+  "por_faixa": {
+   "C": 2074,
+   "P": 1192,
+   "I": 3324
+  },
+  "por_origem": {
+   "C": {
+    "lista_2025": 855,
+    "so_caderno_2024": 371,
+    "nem_2024_nem_2025": 848
+   },
+   "P": {
+    "lista_2025": 583,
+    "so_caderno_2024": 283,
+    "nem_2024_nem_2025": 326
+   },
+   "I": {
+    "lista_2025": 2918,
+    "so_caderno_2024": 243,
+    "nem_2024_nem_2025": 163
+   }
+  },
+  "por_situacao_na_base": {
+   "C": {
+    "ativo": 898,
+    "inadimplente": 244,
+    "encerrado": 459,
+    "sem_contrato": 473
+   },
+   "P": {
+    "ativo": 826,
+    "inadimplente": 225,
+    "encerrado": 51,
+    "sem_contrato": 90
+   },
+   "I": {
+    "ativo": 3170,
+    "inadimplente": 26,
+    "encerrado": 41,
+    "sem_contrato": 87
+   }
+  },
+  "nem_2024_nem_2025_por_situacao_na_base": {
+   "C": {
+    "ativo": 34,
+    "inadimplente": 90,
+    "encerrado": 260,
+    "sem_contrato": 464
+   },
+   "P": {
+    "ativo": 127,
+    "inadimplente": 74,
+    "encerrado": 36,
+    "sem_contrato": 89
+   },
+   "I": {
+    "ativo": 32,
+    "inadimplente": 14,
+    "encerrado": 31,
+    "sem_contrato": 86
+   }
+  }
+ },
+ "de_0411_para_2711": {
+  "listagem_0411": 6778,
+  "lista_oficial": 6590,
+  "permanecem": 6546,
+  "linhas_a_menos": {
+   "total": 232,
+   "por_faixa": {
+    "C": 135,
+    "P": 52,
+    "I": 45
+   },
+   "por_origem": {
+    "C": {
+     "lista_2025": 46,
+     "so_caderno_2024": 23,
+     "nem_2024_nem_2025": 66
+    },
+    "P": {
+     "lista_2025": 15,
+     "so_caderno_2024": 12,
+     "nem_2024_nem_2025": 25
+    },
+    "I": {
+     "lista_2025": 43,
+     "so_caderno_2024": "menos de 5",
+     "nem_2024_nem_2025": "menos de 5"
+    }
+   },
+   "por_situacao_na_base": {
+    "C": {
+     "ativo": 44,
+     "inadimplente": 18,
+     "encerrado": 37,
+     "sem_contrato": 36
+    },
+    "P": {
+     "ativo": 22,
+     "inadimplente": 12,
+     "encerrado": "menos de 5",
+     "sem_contrato": 14
+    },
+    "I": {
+     "ativo": 45,
+     "inadimplente": 0,
+     "encerrado": 0,
+     "sem_contrato": 0
+    }
+   }
+  },
+  "sairam": {
+   "total": 190,
+   "por_faixa": {
+    "C": 135,
+    "P": 52,
+    "I": "menos de 5"
+   },
+   "por_origem": {
+    "C": {
+     "lista_2025": 46,
+     "so_caderno_2024": 23,
+     "nem_2024_nem_2025": 66
+    },
+    "P": {
+     "lista_2025": 15,
+     "so_caderno_2024": 12,
+     "nem_2024_nem_2025": 25
+    },
+    "I": {
+     "lista_2025": "menos de 5",
+     "so_caderno_2024": "menos de 5",
+     "nem_2024_nem_2025": "menos de 5"
+    }
+   },
+   "por_situacao_na_base": {
+    "C": {
+     "ativo": 44,
+     "inadimplente": 18,
+     "encerrado": 37,
+     "sem_contrato": 36
+    },
+    "P": {
+     "ativo": 22,
+     "inadimplente": 12,
+     "encerrado": "menos de 5",
+     "sem_contrato": 14
+    },
+    "I": {
+     "ativo": "menos de 5",
+     "inadimplente": 0,
+     "encerrado": 0,
+     "sem_contrato": 0
+    }
+   }
+  },
+  "entraram": {
+   "total": 44,
+   "por_faixa": {
+    "C": 29,
+    "P": 11,
+    "I": "menos de 5"
+   },
+   "por_origem": {
+    "C": {
+     "lista_2025": 5,
+     "so_caderno_2024": 5,
+     "nem_2024_nem_2025": 19
+    },
+    "P": {
+     "lista_2025": "menos de 5",
+     "so_caderno_2024": "menos de 5",
+     "nem_2024_nem_2025": 6
+    },
+    "I": {
+     "lista_2025": 0,
+     "so_caderno_2024": "menos de 5",
+     "nem_2024_nem_2025": "menos de 5"
+    }
+   },
+   "por_situacao_na_base": {
+    "C": {
+     "ativo": "menos de 5",
+     "inadimplente": "menos de 5",
+     "encerrado": 11,
+     "sem_contrato": 13
+    },
+    "P": {
+     "ativo": 6,
+     "inadimplente": "menos de 5",
+     "encerrado": 0,
+     "sem_contrato": "menos de 5"
+    },
+    "I": {
+     "ativo": 0,
+     "inadimplente": 0,
+     "encerrado": 0,
+     "sem_contrato": "menos de 5"
+    }
+   }
+  },
+  "linhas_repetidas_retiradas": {
+   "C": 0,
+   "P": 0,
+   "I": 42
+  },
+  "nomes_distintos": {
+   "listagem_0411": 6732,
+   "lista_oficial": 6586,
+   "repetidos_0411": 46,
+   "repetidos_oficial": "menos de 5"
+  },
+  "trocaram_de_faixa": {},
+  "trocaram_de_categoria": 0,
+  "grafia": {
+   "sairam_com_par_parecido_entre_os_que_entraram": 10,
+   "entraram_com_par_parecido_entre_os_que_sairam": 10
+  }
+ },
+ "de_2025_para_oficial": {
+  "C": {
+   "seguem": 872,
+   "sairam": 1212
+  },
+  "P": {
+   "seguem": 582,
+   "sairam": 500
+  },
+  "I": {
+   "seguem": 2942,
+   "sairam": 54
+  }
+ },
+ "ativos_nov2025": {
+  "C": {
+   "nomes": 2316,
+   "na_lista_2025": 1646,
+   "na_lista_oficial": 920,
+   "na_2025_e_fora_da_oficial": 959
+  },
+  "P": {
+   "nomes": 1807,
+   "na_lista_2025": 1049,
+   "na_lista_oficial": 840,
+   "na_2025_e_fora_da_oficial": 480
+  },
+  "I": {
+   "nomes": 3217,
+   "na_lista_2025": 2932,
+   "na_lista_oficial": 3156,
+   "na_2025_e_fora_da_oficial": 39
+  }
+ },
+ "sensibilidade_nome": {
+  "C": {
+   "sem_contrato_exato": 473,
+   "com_vizinho_aproximado": 62,
+   "taxa_no_controle": 0.0733,
+   "piso": 411
+  },
+  "P": {
+   "sem_contrato_exato": 90,
+   "com_vizinho_aproximado": 33,
+   "taxa_no_controle": 0.0962,
+   "piso": 57
+  },
+  "I": {
+   "sem_contrato_exato": 87,
+   "com_vizinho_aproximado": 17,
+   "taxa_no_controle": 0.0883,
+   "piso": 70
+  }
+ },
+ "chapas_2026": {
+  "chapa10": {
+   "eletivos": 190,
+   "na_lista_oficial": 164,
+   "fora_da_lista_oficial": 26,
+   "faixa_na_lista_oficial": {
+    "C": 43,
+    "P": 52,
+    "I": 69
+   }
+  },
+  "chapa20": {
+   "eletivos": 189,
+   "na_lista_oficial": 164,
+   "fora_da_lista_oficial": 25,
+   "faixa_na_lista_oficial": {
+    "C": 58,
+    "P": 62,
+    "I": 44
+   }
+  }
+ }
+}

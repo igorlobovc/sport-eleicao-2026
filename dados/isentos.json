@@ -93,5 +93,9 @@
  "cobertura_base": {
   "isentos_2024": 3260,
   "com_titulo_isento_na_base": 3228
+ },
+ "linhas_e_nomes_2026": {
+  "linhas": 3365,
+  "nomes_distintos": 3322
  }
 }

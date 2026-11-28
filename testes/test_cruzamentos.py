@@ -162,6 +162,56 @@ def test_candidatos_2025():
     assert r["vice_chapa10_2025"] == {"chapa10_2026": [], "chapa20_2026": []}
 
 
+def test_extracao_lista_oficial():
+    """A60: o texto remontado da lista oficial fecha com o SHA-256 que o clube imprime em cada página e com a raiz."""
+    pytest.importorskip("pymupdf")
+    import extrair_lista_oficial as e
+    if not e.PDF.exists(): pytest.skip("fonte fora do repositório")
+    P = e.extrair()
+    assert e.confere(P) == [] and len(P) == 100 and sum(len(p["registros"]) for p in P) == 6590
+    P[40]["registros"][0]["nome"] += "X"                      # uma letra a mais em um nome tem de quebrar a conferência
+    assert e.confere(P)[0] == 42
+
+
+def test_lista_oficial():
+    """A58, A59, A61 a A66: lista oficial de 27/11/2026 contra a listagem de 04/11, as listas anteriores e a base."""
+    import carregar, lista_oficial
+    if not (carregar.FONTES / "lista_oficial_2026.csv").exists(): pytest.skip("fonte fora do repositório")
+    o = lista_oficial.main(); doc, lo, mv = o["documento"], o["lista_oficial"], o["de_0411_para_2711"]
+    assert doc["linhas"] == 6590 and doc["nomes_distintos"] == 6586
+    assert doc["por_categoria"] == {"BENEMÉRITO": 164, "SUBSCRITOR": 1238, "REMIDO": 1699, "PROPRIETÁRIO": 223, "PATRIMONIAIS": 1192, "CONTRIBUINTES": 2074}
+    assert lo["por_faixa"] == {"C": 2074, "P": 1192, "I": 3324}
+    assert lo["por_situacao_na_base"]["C"] == {"ativo": 898, "inadimplente": 244, "encerrado": 459, "sem_contrato": 473}
+    assert lo["por_origem"] == {"C": {"lista_2025": 855, "so_caderno_2024": 371, "nem_2024_nem_2025": 848},
+                                "P": {"lista_2025": 583, "so_caderno_2024": 283, "nem_2024_nem_2025": 326},
+                                "I": {"lista_2025": 2918, "so_caderno_2024": 243, "nem_2024_nem_2025": 163}}
+    assert lo["nem_2024_nem_2025_por_situacao_na_base"]["C"] == {"ativo": 34, "inadimplente": 90, "encerrado": 260, "sem_contrato": 464}
+    assert o["sensibilidade_nome"]["C"]["piso"] == 411
+    assert (mv["linhas_a_menos"]["total"], mv["sairam"]["total"], mv["entraram"]["total"]) == (232, 190, 44)
+    assert mv["linhas_a_menos"]["total"] - mv["entraram"]["total"] == 6778 - 6590
+    assert mv["linhas_repetidas_retiradas"] == {"C": 0, "P": 0, "I": 42}
+    assert mv["sairam"]["por_faixa"] == {"C": 135, "P": 52, "I": 3} and mv["entraram"]["por_faixa"] == {"C": 29, "P": 11, "I": 4}
+    assert mv["trocaram_de_faixa"] == {}
+    assert mv["sairam"]["por_situacao_na_base"]["C"] == {"ativo": 44, "inadimplente": 18, "encerrado": 37, "sem_contrato": 36}      # A70
+    assert mv["entraram"]["por_situacao_na_base"]["C"]["encerrado"] + mv["entraram"]["por_situacao_na_base"]["C"]["sem_contrato"] == 24
+    assert o["de_2025_para_oficial"] == {"C": {"seguem": 872, "sairam": 1212}, "P": {"seguem": 582, "sairam": 500}, "I": {"seguem": 2942, "sairam": 54}}
+    assert o["ativos_nov2025"]["C"]["na_2025_e_fora_da_oficial"] == 959
+    if isinstance(o["chapas_2026"], dict):
+        assert (o["chapas_2026"]["chapa10"]["na_lista_oficial"], o["chapas_2026"]["chapa20"]["na_lista_oficial"]) == (164, 164)
+
+
+def test_isentos_oficial():
+    """A69: Isentos na lista oficial de 27/11/2026."""
+    import carregar, isentos
+    if not (carregar.FONTES / "lista_oficial_2026.csv").exists(): pytest.skip("fonte fora do repositório")
+    r = isentos.main(oficial=True); f = r["fluxo_2025_2026"]
+    assert r["linhas_e_nomes_2026"] == {"linhas": 3324, "nomes_distintos": 3323}
+    assert (r["nomes_novos_2026"], r["sem_titulo_isento_na_base"]) == (193, 153)
+    assert r["nomes_novos_por_classe"] == {"sem_contrato": 86, "so_contrato_pagante": 67, "titulo_isento_na_base": 40}
+    assert (f["entraram"], f["sairam"]) == (422, 54)
+    assert r["categorias_2026"] == {"Benemérito": 164, "Subscritor": 1238, "Remido": 1699, "Proprietário": 223}
+
+
 def test_csv_em_dia():
     """dados/csv/ tem de ser exatamente o que src/exportar_csv.py gera a partir dos JSON."""
     import carregar, exportar_csv

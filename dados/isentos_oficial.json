@@ -1,0 +1,101 @@
+{
+ "fluxo_2025_2026": {
+  "participacao": {
+   "2024": {
+    "aptos": 13535,
+    "isentos": 3305
+   },
+   "2025": {
+    "aptos": 6163,
+    "isentos": 2996
+   },
+   "2026": {
+    "aptos": 6590,
+    "isentos": 3324
+   }
+  },
+  "isentos_2026_ja_isentos_em_2025": 2902,
+  "entraram": 422,
+  "entraram_por_origem": {
+   "isento_2024_fora_de_2025": 235,
+   "fora_de_2024_e_2025": 163,
+   "lista_2025_como_pagante": 16,
+   "pagante_2024_fora_de_2025": 8
+  },
+  "sairam": 54
+ },
+ "categorias_2024": {
+  "Remido": 1654,
+  "Benemérito": 162,
+  "Proprietário": 215,
+  "Subscritor": 1274
+ },
+ "categorias_2026": {
+  "Benemérito": 164,
+  "Subscritor": 1238,
+  "Remido": 1699,
+  "Proprietário": 223
+ },
+ "admissao_por_ano": {
+  "2009": 53,
+  "2010": 25,
+  "2011": 47,
+  "2012": 26,
+  "2013": 28,
+  "2014": 15,
+  "2015": 21,
+  "2016": 47,
+  "2017": 74,
+  "2018": 30,
+  "2019": 63,
+  "2020": 18,
+  "2021": 153,
+  "2022": 59,
+  "2023": 85
+ },
+ "admissao_por_ano_lotes": {
+  "2017|Benemérito": 29,
+  "2021|Proprietário": 130
+ },
+ "maiores_lotes_por_dia": [
+  {
+   "dia": "2008-07-17",
+   "n": 859
+  },
+  {
+   "dia": "2021-02-15",
+   "n": 124
+  },
+  {
+   "dia": "1995-04-06",
+   "n": 57
+  }
+ ],
+ "nomes_novos_2026": 193,
+ "nomes_novos_por_classe": {
+  "sem_contrato": 86,
+  "so_contrato_pagante": 67,
+  "titulo_isento_na_base": 40
+ },
+ "sem_titulo_por_categoria": {
+  "Benemérito": 6,
+  "Subscritor": 30,
+  "Remido": 103,
+  "Proprietário": 14
+ },
+ "sem_titulo_isento_na_base": 153,
+ "sem_titulo_com_vizinho_aproximado": 24,
+ "controle_vizinho": {
+  "n": 3131,
+  "com_vizinho": 264
+ },
+ "isentos_2024_fora_de_2026": 130,
+ "cobertura_base": {
+  "isentos_2024": 3260,
+  "com_titulo_isento_na_base": 3228
+ },
+ "linhas_e_nomes_2026": {
+  "linhas": 3324,
+  "nomes_distintos": 3323
+ }
+}

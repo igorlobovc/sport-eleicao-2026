@@ -13,6 +13,10 @@ Uma medida por linha, só agregados. Cada arquivo sai de `src/exportar_csv.py`, 
 | `isentos_participacao.csv` | Aptos e Isentos em cada lista | src/isentos.py | test_isentos |
 | `isentos_titular_novo.csv` | Isentos de 2026 com titular novo, pela base de 29/11/2025 | src/isentos.py | test_isentos |
 | `conselhos.csv` | Integrantes de dois conselhos que seguem aptos, por faixa | src/chapa20_2024.py e src/lealdade_2022.py | test_chapa20_2024 e test_lealdade_2022 |
+| `lista_oficial_2026_categorias.csv` | Lista oficial de 27/11/2026 por categoria | src/lista_oficial.py | test_lista_oficial |
+| `lista_oficial_2026_origem_e_situacao.csv` | Aptos da lista oficial por origem e por situação na base de 29/11/2025 | src/lista_oficial.py | test_lista_oficial |
+| `listagem_0411_para_lista_oficial.csv` | De 04/11 a 27/11: linhas a menos, nomes repetidos, quem saiu e quem entrou, por faixa | src/lista_oficial.py | test_lista_oficial |
+| `lista_2025_para_lista_oficial.csv` | Aptos de 2025 que seguem e que saíram na lista oficial, por faixa | src/lista_oficial.py | test_lista_oficial |
 | `resultado_2025.csv` | Resultado de 15/12/2025 em três fontes | leitura da Ata, da nota do clube e do NE45 | A35 |
 | `validacao_do_metodo.csv` | Conferência do cruzamento por nome contra CPF mascarado e data de nascimento | src/construir.py | test_validacao_nome |
 | `../apuracao_urnas.csv` | Votos por urna e candidato, de 2021 a 2025 | apurações oficiais | test_modelo.py |

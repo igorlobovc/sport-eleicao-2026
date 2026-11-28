@@ -55,6 +55,14 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - 2026: https://sportrecife.com.br/eleicoes2026/ (criada em 24/09/2026; 17 itens em 16/11). Era a página que faltava: a de baixo só tem 2024 e 2025.
 - 2024 e 2025: https://sportrecife.com.br/eleicoes/
 
+## Lista oficial de 27/11/2026 e documentos de 26 e 27/11 (lidos em 28/11/2026)
+- Lista de Sócios Aptos a Votar, documento LAV-F1444BED5E, 102 páginas: https://sportrecife.com.br/wp-content/uploads/2026/11/LISTA_SOCIOS_APTOS_VOTAR_2026.pdf . Subida ao site em 27/11/2026, 20h21. Na página o item se chama "Lista dos sócios aptos a votar e ser votados - art. 110". 6.590 registros (A58 a A60). O PDF não tem camada de texto; `src/extrair_lista_oficial.py` remonta o texto e confere o SHA-256 de cada página.
+- A capa cita uma "Resposta da Comissão Eleitoral de 17/11/2026" (competência de novembro quitada até 10/12) e diz que o SHA-256 do arquivo é divulgado no site. Em 28/11 nem a resposta nem o código estavam na página Eleições 2026.
+- Decisão colegiada de 27/11/2026 na Impugnação 001/2026-CE: a Chapa 10 impugnou o registro da Chapa 20; improcedente, por unanimidade. Lida por resumo; os fundamentos estão no voto do relator, não lido. https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO-COL-IMPUGNACAO-001.2026-IMPROCEDENCIA.pdf e https://sportrecife.com.br/wp-content/uploads/2026/11/VOTO-RELATOR-IMPUGNCAO-001.2026-CE-IMPROCEDENCIA.pdf
+- Despacho de 26/11/2026 no Requerimento 006/2026-CE (Ofício 077/2026-PREXEC, antecipação da posse): manifestações das duas chapas enviadas às Presidências Executiva e do Conselho Deliberativo; o calendário segue valendo. Lido por resumo. https://sportrecife.com.br/wp-content/uploads/2026/11/Despacho_Req_2026_CE_Encaminhamento_Manifestacoes_Antecipacao_Posse_26-11-2026.pdf
+- Recebidos do Igor em 28/11/2026 e iguais ao que já estava na base: caderno de 2024 no PDF original (13.535 linhas), lista de 2025 no PDF original (6.163 linhas, mesmos nomes) e listagem de 04/11 (mesmo SHA-256).
+- E-mail interno sobre a renda PIX das torcidas (A68): cópia sem cabeçalho nem data; não verificada; não circular.
+
 ## Lidos em 16/11/2026 na página de 2026
 - Portaria 003/2026-CE, de 09/11: 18 seções, duas de voto em separado (03 e 09), dois mesários por seção, sem critério de quem vota em separado. https://sportrecife.com.br/wp-content/uploads/2026/11/PORTARIA-003.2026-CE.pdf
 - Despacho de 14/11 no Requerimento 003/2026-CE: Chapa 20 Pelo Sport Todos (requerente) e Chapa 10 Raça e Tradição; registros em análise; calendário mantido. https://sportrecife.com.br/wp-content/uploads/2026/11/decisao-requerimento-no-003.2026-CE-PAULO-BIVAR-antecipacao-da-eleicao-14.11.2026-1.pdf

@@ -13,3 +13,7 @@
 | 9 | O voto de Paulo Bivar e o de Severino Otávio somam em 2026 | Não há dado | Premissa do modelo | A projeção depende dela (A18) |
 | 10 | O comparecimento por faixa repete 2025 | Não há dado de 2026 | Premissa do modelo; a faixa de 1.233 a 1.382 cobre o voto em separado | A projeção depende dela (A18, A19) |
 | 11 | 6.553 sócios em dia em dez/2025 (parecer) são comparáveis aos 4.117 nomes com plano pagante ativo na base | Contagem na base | Não são: o parecer conta contratos ativos ou suspensos em dezembro; a base é de 29/11, antes do prazo, e conta nomes com plano ativo | Diferença em aberto até a exportação da Imply (T2) |
+| 12 | O texto extraído da lista oficial de 27/11 é igual ao do PDF | SHA-256 de cada página e raiz do encadeamento, impressos pelo clube | 100 de 100 páginas fecham (A60) | Vale. Prova a extração, não o conteúdo da lista |
+| 13 | Cada linha da listagem de 04/11 é uma pessoa | Nomes repetidos | Não vale para Isentos: 43 nomes em duas linhas; a lista oficial diz trazer cada pessoa uma vez | O total de A02 e a participação de A36 contam linhas. As medidas por nome (A27, A28, A37) quase não mudam na lista oficial (A69) |
+| 14 | Quem está fora do caderno de 2024 e da lista de 2025 entrou de forma irregular | Regra de 2026: sócio desde 12/12/2024 | Não vale por si: admitidos entre 17/12/2023 e 12/12/2024 são aptos e não podiam estar nas duas listas | Usar a situação na base (A62, A64), não a origem (A63), como medida |
+

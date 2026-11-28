@@ -95,6 +95,12 @@ def listagem_2026(caminho: Path | None = None) -> list[dict]:
     return [dict(nome=norm(n), tok=tokens(n), faixa=faixa(c), cat=c) for n, c in _db(caminho).execute("select nome, categoria from socios_2026 order by id")]
 
 
+def lista_oficial_2026(caminho: Path | None = None) -> list[dict]:
+    """Lista oficial de 27/11/2026 (6.590 nomes), gravada por src/extrair_lista_oficial.py depois de conferir o hash de cada página."""
+    with open(caminho or FONTES / "lista_oficial_2026.csv", encoding="utf-8", newline="") as f:
+        return [dict(nome=norm(r["nome"]), tok=tokens(r["nome"]), faixa=faixa(r["categoria"]), cat=r["categoria"]) for r in csv.DictReader(f, delimiter=";")]
+
+
 def mascarar(o):
     """Regra do AGENTS.md: contagem de pessoas entre 1 e 4 não vai para dados/. Vira 'menos de 5'."""
     if isinstance(o, dict): return {k: mascarar(v) for k, v in o.items()}

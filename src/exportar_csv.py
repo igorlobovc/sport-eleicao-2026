@@ -38,6 +38,15 @@ def tabelas() -> dict[str, list[list]]:
         + [[p_, *[" e ".join(CG[x] for x in v[f"chapa{k}_2026"]) or "não está" for k in ("10", "20")]] for p_, v in c26["candidatos_2025"].items()]
     t["chapas_anteriores_destino"] = [["chapa_anterior", "membros", "na_chapa_10_de_2026", "na_chapa_20_de_2026", "em_nenhuma"]] \
         + [[rot, d["membros"], d["na_chapa10_2026"], d["na_chapa20_2026"], d["em_nenhuma"]] for a, rot in (("cd_atual", REF[0][1]), ("chapa10_2024", REF[1][1]), ("lealdade_2022", REF[2][1])) for d in [c26["destino_das_chapas_anteriores"][a]]]
+    of = j("lista_oficial_2026.json"); mv = of["de_0411_para_2711"]; lo = of["lista_oficial"]
+    t["lista_oficial_2026_categorias"] = [["categoria", "aptos"]] + [[k.capitalize(), n] for k, n in of["documento"]["por_categoria"].items()] + [["Total", of["documento"]["linhas"]]]
+    t["lista_oficial_2026_origem_e_situacao"] = [["faixa", "medida", "aptos"]] \
+        + [[FX[f], f"origem: {o}", n] for f, d in lo["por_origem"].items() for o, n in d.items()] \
+        + [[FX[f], f"situação na base de 29/11/2025: {o}", n] for f, d in lo["por_situacao_na_base"].items() for o, n in d.items()] \
+        + [[FX[f], f"fora de 2024 e de 2025, situação na base: {o}", n] for f, d in lo["nem_2024_nem_2025_por_situacao_na_base"].items() for o, n in d.items()]
+    t["listagem_0411_para_lista_oficial"] = [["faixa", "linhas_a_menos", "das_quais_nome_repetido", "nomes_que_sairam", "nomes_que_entraram"]] \
+        + [[FX[f], mv["linhas_a_menos"]["por_faixa"][f], mv["linhas_repetidas_retiradas"][f], mv["sairam"]["por_faixa"][f], mv["entraram"]["por_faixa"][f]] for f in "CPI"]
+    t["lista_2025_para_lista_oficial"] = [["faixa_em_2025", "seguem_na_lista_oficial", "sairam"]] + [[FX[f], v["seguem"], v["sairam"]] for f, v in of["de_2025_para_oficial"].items()]
     t["resultado_2025"] = [["fonte", "total", "validos", "nulos", "brancos", "chapa_20", "chapa_30", "chapa_10"],
                            ["Ata de Proclamação de 15/12/2025", 1683, 1670, 13, 0, 795, 737, 138],
                            ["Nota do clube de 15/12/2025", 1683, 1670, 13, 2, 795, 737, 138],

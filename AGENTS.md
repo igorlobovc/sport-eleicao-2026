@@ -49,3 +49,16 @@ Sem as fontes, rodam só os testes de `testes/test_modelo.py`. Diga isso no pull
 - Não inventar número, fonte ou link. Sem fonte, escreva "sem fonte".
 - Não tratar premissa da campanha como dado. Marque a origem.
 - Não publicar nada fora do repositório. Publicação é do Igor.
+
+## 7. Para começar (Claude Code, Codex ou pessoa)
+
+```
+pip install -r requirements.txt        # pdftotext (poppler) é necessário só para as relações das chapas
+python3 -m pytest -q testes            # sem fontes/, rodam os testes do modelo e os de formato
+```
+
+- Com os arquivos de `fontes/MANIFESTO.csv` na pasta `fontes/`, a ordem é: `src/extrair_lista_oficial.py`, `src/lista_oficial.py`, `src/construir.py`, `src/fluxo.py`, `src/comparacao.py`, `src/isentos.py` (e `--oficial`), `src/chapas_2026.py`, `src/modelo.py`, `src/exportar_csv.py`. `modelo.py` leva alguns minutos.
+- Lista de aptos que vale: a oficial de 27/11/2026 (`carregar.lista_oficial_2026`, A58 a A70). A listagem de 04/11 (`carregar.listagem_2026`) fica para comparação.
+- Auditoria matemática: o roteiro está em `revisoes/BRIEFING_auditor_eleitoral.md`. Em Claude Code há o subagente `auditor-eleitoral` (`.claude/agents/`). O revisor não altera `afirmacoes.csv`, `dados/` nem `src/`.
+- Não leia `fontes/` em voz alta: nada de nome, CPF ou matrícula na saída do terminal, em resposta ou em arquivo versionado. Scripts imprimem contagens.
+- `docs/claude_code.md` diz o que fica no repositório e o que continua no projeto do claude.ai (planilha, painel, dossiê, pedidos).

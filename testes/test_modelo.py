@@ -44,6 +44,14 @@ def test_projecao():
     assert abs(m.projetar(0)["saldo"] - m.projetar(1)["saldo"]) < 5   # saldo pouco sensível à taxa
 
 
+def test_projecao_lista_oficial():
+    """A67: a mesma projeção com os aptos da lista oficial de 27/11/2026."""
+    p = m.projetar(.5, **m.OFICIAL)
+    assert round(p["votantes"]) == 1263 and round(p["saldo"]) == 93
+    assert m.projetar(.5, .5, .85, **m.OFICIAL)["saldo"] < 0
+    assert sum(m.OFICIAL_2026.values()) == 6590
+
+
 def test_simulacao():
     s = m.simular(n=4000)
     assert .70 < s["prob_oposicao_frente"] < .80 and s["saldo_p10"] < 0 < s["saldo_p90"]

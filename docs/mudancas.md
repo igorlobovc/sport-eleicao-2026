@@ -115,3 +115,16 @@
 - A57: onde estão os seis candidatos de 2025 nas relações de 2026. Tabela `dados/csv/candidatos_2025_em_2026.csv` e teste `test_candidatos_2025`.
 - Painel: linha "O que a chapa inscreve" na tabela de regras; lembrete da lista de Severino Otávio trocado pelo que falta de fato (relação de fiscais ou de apoiadores).
 
+## 2026-11-28 · lista oficial de 27/11/2026
+
+- A58 a A60: a lista oficial tem 6.590 registros (Isentos 3.324, Patrimoniais 1.192, Contribuintes 2.074). A extração fecha com o SHA-256 das 100 páginas e com a raiz impressa pelo clube.
+- A61: da listagem de 04/11 saíram 190 nomes e entraram 44. Outras 42 linhas a menos eram nome repetido entre Isentos. **Correção de leitura:** o total de Isentos de 04/11 (3.365 linhas, A02) contava 43 nomes duas vezes; em nomes eram 3.322, contra 3.323 na lista oficial. A participação de A36 e o crescimento de A38 usavam as linhas.
+- A62 a A65: as medidas de A06 a A09 e de A40 a A42 refeitas na lista oficial. Contribuintes sem nenhum contrato na base de 29/11/2025: 473 (eram 496). Sem plano ativo: 1.176 (eram 1.240).
+- A69: Isentos refeitos na lista oficial (`python3 src/isentos.py --oficial`, `dados/isentos_oficial.json`): 193 nomes novos e 153 sem título isento na base (eram 191 e 150). As medidas por nome quase não mudam.
+- A70: entre 04/11 e 27/11 saíram 73 dos 981 Contribuintes sem contrato vigente (7,4%) e 62 dos outros 1.199 (5,2%).
+- A66: 164 de 190 integrantes eletivos da Chapa 10 e 164 de 189 da Chapa 20 localizados por nome na lista oficial.
+- A67: projeção com os aptos da lista oficial: 1.263 votantes e saldo de +93 (eram 1.307 e +91). A18 e A19 ficam como medida da listagem de 04/11.
+- A68: e-mail interno sobre bilheteria, registrado como não verificado.
+- Novos: `src/extrair_lista_oficial.py`, `src/lista_oficial.py`, `dados/lista_oficial_2026.json`, quatro CSV e quatro testes (27 no total).
+- `AGENTS.md` ganha a seção 7 (como começar em Claude Code ou Codex) e `revisoes/BRIEFING_auditor_eleitoral.md` traz o roteiro da auditoria matemática.
+

@@ -13,8 +13,10 @@ def categoria(s: str) -> str | None:
     return next((v for k, v in CATS if n.startswith(k)), None)
 
 
-def main() -> dict:
-    cad, l25, l26, base = c.caderno_2024(), c.lista_2025(), c.listagem_2026(), c.base_contratos()
+def main(oficial: bool = False) -> dict:
+    """oficial=False: listagem de 04/11/2026 (dados/isentos.json). oficial=True: lista oficial de 27/11 (dados/isentos_oficial.json)."""
+    cad, l25, base = c.caderno_2024(), c.lista_2025(), c.base_contratos()
+    l26 = c.lista_oficial_2026() if oficial else c.listagem_2026()
     i24 = [r for r in cad if r["faixa"] == "I"]
     i26 = [r for r in l26 if r["faixa"] == "I"]
     n_i24 = {r["nome"] for r in i24}
@@ -77,10 +79,12 @@ def main() -> dict:
         isentos_2024_fora_de_2026=sum(1 for n in n_i24 if n not in s26),
         cobertura_base=dict(isentos_2024=len(n_i24), com_titulo_isento_na_base=len(n_i24 & {r["nome"] for r in base if r["faixa"] == "I"})),
     )
-    (c.RAIZ / "dados" / "isentos.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    out["linhas_e_nomes_2026"] = dict(linhas=len(i26), nomes_distintos=len(s26))
+    (c.RAIZ / "dados" / ("isentos_oficial.json" if oficial else "isentos.json")).write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
 
 if __name__ == "__main__":
-    r = main()
+    import sys
+    r = main(oficial="--oficial" in sys.argv)
     print(r["fluxo_2025_2026"]); print({k: r[k] for k in ("nomes_novos_2026", "sem_titulo_isento_na_base", "sem_titulo_com_vizinho_aproximado", "controle_vizinho", "isentos_2024_fora_de_2026", "cobertura_base")})
