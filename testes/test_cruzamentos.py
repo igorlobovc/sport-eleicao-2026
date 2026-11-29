@@ -167,8 +167,9 @@ def test_extracao_lista_oficial():
     pytest.importorskip("pymupdf")
     import extrair_lista_oficial as e
     if not e.PDF.exists(): pytest.skip("fonte fora do repositório")
-    P = e.extrair()
-    assert e.confere(P) == [] and len(P) == 100 and sum(len(p["registros"]) for p in P) == 6590
+    P, ident = e.extrair(com_identidade=True)
+    assert ident == dict(doc=e.DOC, inicial=e.INICIAL, raiz=e.RAIZ)        # lidos da capa e do termo, iguais aos registrados
+    assert e.confere(P, ident) == [] and len(P) == 100 and sum(len(p["registros"]) for p in P) == 6590
     P[40]["registros"][0]["nome"] += "X"                      # uma letra a mais em um nome tem de quebrar a conferência
     assert e.confere(P)[0] == 42
 

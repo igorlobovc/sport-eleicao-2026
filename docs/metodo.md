@@ -25,6 +25,6 @@ Versão de 16/11/2026.
 
 ## Garantias
 - Cada número publicado está em `afirmacoes/afirmacoes.csv`, com fonte, teste, situação e limite.
-- 27 testes refazem os cruzamentos e o modelo a cada mudança.
+- 31 testes refazem os cruzamentos e o modelo a cada mudança.
 - Nenhum dado pessoal no repositório; contagem de 1 a 4 pessoas vira "menos de 5".
 - CSV comparativos em `dados/csv/`, com teste de sincronia.

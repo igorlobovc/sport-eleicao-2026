@@ -1,0 +1,69 @@
+"""O painel (painel/index.html) e o dossiê (dossie/project/) têm de bater com dados/ e afirmacoes/. Não precisa de fontes/."""
+import csv, json, re, sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+import modelo as m
+
+PAINEL = (RAIZ / "painel" / "index.html").read_text(encoding="utf-8")
+AF = {r["id"]: r for r in csv.DictReader(open(RAIZ / "afirmacoes" / "afirmacoes.csv", encoding="utf-8", newline=""))}
+MOD = json.loads((RAIZ / "dados" / "modelo.json").read_text(encoding="utf-8"))["lista_oficial"]
+N_TESTES = sum(len(re.findall(r"^def test_", p.read_text(encoding="utf-8"), re.M)) for p in (RAIZ / "testes").glob("test_*.py"))
+br = lambda n: f"{n:,}".replace(",", ".")
+slide = lambda k: (RAIZ / "dossie" / "project" / "slides" / f"{k}.html").read_text(encoding="utf-8")
+
+
+def test_painel_afirmacoes():
+    """O registro embutido no painel é o mesmo do CSV: id, texto, valor, situação, limite e tipo."""
+    no_painel = json.loads(re.search(r"const AF=(\[\[.*?\]\]);\nconst rd=", PAINEL, re.S).group(1))
+    assert [r[0] for r in no_painel] == list(AF)
+    for i, afirmacao, valor, situacao, limite, tipo in no_painel:
+        a = AF[i]
+        assert (afirmacao, valor, situacao, limite, tipo) == (a["afirmacao"], a["valor"], a["situacao"], a["limite"], a["tipo"]), i
+    assert f"{len(AF)} afirmações registradas e {N_TESTES} testes" in PAINEL
+
+
+def test_painel_modelo():
+    """A projeção do painel usa os aptos e o grupo da lista oficial, e o histograma é o de dados/modelo.json."""
+    q = re.search(r"const Q=\{I:\{n:(\d+),.*?P:\{n:(\d+),.*?C:\{n:(\d+),.*?G:(\d+),", PAINEL, re.S)
+    assert tuple(map(int, q.groups())) == (m.OFICIAL_2026["I"], m.OFICIAL_2026["P"], m.OFICIAL_2026["C"], m.GRUPO_OFICIAL)
+    hs = json.loads(re.search(r"const HS=(\[[\d,]+\])", PAINEL).group(1))
+    assert hs == MOD["simulacao_sem_mobilizacao"]["histograma_de_menos400_passo50"]
+    sim = MOD["simulacao_sem_mobilizacao"]
+    assert f"Mediana +{sim['saldo_p50']}; 80% entre −{-sim['saldo_p10']} e +{sim['saldo_p90']}" in PAINEL
+
+
+def test_dossie_formato():
+    """Cada slide é um arquivo com uma seção, o id do arquivo e nenhuma fonte abaixo de 24 px; a ordem cobre todos."""
+    idx = json.loads((RAIZ / "dossie" / "project" / "deck.json").read_text(encoding="utf-8"))
+    arquivos = {p.stem for p in (RAIZ / "dossie" / "project" / "slides").glob("*.html")}
+    assert set(idx["order"]) == arquivos and len(idx["order"]) == len(arquivos)
+    for k in idx["order"]:
+        t = slide(k)
+        assert t.count("<section") == 1 and t.strip().endswith("</section>") and f'<section id="{k}"' in t, k
+        assert all(int(x) >= 24 for x in re.findall(r"font-size:(\d+)px", t)), k
+
+
+def test_dossie_numeros():
+    """Os números de destaque do dossiê saem de dados/ e do registro de afirmações."""
+    lo = json.loads((RAIZ / "dados" / "lista_oficial_2026.json").read_text(encoding="utf-8"))
+    c = MOD["projecao"]["central"]; sim = MOD["simulacao_sem_mobilizacao"]; vir = MOD["virada_pessoas"]
+    sit = lo["lista_oficial"]["por_situacao_na_base"]["C"]
+    pj = slide("projecao")
+    assert f"sai {round(c['saldo'])} votos à frente" in pj and f">{round(c['oposicao'])}<" in pj and f">{round(c['situacao'])}<" in pj
+    assert f"{round(100 * sim['prob_oposicao_frente'])}% das simulações" in pj
+    assert all(f"<td>{br(m.OFICIAL_2026[f])}</td>" in pj for f in "IPC")
+    v = slide("virada")
+    assert f"Bastam {vir['80']} eleitores" in v and f"bastam {vir['90']}." in v and f"dos {m.GRUPO_OFICIAL} Contribuintes" in v
+    num = lambda x: ("+" if x > 0 else "−") + str(abs(x))
+    assert all(f">{num(x)}</p>" in v for linha in MOD["grade_saldo"].values() for x in linha.values())
+    assert f"A folga é de {round(c['saldo'])} votos.<br>{vir['80']} eleitores bastam" in slide("fecho")
+    assert f"0 → {sit['sem_contrato']}</p>" in slide("numeros")
+    assert f"{sit['ativo']} com plano ativo · {sit['inadimplente']} inadimplentes · {sit['encerrado']} com contrato encerrado · {sit['sem_contrato']} sem nenhum contrato" in slide("listagem")
+    of = slide("oficial")
+    assert f"<b>{br(lo['documento']['linhas'])}</b>" in of and f"<b>{sit['encerrado'] + sit['sem_contrato']}</b>" in of
+    me = slide("metodo")
+    confirmadas = sum(1 for a in AF.values() if a["situacao"] == "confirmada")
+    tabelas = len(list((RAIZ / "dados" / "csv").glob("*.csv")))
+    assert [int(x) for x in re.findall(r'<p class="num">(\d+)</p>', me)] == [len(AF), confirmadas, N_TESTES, tabelas]

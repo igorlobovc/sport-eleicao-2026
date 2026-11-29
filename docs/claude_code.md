@@ -12,23 +12,25 @@ Versão de 28/11/2026.
 | Pull request | `git push` funciona; o PR é aberto à mão | `gh pr create` na própria sessão |
 | Revisão independente | A mesma conversa que escreveu revisa | Subagente `auditor-eleitoral`, com contexto próprio; Codex lê o mesmo `AGENTS.md` |
 | Contas longas (`modelo.py`) | Sujeitas ao tempo da sessão | Rodam no terminal |
-| Planilha, painel, dossiê, pedidos, Drive | Publicados e editados aqui | Continuam aqui |
+| Painel e dossiê | Editados e publicados aqui | Editados, conferidos e transformados em PDF no repositório (`docs/publicacao.md`); a publicação segue no projeto se a sessão não tiver as ferramentas |
+| Planilha, pedidos, Drive | Publicados e editados aqui | Continuam aqui |
 
 ## O que não muda
 
-- A planilha fonte da verdade, o painel, o dossiê em slides e os documentos de pedidos são artefatos do claude.ai e do Google Drive. Continuam sendo atualizados pelo projeto, a partir de `dados/`.
+- A planilha fonte da verdade e os documentos de pedidos são artefatos do claude.ai e do Google Drive. Continuam sendo atualizados pelo projeto, a partir de `dados/`.
+- O painel e o dossiê têm a fonte no repositório e o endereço publicado no claude.ai.
 - Nenhum dado pessoal no Git. Em Claude Code o cuidado passa a ser também com a saída do terminal.
 
 ## Passo a passo
 
 1. Clonar: `git clone https://github.com/igorlobovc/sport-eleicao-2026 && cd sport-eleicao-2026`.
 2. Pôr os arquivos de `fontes/MANIFESTO.csv` em `fontes/` e conferir o SHA-256 de cada um.
-3. `pip install -r requirements.txt` e `python3 -m pytest -q testes`: 27 testes.
+3. `pip install -r requirements.txt` e `python3 -m pytest -q testes`: 31 testes.
 4. Abrir Claude Code na pasta (`claude`, ou a aba Code do aplicativo). Primeiro pedido: "Leia AGENTS.md e rode os testes."
-5. Auditoria: "Use o subagente auditor-eleitoral na versão de 28/11." No Codex: "Leia AGENTS.md e revisoes/BRIEFING_auditor_eleitoral.md e execute o briefing."
+5. Os pedidos prontos para colar (primeira sessão, auditoria, resposta à auditoria, atualização do painel e do dossiê, lista definitiva) estão em `docs/prompts_claude_code.md`.
 
 ## Divisão de trabalho
 
 - Repositório (Claude Code, Codex): números, testes, afirmações, críticas.
-- Projeto do claude.ai: leitura de documentos novos do clube, planilha, painel, dossiê, pedidos e textos do Igor.
+- Projeto do claude.ai: leitura de documentos novos do clube, planilha, pedidos, textos do Igor e publicação do painel e do dossiê.
 - Ponte entre os dois: `dados/` e `afirmacoes/afirmacoes.csv`. O painel é corrigido no mesmo pull request que muda um número.

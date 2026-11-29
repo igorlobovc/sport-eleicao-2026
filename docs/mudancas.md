@@ -128,3 +128,11 @@
 - Novos: `src/extrair_lista_oficial.py`, `src/lista_oficial.py`, `dados/lista_oficial_2026.json`, quatro CSV e quatro testes (27 no total).
 - `AGENTS.md` ganha a seção 7 (como começar em Claude Code ou Codex) e `revisoes/BRIEFING_auditor_eleitoral.md` traz o roteiro da auditoria matemática.
 
+## 2026-11-28 · dossiê na lista oficial; painel e dossiê conferidos por teste
+
+- Dossiê: 17 slides, com um novo sobre a passagem de 04/11 a 27/11 (A61, A70). Projeção, virada, Isentos e método nos números da lista oficial (A59, A62, A67, A69). Fonte em `dossie/project/`; `dossie/montar_pdf.py` gera o PDF.
+- Corrige texto do dossiê: "pagavam e votaram em 2025" passa a "pagavam e estavam aptos em 2025". Não há registro de quem votou.
+- `testes/test_publicacao.py`: quatro testes comparam painel e dossiê com `dados/` e com o registro de afirmações (31 testes no total). `painel/conferir.py` abre todas as abas e acusa erro de script.
+- `src/extrair_lista_oficial.py` lê o código do documento e os hashes do próprio PDF, para servir à lista definitiva.
+- `docs/publicacao.md` e `docs/prompts_claude_code.md`.
+

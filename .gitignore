@@ -9,3 +9,5 @@ __pycache__/
 .pytest_cache/
 .env*
 site_segredos/
+dossie/saida/
+painel/saida/

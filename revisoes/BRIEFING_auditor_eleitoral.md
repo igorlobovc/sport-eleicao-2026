@@ -17,10 +17,11 @@ Não defenda a tese. Não suavize. Se uma afirmação se sustenta, diga em uma l
 | `afirmacoes/afirmacoes.csv` | 70 afirmações (A01 a A70), cada uma com fonte, teste, situação e limite |
 | `dados/*.json`, `dados/csv/` | Só agregados. É o que vale quando houver divergência |
 | `src/` | Código que gera `dados/` a partir de `fontes/` |
-| `testes/` | 27 testes que refazem os números |
+| `testes/` | 31 testes: 27 refazem os números e 4 comparam painel e dossiê com `dados/` |
 | `docs/metodo.md`, `docs/premissas.md` | Método e as 14 premissas, com o que já se sabe que não vale |
 | `docs/mudancas.md` | O que mudou e quando; a entrada de 28/11 é a versão sob auditoria |
 | `painel/index.html` | Cópia do painel publicado. Tem de bater com `dados/` |
+| `dossie/project/` | Fonte do dossiê em slides (17 slides). Tem de bater com `dados/` |
 | `fontes/` | Arquivos brutos, fora do Git. Com eles você refaz tudo; sem eles, só a parte marcada abaixo |
 
 A novidade de 28/11 é a lista oficial de 27/11/2026 (6.590 sócios, A58 a A70), que substitui a listagem preliminar de 04/11 (6.778). O PDF não tem camada de texto; `src/extrair_lista_oficial.py` remonta o texto e confere o SHA-256 que o clube imprime em cada página.
@@ -31,7 +32,7 @@ A novidade de 28/11 é a lista oficial de 27/11/2026 (6.590 sócios, A58 a A70),
 2. Para cada frente abaixo, formule a hipótese inocente mais forte (a explicação que não envolve irregularidade) e verifique se os dados a excluem. Se não excluem, a afirmação está maior que a evidência.
 3. Refaça contas de forma independente. Não reaproveite a função que você está auditando para conferir o resultado dela.
 4. Quantifique. "Pode haver homônimos" não serve; "com N nomes repetidos em 6.590, o erro máximo nesta contagem é X" serve.
-5. Escreva o relatório em `revisoes/AAAA-MM-DD_<autor>_auditoria-matematica.md`, no formato de `revisoes/MODELO.md`, em uma branch `revisao/...`. Não altere `afirmacoes.csv`, `dados/` nem `src/`: proponha. Quem responde é o outro lado.
+5. Escreva o relatório em `revisoes/AAAA-MM-DD_<autor>_auditoria-matematica.md`, no formato de `revisoes/MODELO.md`, em uma branch `revisao/...`. Não altere `afirmacoes.csv`, `dados/`, `src/`, `painel/` nem `dossie/`: proponha. Quem responde é o outro lado.
 6. Ordene os achados por gravidade: (a) número errado; (b) conclusão que não segue do número; (c) premissa não declarada; (d) fragilidade de método; (e) redação.
 
 Dado pessoal: nenhum nome, CPF, matrícula ou data de nascimento de sócio no relatório, em commit ou em saída de terminal que você cole. Contagem entre 1 e 4 vira "menos de 5". O motivo é legal (LGPD) e prático: o repositório é lido por terceiros.
@@ -99,7 +100,7 @@ O encadeamento de SHA-256 prova que as páginas pertencem ao mesmo documento e q
 ### 10. Consistência interna
 
 - Toda soma tem de fechar: categorias contra faixas, origem contra total, situação contra total, fluxos contra diferenças. Escreva as identidades e teste todas sobre `dados/`.
-- Todo número de `painel/index.html` tem de estar em `dados/` ou em `afirmacoes.csv` com o mesmo valor. Liste os que não estão. O painel ainda mostra gráficos da listagem de 04/11; cada um está rotulado assim?
+- Todo número de `painel/index.html` e de `dossie/project/slides/` tem de estar em `dados/` ou em `afirmacoes.csv` com o mesmo valor. `testes/test_publicacao.py` cobre só parte (ver `docs/publicacao.md`): liste os que não batem. A aba Quadro do painel ainda mede os dois conselhos na listagem de 04/11; está rotulado assim?
 - Procure afirmações "confirmada" cujo teste não testa o que a afirmação diz.
 
 ### 11. Linguagem

@@ -1,0 +1,38 @@
+# Atualizar o painel, o dossiê e o PDF
+
+O painel e o dossiê são derivados de `dados/` e de `afirmacoes/afirmacoes.csv`. Muda-se o número primeiro, depois as duas peças, no mesmo commit.
+
+## Onde está cada peça
+
+| Peça | Fonte no repositório | Publicado em |
+|---|---|---|
+| Painel | `painel/index.html` (um arquivo; dados nas constantes `AF`, `Q`, `HS`, `CM`, `ST`, `G`, `COMP`, `LB` e `A`) | https://claude.ai/artifact/U8LaaQ4ZcFX3ceyCgksKwj |
+| Dossiê | `dossie/project/deck.json` (ordem), `dossie/project/deck.css`, `dossie/project/slides/<id>.html` | https://claude.ai/artifact/7cEWDdmCnghskERcgEse6t |
+| PDF do dossiê | gerado por `dossie/montar_pdf.py` em `dossie/saida/` (fora do Git) | Drive, pasta `02 Dossiê` |
+
+## Passos
+
+1. Refazer os números: os scripts de `src/`, na ordem de `AGENTS.md`, seção 7. Atualizar `afirmacoes.csv`, o teste e `docs/mudancas.md`.
+2. Painel: corrigir `painel/index.html`. O registro `AF` é cópia do CSV; `Q` e `HS` vêm de `dados/modelo.json`, bloco `lista_oficial`. Trocar a data do cabeçalho ("atualizado em").
+3. Dossiê: corrigir os slides em `dossie/project/slides/`. Um slide novo é um arquivo novo e o id dele em `order`, no `deck.json`. Nenhuma fonte abaixo de 24 px.
+4. Conferir:
+
+```
+python3 -m pytest -q testes                 # test_publicacao.py compara painel e dossiê com dados/
+pip install -r requirements-publicacao.txt && playwright install chromium   # uma vez
+python3 painel/conferir.py                  # abre as 10 abas em 1100 e 390 px
+python3 dossie/montar_pdf.py                # gera o PDF e dossie/saida/contato.png; olhar a folha de contato
+```
+
+5. Commit na branch do assunto, com o painel e o dossiê no mesmo commit do número.
+6. Publicar. Só com pedido do Igor (`AGENTS.md`, seção 6):
+   - Painel: publicar `painel/index.html` como `index.html` do artefato do painel.
+   - Dossiê: publicar os arquivos alterados de `dossie/project/` nos mesmos caminhos (`project/deck.json`, `project/slides/<id>.html`) do artefato do dossiê.
+   - PDF: subir `dossie/saida/Dossie_Sport_2026.pdf` à pasta `02 Dossiê` do Drive com a data no nome e mover o anterior para `05 Arquivo · versões anteriores`.
+   - Sem ferramenta de artefatos ou de Drive na sessão, parar depois do commit e do `git push` e pedir a publicação no projeto Sport ELEICOES do claude.ai: "Publique o painel e o dossiê da branch <nome> e suba o PDF ao Drive."
+
+## O que os testes cobrem e o que não cobrem
+
+`testes/test_publicacao.py` confere: o registro de afirmações do painel contra o CSV; aptos, grupo e histograma da projeção contra `dados/modelo.json`; os contadores (afirmações, confirmadas, testes, tabelas); e, no dossiê, projeção, virada, grade de saldo, situação dos Contribuintes e totais da lista oficial.
+
+Não confere os textos corridos nem os gráficos das abas Tese e Quadro (`CM`, `ST`, `G`, `COMP`): esses números são conferidos à mão contra `dados/lista_oficial_2026.json` e `dados/isentos_oficial.json`.

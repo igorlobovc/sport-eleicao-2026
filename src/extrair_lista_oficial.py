@@ -6,6 +6,7 @@ posição de cada desenho e conferido com o SHA-256 que o clube imprime em cada 
 verificação da última página. Se uma página não fecha com o hash publicado, a extração falha.
 
 Uso: python3 src/extrair_lista_oficial.py [caminho do PDF]
+O código do documento, o encadeamento inicial e a raiz são lidos do próprio PDF: serve para a lista definitiva.
 A saída tem nome de sócio e fica em fontes/, fora do Git. Nada é impresso além de contagens."""
 from __future__ import annotations
 import csv, hashlib, re, sys
@@ -15,9 +16,11 @@ import carregar as c
 
 PDF = c.FONTES / "lista_oficial_2026-11-27.pdf"
 CSV = c.FONTES / "lista_oficial_2026.csv"
+# Identidade da lista de 27/11/2026, como impressa na capa e no termo de verificação. Uma lista nova traz outra:
+# `identidade` lê do próprio PDF, e o teste confere que a de 27/11 é esta.
 DOC = "LAV-F1444BED5E"
-INICIAL = "857329bc548c5c89f820d6ce4efdf80900883379a24ef90bbef3ec6c8af7e160"   # termo de verificação, pág. 102
-RAIZ = "d115b59467b852dd7f5a8b38cca0178e62f7f81f02bb40174a942aef7d133d5d"      # capa e termo de verificação
+INICIAL = "857329bc548c5c89f820d6ce4efdf80900883379a24ef90bbef3ec6c8af7e160"
+RAIZ = "d115b59467b852dd7f5a8b38cca0178e62f7f81f02bb40174a942aef7d133d5d"
 ACENTOS = "ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú"                                           # códigos 98 a 121
 NUM = r"-?\d*\.?\d+"
 DESENHO = re.compile(rf"({NUM}) {NUM} {NUM} {NUM} ({NUM}) ({NUM}) cm\s+/(FormXob\.([BRNX])(\d+)) Do")
@@ -90,10 +93,22 @@ def pagina(doc, pg, larg: dict) -> dict:
     return meta
 
 
-def confere(paginas: list[dict]) -> list:
+def identidade(doc, larg: dict) -> dict:
+    """Código do documento, encadeamento inicial e raiz, lidos da capa e do termo de verificação (última página)."""
+    capa = " ".join(t for *_, t in linhas(doc, doc[0], larg)); termo = " ".join(t for *_, t in linhas(doc, doc[doc.page_count - 1], larg))
+    cod = re.search(r"Documento (LAV-[0-9A-F]+) - Página", capa); raiz = re.search(r"Raiz do encadeamento[^:]*: ([0-9a-f]{64})", capa)
+    ini = re.search(r"Encadeamento inicial: ([0-9a-f]{64})", termo); raiz_termo = re.search(r"Raiz do encadeamento: ([0-9a-f]{64})", termo)
+    if not (cod and raiz and ini and raiz_termo) or raiz.group(1) != raiz_termo.group(1):
+        raise SystemExit("Capa ou termo de verificação fora do formato esperado: confira o PDF e a função identidade.")
+    return dict(doc=cod.group(1), inicial=ini.group(1), raiz=raiz.group(1))
+
+
+def confere(paginas: list[dict], ident: dict | None = None) -> list:
     """Refaz o SHA-256 de cada página e o encadeamento, pelo método do termo de verificação.
     Página = SHA-256 de 'DOC|página|total|encadeamento anterior' + uma linha 'nº;NOME;CATEGORIA' por registro.
-    Encadeamento = SHA-256(encadeamento anterior + hash da página). Devolve o que não fecha."""
+    Encadeamento = SHA-256(encadeamento anterior + hash da página). Devolve o que não fecha.
+    Sem `ident`, usa a identidade da lista de 27/11/2026."""
+    DOC, INICIAL, RAIZ = (ident["doc"], ident["inicial"], ident["raiz"]) if ident else (globals()["DOC"], globals()["INICIAL"], globals()["RAIZ"])
     prev, ruins = INICIAL, []
     for i, p in enumerate(paginas):
         t = f"{DOC}|{i + 2}|{len(paginas) + 2}|{prev}\n" + "\n".join(f"{r['n']};{r.get('nome', '')};{r.get('cat', '')}" for r in p["registros"])
@@ -104,21 +119,22 @@ def confere(paginas: list[dict]) -> list:
     return ruins
 
 
-def extrair(caminho: Path = PDF) -> list[dict]:
+def extrair(caminho: Path = PDF, com_identidade: bool = False):
     import pymupdf
     doc = pymupdf.open(caminho); larg: dict = {}
-    return [pagina(doc, doc[i], larg) for i in range(1, doc.page_count - 1)]
+    P = [pagina(doc, doc[i], larg) for i in range(1, doc.page_count - 1)]
+    return (P, identidade(doc, larg)) if com_identidade else P
 
 
 def main(caminho: Path = PDF) -> dict:
-    P = extrair(caminho)
-    ruins = confere(P)
+    P, ident = extrair(caminho, com_identidade=True)
+    ruins = confere(P, ident)
     if ruins: raise SystemExit(f"Não fecha com o hash publicado: páginas {ruins}. Nada foi gravado.")
     regs = [r for p in P for r in p["registros"]]
     with open(CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";"); w.writerow(["n", "nome", "categoria"])
         w.writerows([r["n"], r["nome"], r["cat"]] for r in regs)
-    return dict(paginas=len(P), registros=len(regs), paginas_conferidas=len(P), raiz=RAIZ)
+    return dict(paginas=len(P), registros=len(regs), paginas_conferidas=len(P), **ident)
 
 
 if __name__ == "__main__":

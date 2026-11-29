@@ -61,4 +61,5 @@ python3 -m pytest -q testes            # sem fontes/, rodam os testes do modelo 
 - Lista de aptos que vale: a oficial de 27/11/2026 (`carregar.lista_oficial_2026`, A58 a A70). A listagem de 04/11 (`carregar.listagem_2026`) fica para comparação.
 - Auditoria matemática: o roteiro está em `revisoes/BRIEFING_auditor_eleitoral.md`. Em Claude Code há o subagente `auditor-eleitoral` (`.claude/agents/`). O revisor não altera `afirmacoes.csv`, `dados/` nem `src/`.
 - Não leia `fontes/` em voz alta: nada de nome, CPF ou matrícula na saída do terminal, em resposta ou em arquivo versionado. Scripts imprimem contagens.
-- `docs/claude_code.md` diz o que fica no repositório e o que continua no projeto do claude.ai (planilha, painel, dossiê, pedidos).
+- Painel e dossiê: as fontes são `painel/index.html` e `dossie/project/`. Como atualizar, conferir, gerar o PDF e publicar está em `docs/publicacao.md`. Mudou um número, mudam os dois no mesmo commit; `testes/test_publicacao.py` acusa se ficarem para trás.
+- `docs/claude_code.md` diz o que fica no repositório e o que continua no projeto do claude.ai (planilha, pedidos, Drive). Textos prontos para colar: `docs/prompts_claude_code.md`.
