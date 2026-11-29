@@ -29,7 +29,15 @@ python3 dossie/montar_pdf.py                # gera o PDF e dossie/saida/contato.
    - Painel: publicar `painel/index.html` como `index.html` do artefato do painel.
    - Dossiê: publicar os arquivos alterados de `dossie/project/` nos mesmos caminhos (`project/deck.json`, `project/slides/<id>.html`) do artefato do dossiê.
    - PDF: subir `dossie/saida/Dossie_Sport_2026.pdf` à pasta `02 Dossiê` do Drive com a data no nome e mover o anterior para `05 Arquivo · versões anteriores`.
+   - Depois de subir o PDF: trocar em `painel/index.html` a linha "Dossiê em PDF" (data e id do arquivo no Drive) e publicar o painel de novo. Se a troca for feita só no artefato, igualar o repositório no commit seguinte.
+   - Registrar a publicação em `docs/mudancas.md` e na tabela abaixo: data, commit de origem e o que ficou sem atualizar.
    - Sem ferramenta de artefatos ou de Drive na sessão, parar depois do commit e do `git push` e pedir a publicação no projeto Sport ELEICOES do claude.ai: "Publique o painel e o dossiê da branch <nome> e suba o PDF ao Drive."
+
+## Publicações
+
+| Data | Commit de origem | O que foi publicado | Ficou sem atualizar |
+|---|---|---|---|
+| 29/11/2026, 11h25 | `54b29e5` | Painel, dossiê (15 slides alterados) e PDF de 29/11 no Drive | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
 
 ## O que os testes cobrem e o que não cobrem
 

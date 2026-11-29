@@ -202,3 +202,12 @@ Registro autorizado pelo Igor em 29/11, depois da conferência da sessão do pro
 - Slide 6: a frase das listas de 2018 fica sem o trecho "é outra conta, não são os 103 Remidos".
 - Capa do dossiê: dados conferidos em 29/11/2026.
 - O teste passa a recusar as duas frases em qualquer slide, no painel e no registro. Nenhum número mudou.
+
+
+## 2026-11-29 · publicação de 29/11
+
+- Publicados em 29/11, às 11h25, pela sessão do projeto Sport ELEICOES no claude.ai, a partir do commit `54b29e5`: o painel, o dossiê (15 slides alterados) e o PDF do dossiê na pasta `02 Dossiê` do Drive. O PDF de 28/11 foi para a pasta de versões anteriores.
+- Painel: a linha "Dossiê em PDF" passa a apontar para o PDF de 29/11. A troca foi feita na publicação; este commit iguala `painel/index.html` ao publicado. Conferido: o arquivo do repositório e o artefato do painel não diferem em nenhuma linha.
+- Não foram atualizados: o GitHub (os commits de 29/11 seguem só na pasta local, sem push), a planilha da fonte da verdade, o documento do projeto e o índice do Drive.
+- A publicação saiu antes da revisão do outro lado. A auditoria do Codex sobre esta pasta vem depois deste commit.
+- Nenhum número mudou.
