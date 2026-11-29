@@ -9,6 +9,7 @@ O painel e o dossiê são derivados de `dados/` e de `afirmacoes/afirmacoes.csv`
 | Painel | `painel/index.html` (um arquivo; dados nas constantes `AF`, `Q`, `HS`, `CM`, `ST`, `G`, `COMP`, `LB` e `A`) | https://claude.ai/artifact/U8LaaQ4ZcFX3ceyCgksKwj |
 | Dossiê | `dossie/project/deck.json` (ordem), `dossie/project/deck.css`, `dossie/project/slides/<id>.html` | https://claude.ai/artifact/7cEWDdmCnghskERcgEse6t |
 | PDF do dossiê | gerado por `dossie/montar_pdf.py` em `dossie/saida/` (fora do Git) | Drive, pasta `02 Dossiê` |
+| Painel no site com senha | o mesmo `painel/index.html`, sem o esqueleto da página (do `<title>` ao último `</script>`), por envio assinado | https://painel-s26.operacao-2026-report.workers.dev/ |
 
 ## Passos
 
@@ -38,6 +39,8 @@ python3 dossie/montar_pdf.py                # gera o PDF e dossie/saida/contato.
 | Data | Commit de origem | O que foi publicado | Ficou sem atualizar |
 |---|---|---|---|
 | 29/11/2026, 11h25 | `54b29e5` | Painel, dossiê (15 slides alterados) e PDF de 29/11 no Drive | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
+| 29/11/2026, 16h25 | `3595361` | Painel no artefato e no site com senha (painel inteiro, por decisão do Igor) | Dossiê, PDF, GitHub, planilha da fonte da verdade, documento do projeto e índice do Drive |
+| 29/11/2026, 19h15 | branch `dossie/tese-por-gravidade` | Dossiê de 20 slides (sumário, tese por gravidade, faturas anuladas, cadastro de Isentos), PDF no Drive e painel com a linha do PDF nova, no artefato e no site | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
 
 ## O que os testes cobrem e o que não cobrem
 

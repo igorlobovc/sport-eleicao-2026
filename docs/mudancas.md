@@ -265,3 +265,14 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - Bundle e patch `_v6` transportam os commits locais, uma branch por assunto. Patch: `origin/dados/lista-oficial-2026..HEAD`. O bundle conserva o histórico Git anterior, sem reescrita; arquivos nominais e planilhas reservadas não são objetos Git.
 - Pendência factual: a Portaria 001/2026-CE de assessores não foi recebida nem extraída. Os links adicionais enviados são decisões e não a substituem; ela continua explicitamente pendente, não falsamente promovida a leitura concluída. Propostas e política de nomes/supressão complementar seguem dependentes da decisão do Igor.
 - Nada foi publicado, enviado a terceiros ou submetido por push.
+
+## 2026-11-29 · dossiê reordenado por gravidade (20 slides)
+
+- Nenhum número novo: os slides novos usam afirmações já registradas (A16, A17, A32, A59, A69, A74, A76, A78).
+- Ordem: sumário; tese com cinco frentes de possível fabricação de voto, da mais grave à menos; faturas de regularização anuladas; regra mudada depois do prazo; cadastro de Isentos; Contribuintes sem contrato; voto em separado; projeção; o que pesa contra; pedidos; método.
+- Slides novos: `sumario`, `anuladas` e `cadastro`. O slide `numeros` virou a tese em barras. `regras` ganhou a linha do tempo de 24/09 a 10/12 e perdeu a linha das anulações, que passou a slide próprio.
+- Saiu do dossiê o slide `conselho2022`; a A83 segue no registro e no painel.
+- Títulos de `pedidos` e `testes`: "apurar a possível fabricação de voto", por decisão do Igor em 29/11. O painel e a abertura de `docs/pedidos.md` ainda usam as redações anteriores.
+- `testes`, `prova` e `fecho` começam pelas anulações.
+- `test_dossie_numeros` passa a conferir a soma das faturas, a ordem das frentes e as páginas do sumário.
+- Feito na sessão do claude.ai sobre o commit `3595361`; falta a revisão do outro lado.

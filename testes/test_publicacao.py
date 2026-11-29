@@ -75,6 +75,13 @@ def test_dossie_numeros():
     assert "556 de 1.683" not in slide("canal") and "556 de 1.685" in slide("canal")      # A10: soma das urnas
     assert f"{sit['ativo']} com plano ativo · {sit['inadimplente']} inadimplentes · {sit['encerrado']} com contrato encerrado · {sit['sem_contrato']} sem nenhum contrato" in slide("listagem")
     l18 = json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))["lista_oficial_nas_listas_de_2018"]["isentos_sem_titulo_isento_na_base"]
+    an = slide("anuladas")                                    # faturas de regularização do parecer (A16, A32)
+    assert "Só 1.750 das 6.028 faturas" in an and 1750 + 1478 + 1737 + 1063 == 6028
+    assert all(f"<b>{x}</b>" in an for x in ("1.750", "1.478", "1.737", "1.063"))
+    ordem = json.loads((RAIZ / "dossie" / "project" / "deck.json").read_text(encoding="utf-8"))["order"]
+    assert ordem.index("anuladas") < ordem.index("regras") < ordem.index("cadastro") < ordem.index("listagem") < ordem.index("separado") < ordem.index("projecao")
+    su = slide("sumario")                                     # o sumário aponta a página certa de cada parte
+    assert all(f"p. {ordem.index(k) + 1}" in su for k in ("numeros", "anuladas", "regras", "contra", "metodo"))
     todos = "".join(p.read_text(encoding="utf-8") for p in (RAIZ / "dossie" / "project" / "slides").glob("*.html"))
     registro = (RAIZ / "afirmacoes" / "afirmacoes.csv").read_text(encoding="utf-8")
     for frase in ("é o esperado", "mais provável é grafia",                  # auditoria de 28/11: inferência sem fonte, em slide, nota, painel e registro
