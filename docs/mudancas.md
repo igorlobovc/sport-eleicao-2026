@@ -185,3 +185,11 @@ Registro autorizado pelo Igor em 29/11, depois da conferência da sessão do pro
 - Código: `src/idade_minima.py` e `dados/idade_minima.json`; a idade entra em `src/listas_2018.py`. Teste novo `test_idade_minima` (34 no total); a máscara "menos de 5" passa a ser conferida em 10 JSON.
 - Painel e dossiê: só o registro de afirmações (81; 56 confirmadas) e os contadores.
 - Sem revisão do outro lado ainda.
+
+
+## 2026-11-29 · painel e dossiê com as mudanças de 29/11
+
+- Painel, aba Tese: bloco "O que mudou em 29/11", com uma linha para A62, A64 e A71 a A81 (número, uma frase e situação). A75 a A78 levam o aviso "origem não validada". O teste confere a situação de cada linha contra o registro.
+- Dossiê, slides 5 e 11: sai "não ter contrato na base é o esperado", que se apoiava em 24 pessoas; fica "a base pode não ter o contrato" (A71).
+- Dossiê, slide 6: sai "para os Remidos, a explicação mais provável é grafia ou cobertura da base", inferência sem fonte; entra o número de A77 (dos 153, 103 fora das listas de 2018, origem não validada).
+- Nenhum slide novo e nenhum número novo.

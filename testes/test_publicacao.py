@@ -22,6 +22,13 @@ def test_painel_afirmacoes():
         a = AF[i]
         assert (afirmacao, valor, situacao, limite, tipo) == (a["afirmacao"], a["valor"], a["situacao"], a["limite"], a["tipo"]), i
     assert f"{len(AF)} afirmações registradas e {N_TESTES} testes" in PAINEL
+    # bloco "O que mudou em 29/11": uma linha por afirmação nova ou alterada, com a situação do registro e o aviso das listas de 2018
+    nm = {"nao verificada": "não verificada"}
+    linhas = dict(re.findall(r'<tr data-af="(A\d+)">(.*?)</tr>', PAINEL))
+    assert list(linhas) == ["A62", "A64"] + [f"A{n}" for n in range(71, 82)]
+    for i, t in linhas.items():
+        assert f"</i>{nm.get(AF[i]['situacao'], AF[i]['situacao'])}</span>" in t, i
+        assert ("origem não validada" in t) == (i in {"A75", "A76", "A77", "A78"}), i
 
 
 def test_painel_modelo():
@@ -67,6 +74,9 @@ def test_dossie_numeros():
     assert f"{pct(cmp24['sem_contrato'], cmp24['aptos'])} → {pct(sit['sem_contrato'], m.OFICIAL_2026['C'])}</p>" in slide("numeros")
     assert "556 de 1.683" not in slide("canal") and "556 de 1.685" in slide("canal")      # A10: soma das urnas
     assert f"{sit['ativo']} com plano ativo · {sit['inadimplente']} inadimplentes · {sit['encerrado']} com contrato encerrado · {sit['sem_contrato']} sem nenhum contrato" in slide("listagem")
+    l18 = json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))["lista_oficial_nas_listas_de_2018"]["isentos_sem_titulo_isento_na_base"]
+    assert "é o esperado" not in slide("listagem") + slide("contra") and "mais provável" not in slide("isentos")       # auditoria de 28/11: inferência sem fonte
+    assert f"Dos {l18['n']}, {l18['fora_das_listas_de_2018']} não aparecem nas listas de sócios de 2018 (origem não validada)" in slide("isentos")   # A77
     of = slide("oficial")
     assert f"<b>{br(lo['documento']['linhas'])}</b>" in of and f"<b>{sit['encerrado'] + sit['sem_contrato']}</b>" in of
     me = slide("metodo")
