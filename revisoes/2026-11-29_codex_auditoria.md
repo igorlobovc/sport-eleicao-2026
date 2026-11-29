@@ -718,3 +718,14 @@ O caminho para nova conferência ficou restrito: resolver R2–R5 e as decisões
 | Histórico/Drive/publicados | Fora da implementação: sem limpeza de histórico ou publicação. Entregas locais corrigidas terão versão distinta; não se confundem com os artefatos online anteriores. |
 
 Validação desta etapa: seis testes direcionados passaram (publicação, unidade e sincronia de CSV). A suíte completa e as verificações headless serão executadas após integrar os assuntos autorizados. O veredito independente da Réplica não foi substituído por uma aprovação do próprio implementador.
+
+
+### Execução dos demais assuntos autorizados e entrega local
+
+A implementação foi empilhada por assunto: resposta à Réplica; leitura de notas/atos; referência de 2022; conferência/entrega local. A81 compara as duas notícias e leva a condição de adimplência anterior ao pedido 1 sem presumir revogação. A82 registra os atos efetivamente lidos e propõe acesso reservado à planilha VALIDAÇÃO e trilha equivalente de consultas. A83 registra a leitura automática de 2022 como estimativa, distinguindo linhas, nomes e recortes das chapas.
+
+O PDF arquivado de 2022 tem cinco páginas de imagem, não texto extraível. A extração reconciliada contém 203 registros e 202 nomes, com 18 natos, 133 no primeiro bloco de titulares, 50 no bloco final e direção menos de 5. O cabeçalho repetido de Titulares no bloco final foi mantido como limite. Nenhuma leitura de OCR foi apresentada como conferência nominal página a página. As planilhas de correção manual ficam em fontes/ e suas colunas de correção permanecem vazias.
+
+Validação final: 36 testes passaram, zero pulados; painel offline com dez abas em duas larguras sem problemas; PDF com 18 slides, sem estouro da largura ou do rodapé. O modo offline foi necessário por carregamento retido de fonte remota e não certifica as fontes do Google. Arquivos locais `_v5` foram gravados em Downloads sem abrir; não alteram a publicação online. Transporte local por bundle/patch `_v6`, sem push.
+
+A Portaria 001 de assessores continua pendente: o Ofício 060 recebido foi lido, mas as decisões adicionais enviadas não são essa portaria. Não marquei como lido um ato cujo conteúdo não recebi. A política de nomes públicos e a supressão complementar continuam sem decisão; esta implementação não aprova o próprio trabalho nem altera o veredito independente por conta própria.

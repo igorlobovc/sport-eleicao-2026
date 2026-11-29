@@ -44,3 +44,10 @@ python3 dossie/montar_pdf.py                # gera o PDF e dossie/saida/contato.
 `testes/test_publicacao.py` confere: o registro de afirmações do painel contra o CSV; aptos, grupo e histograma da projeção contra `dados/modelo.json`; os contadores (afirmações, confirmadas, testes, tabelas); e, no dossiê, projeção, virada, grade de saldo, situação dos Contribuintes e totais da lista oficial.
 
 Não confere os textos corridos nem os gráficos das abas Tese e Quadro (`CM`, `ST`, `G`, `COMP`): esses números são conferidos à mão contra `dados/lista_oficial_2026.json` e `dados/isentos_oficial.json`.
+
+
+## Conferência e entrega local sem publicação
+
+Se a rede retiver o carregamento de fontes Google, `python3 painel/conferir.py --offline` confere as abas/larguras com as fontes de sistema já previstas no CSS. O modo é explícito e não certifica o desenho com as fontes remotas; erros de script e largura continuam sendo verificados. Não abre janela gráfica.
+
+Entrega local de 29/11: `Painel_Sport_2026_v5.html`, `Dossie_Sport_2026_v5.pdf` e `Contato_Dossie_Sport_2026_v5.png` em Downloads, sem abrir e sem publicar. A cópia HTML local liga para o PDF local, mantendo o repositório e os artefatos online separados. Bundle e patch `_v6` transportam os commits; o patch compara `origin/dados/lista-oficial-2026` com o HEAD da entrega. Fontes nominais e planilhas manuais permanecem somente em fontes/, não entram no bundle/patch. O histórico Git conserva seu conteúdo anterior; não houve limpeza ou reescrita.

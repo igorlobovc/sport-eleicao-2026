@@ -255,3 +255,13 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - CSV agregado, quadro do painel e slide novo mostram os recortes completo e sem direção/natos. Planilhas de correção manual ficam em fontes/, com células de correção vazias; não foram incluídas no Git.
 
 - Validação integrada: 36 testes passaram, zero pulados; PDF com 18 slides, sem conteúdo sobre rodapé ou fora da largura. A verificação do painel ficou retida em fonte externa e será repetida em modo offline explícito na etapa de entrega local.
+
+
+## 2026-11-29 · entrega local v5 e transporte v6
+
+- Validação: 36 testes passam, zero pulados; `painel/conferir.py --offline` confere dez abas em duas larguras, sem problema de script ou largura, usando fontes do sistema. O modo normal ficou retido no carregamento de fonte Google; isso não foi ocultado como validação das fontes remotas.
+- `dossie/montar_pdf.py` gera 18 slides, sem conteúdo sobre rodapé ou fora da largura. PDF e PNG têm estrutura válida. Sem abrir os arquivos ou qualquer janela gráfica para o usuário.
+- Entregues em Downloads: `Painel_Sport_2026_v5.html`, `Dossie_Sport_2026_v5.pdf`, `Contato_Dossie_Sport_2026_v5.png`. A cópia HTML liga para o PDF local; a origem versionada conserva a referência à publicação anterior, sem simular atualização no Drive.
+- Bundle e patch `_v6` transportam os commits locais, uma branch por assunto. Patch: `origin/dados/lista-oficial-2026..HEAD`. O bundle conserva o histórico Git anterior, sem reescrita; arquivos nominais e planilhas reservadas não são objetos Git.
+- Pendência factual: a Portaria 001/2026-CE de assessores não foi recebida nem extraída. Os links adicionais enviados são decisões e não a substituem; ela continua explicitamente pendente, não falsamente promovida a leitura concluída. Propostas e política de nomes/supressão complementar seguem dependentes da decisão do Igor.
+- Nada foi publicado, enviado a terceiros ou submetido por push.
