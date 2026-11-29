@@ -198,6 +198,32 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 | Baixa sem dinheiro | Baixa sem transação na adquirente nem crédito no extrato |
 | Anulações | Fatura anulada depois de 30/06 de titular que está apto |
 
+## Propostas em revisão (29/11/2026)
+
+Dois pedidos propostos, com redação ainda não aprovada. Não entram na contagem de pedidos do painel e do dossiê nem nos rascunhos das petições até o Igor aprovar.
+
+### Proposta A. Histórico de cadastro dos títulos isentos com marca de falecimento
+
+- Etapa: 1 · Escrutinar. Pode entrar como item do pedido 3.
+- O que está medido: A74. Há título isento cujo nome trazia marca de falecimento no caderno de 2024, na lista de 2025 e na listagem de 04/11/2026 e que aparece sem a marca na lista oficial de 27/11, na mesma categoria.
+- Lógica: A marca não diz se o titular morreu, se o título passou a descendente ou se a anotação estava errada. O histórico do cadastro diz qual das três e quem vota com o título.
+- Fundamento: Estatuto, art. 10 (categorias fechadas a sócio novo) e art. 34 §3º (o título passa só a descendente, até o segundo grau); arts. 107 e 110, como no pedido 1. A conferir com o jurídico.
+- Requer:
+  1. Para cada título isento cujo nome trazia marca de falecimento em lista de aptos anterior: a data e o autor de cada alteração de cadastro, o ato que a fundamentou e o titular atual.
+  2. A data em que o titular atual passou a constar como apto e a regra de aptidão aplicada.
+- Identificação: o título vai em anexo reservado à petição. Não entra neste repositório, no painel nem no dossiê.
+
+### Proposta B. Correspondência entre a gestão e a Comissão Eleitoral
+
+- Etapa: 1 · Escrutinar. Pedido novo: o pedido 2 trata só da Portaria 002.
+- O que está medido: entre a listagem de 04/11 e a lista oficial de 27/11 saíram 190 nomes e entraram 44 (A61), sem o motivo de cada um.
+- Lógica: A lista sai da base da gestão e é fechada pela Comissão. Sem as solicitações e respostas trocadas, não se sabe quem pediu cada inclusão, exclusão ou mudança de regra, nem quando.
+- Fundamento: a definir com o jurídico. Os pedidos 1 e 2 usam Estatuto, arts. 107 e 110, e a Portaria 047/2026.
+- Requer:
+  1. Cópia de todos os ofícios, mensagens e solicitações trocados entre a gestão do clube e a Comissão Eleitoral desde a abertura do processo eleitoral, com data e autor.
+  2. Os atos que mudaram regra de aptidão, de competência ou de prazo nesse período, com quem os pediu.
+  3. Para cada nome que saiu ou entrou entre 04/11 e 27/11, a solicitação ou o ato que deu causa.
+
 ## Fora dos pedidos
 
 - Registro nominal de quem votou em cada urna nas eleições passadas. Não existe em forma que a Comissão vá entregar; pedir não adianta.
