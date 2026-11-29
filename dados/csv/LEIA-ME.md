@@ -11,7 +11,7 @@ Uma medida por linha, só agregados. Cada arquivo sai de `src/exportar_csv.py`, 
 | `isentos_categorias.csv` | Isentos por categoria em 2024 e 2026 | src/isentos.py | test_isentos |
 | `isentos_admissao_por_ano.csv` | Admissões de Isentos por ano entre os aptos de 2024 | src/isentos.py | test_isentos |
 | `isentos_participacao.csv` | Aptos e Isentos em cada lista | src/isentos.py | test_isentos |
-| `isentos_titular_novo.csv` | Nomes isentos na listagem de 04/11/2026 que não eram Isentos em 2024, pela situação na base de 29/11/2025; linhas que entraram e nomes que saíram desde a lista de 2025 (unidades diferentes) | src/isentos.py | test_isentos |
+| `isentos_titular_novo.csv` | Nomes isentos na listagem de 04/11/2026 que não eram Isentos em 2024, pela situação na base de 29/11/2025; linhas com nome ausente entre os Isentos de 2025 e nomes que saíram desde a lista de 2025 (unidades diferentes) | src/isentos.py | test_isentos |
 | `conselhos.csv` | Integrantes de dois conselhos que seguem aptos, por faixa | src/chapa20_2024.py e src/lealdade_2022.py | test_chapa20_2024 e test_lealdade_2022 |
 | `lista_oficial_2026_categorias.csv` | Lista oficial de 27/11/2026 por categoria | src/lista_oficial.py | test_lista_oficial |
 | `lista_oficial_2026_origem_e_situacao.csv` | Aptos da lista oficial por origem e por situação na base de 29/11/2025 | src/lista_oficial.py | test_lista_oficial |
@@ -21,6 +21,6 @@ Uma medida por linha, só agregados. Cada arquivo sai de `src/exportar_csv.py`, 
 | `validacao_do_metodo.csv` | Conferência do cruzamento por nome contra CPF mascarado e data de nascimento | src/construir.py | test_validacao_nome |
 | `../apuracao_urnas.csv` | Votos por urna e candidato, de 2021 a 2025 | apurações oficiais | test_modelo.py |
 
-Nos arquivos sem "oficial" no nome, "2026" é a listagem preliminar de 04/11/2026; a lista oficial de 27/11 está nos arquivos `lista_oficial_2026_*`, `listagem_0411_para_lista_oficial.csv` e `lista_2025_para_lista_oficial.csv`.
+Nos comparativos de listas explicitamente rotulados como preliminares, "2026" é a listagem preliminar de 04/11/2026; a lista oficial de 27/11 está nos arquivos `lista_oficial_2026_*`, `listagem_0411_para_lista_oficial.csv` e `lista_2025_para_lista_oficial.csv`.
 
 Método em `docs/metodo.md`; premissas em `docs/premissas.md`.

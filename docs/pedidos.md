@@ -1,4 +1,4 @@
-# Pedidos para isolar o voto fabricado
+# Pedidos para verificar a aptidão eleitoral
 
 Versão de 16/11/2026, 18h, com os números medidos atualizados em 28/11/2026 para a lista oficial (resposta à auditoria matemática). Mesma versão na aba Pedidos do painel; o [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit) e os rascunhos das petições ainda estão na versão de 16/11.
 
@@ -107,7 +107,7 @@ Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções 
 ### Pedido 6. Urna própria para cada grupo de risco
 
 - Grupos: A, B, C, D
-- Lógica: Misturado nas dezoito urnas, o voto fabricado some. Em urna própria, o volume aparece no boletim e a urna se impugna inteira. As seções já separam por categoria e já têm duas urnas de voto em separado.
+- Lógica: A apuração agregada não identifica grupos de aptidão controvertida. Se a Comissão aprovar seções específicas, o boletim permite contar o comparecimento do grupo, sem provar irregularidade individual. As seções já separam por categoria e já têm duas urnas de voto em separado.
 - Fundamento: Seções da [Portaria 061/2024](https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf) e da [Portaria 002/2025-CD](https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf); [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia, como a Comissão fez com julgados do TSE em 2025.
 - Objeto: Seções próprias para os sócios de aptidão controvertida, com apuração separada.
 - Requer:
@@ -206,7 +206,7 @@ Três propostas, com redação ainda não aprovada. A e B foram revistas e a C �
 
 - Etapa: 1 · Escrutinar. Pode entrar como item do pedido 3.
 - O que está medido: A74. Há título isento cujo nome trazia marca de falecimento no caderno de 2024, na lista de 2025 e na listagem de 04/11/2026 e que aparece sem a marca na lista oficial de 27/11, na mesma categoria.
-- Lógica: A marca não diz se o titular morreu, se o título passou a descendente ou se a anotação estava errada. O histórico do cadastro diz qual das três e quem vota com o título.
+- Lógica: A marca não diz se o titular morreu, se o título passou a descendente ou se a anotação estava errada. O histórico, conferido com os documentos que fundamentaram cada evento, permite verificar a hipótese aplicável e a titularidade.
 - Fundamento: Estatuto, art. 10 (categorias fechadas a sócio novo) e art. 34 §3º (o título passa só a descendente, até o segundo grau); arts. 107 e 110, como no pedido 1. A conferir com o jurídico.
 - Requer:
   1. Para cada título isento cujo nome trazia marca de falecimento em lista de aptos anterior: cada alteração de cadastro, com o valor anterior e o novo do campo, data e hora, usuário, motivo e sistema de origem, pelo menos de 04/11 a 27/11/2026.

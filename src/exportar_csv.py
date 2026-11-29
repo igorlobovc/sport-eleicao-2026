@@ -21,7 +21,7 @@ def tabelas() -> dict[str, list[list]]:
     t["isentos_admissao_por_ano"] = [["ano_de_admissao", "isentos_aptos_em_2024"]] + [[a, n] for a, n in ise["admissao_por_ano"].items()]
     p = ise["fluxo_2025_2026"]
     t["isentos_participacao"] = [["lista", "aptos", "isentos"]] + [[L26(a), v["aptos"], v["isentos"]] for a, v in p["participacao"].items()]
-    t["isentos_titular_novo"] = [["grupo", "nomes"]] + [["isentos na listagem de 04/11/2026 que não eram isentos em 2024", ise["nomes_novos_2026"]]] + [[k, n] for k, n in ise["nomes_novos_por_classe"].items()] + [["linhas que entraram desde a lista de 2025", p["linhas_que_entraram"]], ["nomes que saíram desde a lista de 2025", p["nomes_que_sairam"]]]
+    t["isentos_titular_novo"] = [["grupo", "valor", "unidade"]] + [["isentos na listagem de 04/11/2026 que não eram isentos em 2024", ise["nomes_novos_2026"], "linhas"]] + [[k, n, "linhas"] for k, n in ise["nomes_novos_por_classe"].items()] + [["linhas com nome ausente entre os Isentos de 2025", p["linhas_com_nome_ausente_em_2025"], "linhas"], ["nomes que saíram desde a lista de 2025", p["nomes_que_sairam"], "nomes distintos"]]
     t["conselhos"] = [["conselho", "faixa_no_caderno_2024", "localizados_no_caderno_2024", "na_lista_2025", "na_listagem_2026"]] \
         + [["Chapa 20 de 2024", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in ch["por_faixa_2024"].items()] \
         + [["Lealdade ao Sport de 2022", FX[f], v["n"], v["na_lista_2025"], v["na_listagem_2026"]] for f, v in le["por_faixa_2024"].items()]

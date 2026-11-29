@@ -59,10 +59,10 @@ def main(oficial: bool = False) -> dict:
     part = lambda rs, ano: dict(aptos=len(rs), isentos=sum(1 for f in rs if f == "I"))
     fluxo = dict(
         participacao={"2024": part([r["faixa"] for r in cad], 2024), "2025": part([faixa25(r["nome"]) for r in l25], 2025), "2026": part([r["faixa"] for r in l26], 2026)},
-        # unidade no nome de cada chave (auditoria do Codex de 29/11/2026): estoque e entradas em linhas, saídas em nomes.
-        # Por isso estes três números não fecham entre si; a conta que fecha está em fluxo_na_mesma_unidade.
+        # unidade no nome de cada chave (auditoria do Codex de 29/11/2026): estoque em linhas, linhas com nome ausente em 2025 e saídas em nomes.
+        # A ausência de nome não conta a multiplicidade: na preliminar são 420, mas entram 424 linhas no multiconjunto. O fluxo completo está em fluxo_na_mesma_unidade.
         linhas_2026_com_nome_isento_em_2025=len(i26) - len(entraram),
-        linhas_que_entraram=len(entraram), linhas_que_entraram_por_origem=dict(collections.Counter(origem(r) for r in entraram)),
+        linhas_com_nome_ausente_em_2025=len(entraram), linhas_com_nome_ausente_em_2025_por_origem=dict(collections.Counter(origem(r) for r in entraram)),
         nomes_que_sairam=len(i25 - s26_),
     )
     out = dict(

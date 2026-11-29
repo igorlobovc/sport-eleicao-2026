@@ -231,3 +231,11 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - Nenhuma situação de afirmação mudou: 81 afirmações, 56 confirmadas. Único número que mudou: 46 para 47.
 - Depois das correções: 34 testes passam sem gravar em `dados/`; `painel/conferir.py` abre as 10 abas nas duas larguras sem problema; `dossie/montar_pdf.py` gera os 17 slides sem conteúdo sobre o rodapé.
 
+
+
+## 2026-11-29 · implementação da Réplica do Codex
+
+- A Réplica foi preservada e respondida ponto a ponto. A50 mantém o intervalo com sinal e unidade em painel e slide; A73 mantém o limiar inteiro 47 e distingue superação da folga de igualdade contínua; A80 aponta proposta ainda pendente.
+- A69: campo legado explicita linhas de nome ausente; CSV tem unidade por linha. Não há mudança dos estoques ou dos fluxos completos em linhas/nomes. Teste verifica 420 versus 424 na preliminar.
+- Anulação de fatura não é apresentada como prova de anistia no slide; títulos dos pedidos/testes descrevem investigação de aptidão/pagamentos. A documentação dos verificadores históricos indica a versão compatível.
+- Seis testes direcionados passaram nesta etapa. Sem publicação, push ou alteração da política do AGENTS.

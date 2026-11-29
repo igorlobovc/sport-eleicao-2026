@@ -72,8 +72,8 @@ def test_isentos():
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 83, "so_contrato_pagante": 67, "titulo_isento_na_base": 41}
     fl = r["fluxo_2025_2026"]
     assert [fl["participacao"][a]["isentos"] for a in ("2024", "2025", "2026")] == [3305, 2996, 3365]
-    assert (fl["linhas_que_entraram"], fl["nomes_que_sairam"], fl["linhas_2026_com_nome_isento_em_2025"]) == (420, 53, 2945)
-    assert fl["linhas_que_entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["linhas_que_entraram_por_origem"]["fora_de_2024_e_2025"] == 161
+    assert (fl["linhas_com_nome_ausente_em_2025"], fl["nomes_que_sairam"], fl["linhas_2026_com_nome_isento_em_2025"]) == (420, 53, 2945)
+    assert fl["linhas_com_nome_ausente_em_2025_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["linhas_com_nome_ausente_em_2025_por_origem"]["fora_de_2024_e_2025"] == 161
     assert r["participacao_em_nomes"]["2026"] == {"aptos": 6732, "isentos": 3322}        # A69: nomes distintos na listagem de 04/11
 
 
@@ -234,7 +234,7 @@ def test_isentos_oficial():
     assert r["linhas_e_nomes_2026"] == {"linhas": 3324, "nomes_distintos": 3323}
     assert (r["nomes_novos_2026"], r["sem_titulo_isento_na_base"]) == (193, 153)
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 86, "so_contrato_pagante": 67, "titulo_isento_na_base": 40}
-    assert (f["linhas_que_entraram"], f["nomes_que_sairam"]) == (422, 54)       # unidades diferentes: não fecham com o estoque; a conta que fecha vem abaixo
+    assert (f["linhas_com_nome_ausente_em_2025"], f["nomes_que_sairam"]) == (422, 54)       # unidades diferentes: não fecham com o estoque; a conta que fecha vem abaixo
     # auditoria de 28/11/2026, achado 4: o fluxo fecha na mesma unidade, em linhas e em nomes
     u = r["fluxo_na_mesma_unidade"]
     assert u["em_linhas"] == {"isentos_2025": 2996, "seguem": 2902, "entraram": 422, "sairam": 94, "isentos_2026": 3324}
@@ -301,3 +301,16 @@ def test_csv_em_dia():
     import carregar, exportar_csv
     for nome, linhas in exportar_csv.tabelas().items():
         assert (carregar.RAIZ / "dados" / "csv" / f"{nome}.csv").read_text(encoding="utf-8") == exportar_csv.texto(linhas), nome
+
+
+def test_unidades_fluxo_preliminar_e_csv():
+    """Ausência de nome e fluxo de linhas por multiconjunto são operações diferentes."""
+    import exportar_csv
+    d = json.loads((RAIZ / "dados" / "isentos.json").read_text())
+    legado = d["fluxo_2025_2026"]; linhas = d["fluxo_na_mesma_unidade"]["em_linhas"]
+    assert legado["linhas_com_nome_ausente_em_2025"] == 420
+    assert linhas["entraram"] == 424 and linhas["sairam"] == 55
+    assert linhas["isentos_2025"] + linhas["entraram"] - linhas["sairam"] == linhas["isentos_2026"]
+    tabela = exportar_csv.tabelas()["isentos_titular_novo"]
+    assert tabela[0] == ["grupo", "valor", "unidade"]
+    assert tabela[-2][1:] == [420, "linhas"] and tabela[-1][1:] == [53, "nomes distintos"]

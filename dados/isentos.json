@@ -15,8 +15,8 @@
    }
   },
   "linhas_2026_com_nome_isento_em_2025": 2945,
-  "linhas_que_entraram": 420,
-  "linhas_que_entraram_por_origem": {
+  "linhas_com_nome_ausente_em_2025": 420,
+  "linhas_com_nome_ausente_em_2025_por_origem": {
    "isento_2024_fora_de_2025": 235,
    "fora_de_2024_e_2025": 161,
    "lista_2025_como_pagante": 16,

@@ -1,7 +1,7 @@
-grupo,nomes
-isentos na listagem de 04/11/2026 que não eram isentos em 2024,191
-sem_contrato,83
-titulo_isento_na_base,41
-so_contrato_pagante,67
-linhas que entraram desde a lista de 2025,420
-nomes que saíram desde a lista de 2025,53
+grupo,valor,unidade
+isentos na listagem de 04/11/2026 que não eram isentos em 2024,191,linhas
+sem_contrato,83,linhas
+titulo_isento_na_base,41,linhas
+so_contrato_pagante,67,linhas
+linhas com nome ausente entre os Isentos de 2025,420,linhas
+nomes que saíram desde a lista de 2025,53,nomes distintos
