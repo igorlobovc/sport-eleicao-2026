@@ -106,7 +106,7 @@ def main() -> dict:
     of["isentos_sem_titulo_isento_na_base"] = grupo(sem_titulo)
     nomes_iso = {}
     for x in iso: nomes_iso.setdefault(x["nome"], x)
-    of["nomes_isentos_que_entraram_desde_2025"] = grupo([nomes_iso[n] for n in entraram])
+    of["nomes_isentos_que_entraram_desde_2025"] = grupo([nomes_iso[n] for n in sorted(entraram)])
     for f in "CP":
         fx = [x for x in LO if x["faixa"] == f]
         nv = [x for x in fx if x["nome"] not in n25 and x["nome"] not in kn]
@@ -155,7 +155,7 @@ def main() -> dict:
                                    das_que_estao_nas_listas_de_votantes=sum(1 for b in bm if sem_marca(b) in chaves),
                                    dessas_com_titulo_isento_ativo=sum(1 for b in bm if sem_marca(b) in chaves and b["faixa"] == "I" and b["ativo"]),
                                    mesmo_nome_sem_a_marca=sum(1 for b in B if tuple(b["tok"]) in chaves)))
-    (c.RAIZ / "dados" / "listas_2018.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("listas_2018.json", out)
     return out
 
 

@@ -33,7 +33,7 @@ def main() -> dict:
         base=dict(contratos=len(B), com_nascimento=len(com), todos_nascidos_de_2000_em_diante=all(d.year >= 2000 for d in com)),
         isentos_da_lista_oficial=dict(linhas=len(iso), nome_com_nascimento_na_base=len(com_data), que_daria_menos_de_18=len(menor),
                                       desses_com_admissao_no_caderno_2024_anterior_ao_nascimento=sum(1 for x in menor if any(a < min(nasc[x["nome"]]) for a in adm.get(x["nome"], [])))))
-    (c.RAIZ / "dados" / "idade_minima.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("idade_minima.json", out)
     return out
 
 

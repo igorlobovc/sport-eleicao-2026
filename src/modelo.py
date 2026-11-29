@@ -4,7 +4,7 @@ Seções (Portaria 001/2025-CD, art. 13): 1 Remido; 2 Proprietário/Subscritor/B
 Oposição em 2026 = Chapa 10 + Chapa 30 de 2025; situação = Chapa 20.
 Uso: python3 src/modelo.py"""
 from __future__ import annotations
-import csv, json, random
+import csv, json, math, random
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -134,7 +134,8 @@ def zero(f, a: float, b: float) -> float:
 
 
 def sensibilidade(**kw) -> dict:
-    """Auditoria de 28/11/2026: de que o saldo e os '76%' dependem. kw: aptos e grupo."""
+    """Auditoria de 28/11/2026: de que o saldo e os '76%' dependem. kw: aptos e grupo.
+    Voto é inteiro: o número de votos que tira a folga é o primeiro inteiro que deixa o saldo em zero ou abaixo (teto, não arredondamento)."""
     c = projetar(.5, **kw); g = kw.get("grupo", GRUPO); V = voto()
     t_abst = zero(lambda t: projetar(.5, transferencia=t, **kw)["saldo"], 0, 1)
     t_migr = zero(lambda t: projetar(.5, transferencia=t, perdido_migra=True, **kw)["saldo"], 0, 1)
@@ -143,12 +144,12 @@ def sensibilidade(**kw) -> dict:
     b = blocos_2025(); sep = dict(separado_c=b["contribuinte_separado"]["votantes"], separado_p=b["patrimonial_separado"]["votantes"])
     return dict(
         oposicao_a_frente_por_desvio={str(d): round(simular(desvio=d, **kw)["prob_oposicao_frente"], 3) for d in (.02, .05, .08, .12)},
-        transferencia_que_zera_o_saldo=dict(perdido_se_abstem=round(t_abst, 3), votos=round(c["oposicao"] * (1 - t_abst)),
-                                            perdido_vai_para_a_situacao=round(t_migr, 3), votos_que_mudam_de_lado=round(c["oposicao"] * (1 - t_migr))),
+        transferencia_que_zera_o_saldo=dict(perdido_se_abstem=round(t_abst, 3), votos=math.ceil(c["oposicao"] * (1 - t_abst)),
+                                            perdido_vai_para_a_situacao=round(t_migr, 3), votos_que_mudam_de_lado=math.ceil(c["oposicao"] * (1 - t_migr))),
         deslocamento_comum_que_zera_o_saldo=round(d0, 3),
         grupo_no_ponto_central=dict(comparecem=round(c["grupo"]), parte_na_situacao=round(voto()["C"]["sit"], 3),
                                     parte_na_situacao_que_zera_o_saldo=round(y0, 3),
-                                    votos_que_mudam_de_lado=round(c["grupo"] * V["C"]["validos"] * (y0 - V["C"]["sit"]))),
+                                    votos_que_mudam_de_lado=math.ceil(c["grupo"] * V["C"]["validos"] * (y0 - V["C"]["sit"]))),
         saldo_por_tamanho_do_grupo={str(n): round(projetar(.5, **{**kw, "grupo": n})["saldo"], 1) for n in (0, g, kw.get("aptos", LISTAGEM_2026)["C"])},
         saldo_com_voto_em_separado_como_em_2025=dict(so_urna_9=round(projetar(.5, separado_c=sep["separado_c"], **kw)["saldo"]),
                                                      urnas_3_e_9=round(projetar(.5, **sep, **kw)["saldo"])))

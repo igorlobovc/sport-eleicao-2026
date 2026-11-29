@@ -154,7 +154,7 @@ def main() -> dict:
                         de_2026_que_ja_eram_em_2024=sum(bool(cn.acha(r["nome"], r["tok"])[0]) for r in _pessoas(ch["10"], ("nato",)).values()),
                         categoria_declarada_diferente_entre_as_relacoes=sum(
                             _pessoas(ch["10"], ("nato",))[n]["categoria"] != _pessoas(ch["20"], ("nato",))[n]["categoria"] for n in n26["10"] & n26["20"]))
-    (c.RAIZ / "dados" / "chapas_2026.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("chapas_2026.json", out)
     return out
 
 

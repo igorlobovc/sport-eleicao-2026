@@ -95,7 +95,7 @@ def main() -> dict:
         verd = max(0.0, (ra - rf) / (1 - rf)) * len(alvo)
         sens[f] = dict(sem_contrato_exato=len(alvo), com_vizinho_aproximado=round(ra * len(alvo)), taxa_no_controle=round(rf, 4),
                        grafia_diferente_estimada=round(verd), sem_contrato_corrigido=round(len(alvo) - verd),
-                       piso=len(alvo) - round(ra * len(alvo)))
+                       sem_nome_parecido=len(alvo) - round(ra * len(alvo)))
     out["sensibilidade_nome"] = sens
 
     # ---- validação do cruzamento por nome onde há segunda chave
@@ -116,7 +116,7 @@ def main() -> dict:
                                                         lista_2025=sum(1 for x in L25 if x["nome"] in bn), de_2025=len(L25),
                                                         listagem_2026=sum(1 for x in L26 if x["nome"] in bn), de_2026=len(L26)))
     DADOS.mkdir(exist_ok=True)
-    (DADOS / "cruzamentos.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("cruzamentos.json", out)
     return out
 
 

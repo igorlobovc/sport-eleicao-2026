@@ -48,7 +48,7 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 
 ## Achados no computador em 16/11/2026, ainda não lidos
 - "Documentos chapa Yuri.pdf" (Internxt, 159 MB, só na nuvem).
-- "Conselhos Deliberativos" e "Hora 20 Chapa" (planilhas no Drive igor@sharkfm.net, de 2021).
+- "Conselhos Deliberativos" e "Hora 20 Chapa" (planilhas no Drive, de 2021).
 - Ata da Comissão de 12/12/2024, "ajuste de condutas", na página de eleições do clube.
 
 ## Páginas do clube com os documentos

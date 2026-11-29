@@ -60,7 +60,7 @@ def main() -> dict:
     out = dict(lidos=len(R), localizados_no_caderno_2024=cont(ok),
                por_tipo={t: cont([r for r in ok if r["tipo"] == t]) for t in ("NATO", "TITULAR", "SUPLENTE")},
                por_faixa_2024={f: cont([r for r in ok if r["faixa"] == f]) for f in "CPI"})
-    (c.RAIZ / "dados" / "chapa20_2024.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("chapa20_2024.json", out)
     return out
 
 

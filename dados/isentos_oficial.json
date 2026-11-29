@@ -14,15 +14,15 @@
     "isentos": 3324
    }
   },
-  "isentos_2026_ja_isentos_em_2025": 2902,
-  "entraram": 422,
-  "entraram_por_origem": {
+  "linhas_2026_com_nome_isento_em_2025": 2902,
+  "linhas_que_entraram": 422,
+  "linhas_que_entraram_por_origem": {
    "isento_2024_fora_de_2025": 235,
    "fora_de_2024_e_2025": 163,
    "lista_2025_como_pagante": 16,
    "pagante_2024_fora_de_2025": 8
   },
-  "sairam": 54
+  "nomes_que_sairam": 54
  },
  "categorias_2024": {
   "Remido": 1654,

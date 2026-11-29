@@ -67,7 +67,7 @@ def test_dossie_numeros():
     assert "Bastam" not in v and f"{g['comparecem']} dos {m.GRUPO_OFICIAL}" in v and f"{g['votos_que_mudam_de_lado']} votos" in v and f"dos {m.GRUPO_OFICIAL} Contribuintes" in v
     num = lambda x: ("+" if x > 0 else "−") + str(abs(x))
     assert all(f">{num(x)}</p>" in v for linha in MOD["grade_saldo"].values() for x in linha.values())
-    assert f"A folga é de {round(c['saldo'])} votos.<br>{g['votos_que_mudam_de_lado']} votos que mudem de lado a zeram" in slide("fecho")
+    assert f"A folga é de {round(c['saldo'])} votos.<br>{g['votos_que_mudam_de_lado']} votos que mudem de lado a invertem" in slide("fecho")
     cmp24 = json.loads((RAIZ / "dados" / "comparacao_listas.json").read_text(encoding="utf-8"))["2024"]["por_faixa"]["C"]
     pct = lambda a, b: f"{100 * a / b:.1f}%".replace(".", ",")
     assert "0 → " not in slide("numeros")                     # o zero de 2025 é de construção (A31)
@@ -77,7 +77,8 @@ def test_dossie_numeros():
     l18 = json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))["lista_oficial_nas_listas_de_2018"]["isentos_sem_titulo_isento_na_base"]
     todos = "".join(p.read_text(encoding="utf-8") for p in (RAIZ / "dossie" / "project" / "slides").glob("*.html"))
     registro = (RAIZ / "afirmacoes" / "afirmacoes.csv").read_text(encoding="utf-8")
-    for frase in ("é o esperado", "mais provável é grafia"):                 # auditoria de 28/11: inferência sem fonte, em slide, nota, painel e registro
+    for frase in ("é o esperado", "mais provável é grafia",                  # auditoria de 28/11: inferência sem fonte, em slide, nota, painel e registro
+                  "esma composição", "volume veio do Contribuinte", "defesa antecipada", "(46 votos)", "46 votos mud", "46 votos que mud"):   # auditoria do Codex de 29/11, em slide, nota, painel e registro
         assert frase not in todos and frase not in PAINEL and frase not in registro, frase
     assert f"Dos {l18['n']}, {l18['fora_das_listas_de_2018']} não aparecem nas listas de sócios de 2018 (origem não validada)" in slide("isentos")   # A77
     of = slide("oficial")

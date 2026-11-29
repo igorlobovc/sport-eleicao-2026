@@ -59,14 +59,18 @@ def test_projecao_lista_oficial():
 
 def test_sensibilidade():
     """A73 (auditoria de 28/11/2026): do que dependem o saldo de +93 e os 76% da lista oficial."""
-    import json
+    import json, math
     cz = json.loads((RAIZ / "dados" / "cruzamentos.json").read_text(encoding="utf-8"))["ativos_nov2025"]
     assert m.ATIVOS_FORA_LISTA_2025 == {f: cz[f]["nomes"] - cz[f]["na_lista_2025"] for f in "PC"}       # 758 e 670 saem de dados/
     z = m.zero; kw = m.OFICIAL; opp = m.projetar(.5, **kw)["oposicao"]
     t = z(lambda t: m.projetar(.5, transferencia=t, **kw)["saldo"], 0, 1)
-    assert round(100 * (1 - t), 1) == 13.8 and round(opp * (1 - t)) == 93
+    assert round(100 * (1 - t), 1) == 13.8 and math.ceil(opp * (1 - t)) == 93
     t = z(lambda t: m.projetar(.5, transferencia=t, perdido_migra=True, **kw)["saldo"], 0, 1)
-    assert round(100 * (1 - t), 1) == 6.9 and round(opp * (1 - t)) == 46
+    assert round(100 * (1 - t), 1) == 6.9 and math.ceil(opp * (1 - t)) == 47
+    s0 = m.projetar(.5, **kw)["saldo"]                                    # auditoria do Codex de 29/11/2026: cada voto que muda de lado tira 2 do saldo
+    assert s0 - 2 * 46 > 0 > s0 - 2 * 47 and s0 - 92 > 0 >= s0 - 93       # com 46 a oposição ainda está à frente; com 47, não. Abstenção: 93
+    y0 = z(lambda y: m.projetar(.5, None, y, **kw)["saldo"], 0, 1); vc = m.voto()["C"]
+    assert math.ceil(m.projetar(.5, **kw)["grupo"] * vc["validos"] * (y0 - vc["sit"])) == 47                      # o mesmo limiar pelo voto do grupo
     assert round(100 * z(lambda d: m.projetar(.5, desloc=d, **kw)["saldo"], 0, .5), 1) == 3.7
     assert round(m.projetar(.5, **kw)["grupo"]) == 245 and round(100 * z(lambda y: m.projetar(.5, None, y, **kw)["saldo"], 0, 1)) == 79
     assert len({round(m.projetar(.5, **{**kw, "grupo": n})["saldo"], 6) for n in (0, 473, 932, 2074)}) == 1      # o tamanho do grupo não entra
@@ -74,7 +78,7 @@ def test_sensibilidade():
     p = [m.simular(n=4000, desvio=d, **kw)["prob_oposicao_frente"] for d in (.02, .05, .08, .12)]
     assert p[0] > .9 and .72 < p[1] < .80 and p[3] < .66 and p == sorted(p, reverse=True)
     s = json.loads((RAIZ / "dados" / "modelo.json").read_text(encoding="utf-8"))["lista_oficial"]["sensibilidade"]
-    assert s["transferencia_que_zera_o_saldo"]["votos"] == 93 and s["grupo_no_ponto_central"]["votos_que_mudam_de_lado"] == 46
+    assert s["transferencia_que_zera_o_saldo"]["votos"] == 93 and s["grupo_no_ponto_central"]["votos_que_mudam_de_lado"] == 47 and s["transferencia_que_zera_o_saldo"]["votos_que_mudam_de_lado"] == 47
 
 
 def test_simulacao():
@@ -113,3 +117,11 @@ def test_separado_contribuinte():
     assert (sep["20"], sep["30"], sep["10"], sum(sep.values())) == (148, 78, 23, 251)
     assert (round(100 * lista["20"] / 515, 1), round(100 * sep["20"] / 251, 1)) == (59.2, 59.0)
     assert (tot["30"] - sep["30"], tot["20"] - sep["20"]) == (659, 647)
+    # auditoria do Codex de 29/11/2026: o voto em separado cresceu mais na urna 3 (Patrimonial) que na urna 9, e p alto não prova composição igual
+    urna = collections.Counter()
+    for r in csv.DictReader(open(arq, encoding="utf-8")):
+        if r["eleicao"] in ("2024", "2025") and r["urna"] in ("3", "9"): urna[(r["eleicao"], r["urna"])] += int(r["votos"])
+    assert (urna[("2024", "3")], urna[("2025", "3")], urna[("2024", "9")], urna[("2025", "9")]) == (12, 305, 14, 251)
+    assert (305 - 12, 251 - 14, 556 - 26) == (293, 237, 530)
+    p1, p2 = sep["20"] / 251, lista["20"] / 515; ep = (p1 * (1 - p1) / 251 + p2 * (1 - p2) / 515) ** .5
+    assert (round(100 * (p1 - p2), 1), round(100 * (p1 - p2 - 1.96 * ep), 1), round(100 * (p1 - p2 + 1.96 * ep), 1)) == (-0.3, -7.7, 7.2)

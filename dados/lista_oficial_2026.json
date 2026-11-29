@@ -276,19 +276,19 @@
    "sem_contrato_exato": 473,
    "com_vizinho_aproximado": 62,
    "taxa_no_controle": 0.0733,
-   "piso": 411
+   "sem_nome_parecido": 411
   },
   "P": {
    "sem_contrato_exato": 90,
    "com_vizinho_aproximado": 33,
    "taxa_no_controle": 0.0962,
-   "piso": 57
+   "sem_nome_parecido": 57
   },
   "I": {
    "sem_contrato_exato": 87,
    "com_vizinho_aproximado": 17,
    "taxa_no_controle": 0.0883,
-   "piso": 70
+   "sem_nome_parecido": 70
   }
  },
  "cobertura_pos_caderno": {

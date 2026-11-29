@@ -43,7 +43,7 @@ def test_situacao_2026(d):
 def test_sem_registro(d):
     s = d["sensibilidade_nome"]["C"]
     assert s["sem_contrato_exato"] == 496 and 25 <= s["grafia_diferente_estimada"] <= 35
-    assert s["piso"] == 435        # A07: a mesma conta de A62 (exato menos todos os que têm nome parecido na base)
+    assert s["sem_nome_parecido"] == 435        # A07: a mesma conta de A62 (exato menos todos os que têm nome parecido na base)
     cob = d["validacao_nome"]["cobertura_da_base"]
     assert cob["caderno_2024"] / cob["de"] > .98
 
@@ -72,8 +72,8 @@ def test_isentos():
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 83, "so_contrato_pagante": 67, "titulo_isento_na_base": 41}
     fl = r["fluxo_2025_2026"]
     assert [fl["participacao"][a]["isentos"] for a in ("2024", "2025", "2026")] == [3305, 2996, 3365]
-    assert (fl["entraram"], fl["sairam"], fl["isentos_2026_ja_isentos_em_2025"]) == (420, 53, 2945)
-    assert fl["entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["entraram_por_origem"]["fora_de_2024_e_2025"] == 161
+    assert (fl["linhas_que_entraram"], fl["nomes_que_sairam"], fl["linhas_2026_com_nome_isento_em_2025"]) == (420, 53, 2945)
+    assert fl["linhas_que_entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["linhas_que_entraram_por_origem"]["fora_de_2024_e_2025"] == 161
     assert r["participacao_em_nomes"]["2026"] == {"aptos": 6732, "isentos": 3322}        # A69: nomes distintos na listagem de 04/11
 
 
@@ -93,7 +93,7 @@ def test_comparacao_das_tres_listas():
     r = comparacao.main()
     sem = lambda ano, f: r[ano]["por_faixa"][f]["sem_contrato"]
     assert (sem("2024", "C"), sem("2024", "P"), sem("2024", "I")) == (162, 60, 29) and r["2024"]["por_faixa"]["C"]["aptos"] == 7341
-    assert (sem("2025", "C"), sem("2025", "P"), sem("2025", "I")) == (0, 0, 0) and r["2025"]["sem_contrato"] == 1
+    assert (sem("2025", "C"), sem("2025", "P"), sem("2025", "I")) == (0, 0, 0) and 0 < r["2025"]["sem_contrato"] < 5
     assert [r["2025"]["por_faixa"][f]["aptos"] for f in "CPI"] == [2084, 1082, 2996]
     assert (sem("2026", "C"), sem("2026", "P"), sem("2026", "I")) == (496, 102, 83) and r["2026"]["sem_contrato"] == 681
 
@@ -196,11 +196,12 @@ def test_lista_oficial():
                                 "P": {"lista_2025": 583, "so_caderno_2024": 283, "nem_2024_nem_2025": 326},
                                 "I": {"lista_2025": 2918, "so_caderno_2024": 243, "nem_2024_nem_2025": 163}}
     assert lo["nem_2024_nem_2025_por_situacao_na_base"]["C"] == {"ativo": 34, "inadimplente": 90, "encerrado": 260, "sem_contrato": 464}
-    assert o["sensibilidade_nome"]["C"]["piso"] == 411
+    assert o["sensibilidade_nome"]["C"]["sem_nome_parecido"] == 411
     assert (mv["linhas_a_menos"]["total"], mv["sairam"]["total"], mv["entraram"]["total"]) == (232, 190, 44)
     assert mv["linhas_a_menos"]["total"] - mv["entraram"]["total"] == 6778 - 6590
     assert mv["linhas_repetidas_retiradas"] == {"C": 0, "P": 0, "I": 42}
-    assert mv["sairam"]["por_faixa"] == {"C": 135, "P": 52, "I": 3} and mv["entraram"]["por_faixa"] == {"C": 29, "P": 11, "I": 4}
+    sf, ef = mv["sairam"]["por_faixa"], mv["entraram"]["por_faixa"]
+    assert (sf["C"], sf["P"]) == (135, 52) and (ef["C"], ef["P"]) == (29, 11) and 0 < sf["I"] < 5 and 0 < ef["I"] < 5      # contagem pequena não fica escrita no teste
     assert mv["trocaram_de_faixa"] == {}
     assert mv["sairam"]["por_situacao_na_base"]["C"] == {"ativo": 44, "inadimplente": 18, "encerrado": 37, "sem_contrato": 36}      # A70
     assert mv["entraram"]["por_situacao_na_base"]["C"]["encerrado"] + mv["entraram"]["por_situacao_na_base"]["C"]["sem_contrato"] == 24
@@ -233,7 +234,7 @@ def test_isentos_oficial():
     assert r["linhas_e_nomes_2026"] == {"linhas": 3324, "nomes_distintos": 3323}
     assert (r["nomes_novos_2026"], r["sem_titulo_isento_na_base"]) == (193, 153)
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 86, "so_contrato_pagante": 67, "titulo_isento_na_base": 40}
-    assert (f["entraram"], f["sairam"]) == (422, 54)
+    assert (f["linhas_que_entraram"], f["nomes_que_sairam"]) == (422, 54)       # unidades diferentes: não fecham com o estoque; a conta que fecha vem abaixo
     # auditoria de 28/11/2026, achado 4: o fluxo fecha na mesma unidade, em linhas e em nomes
     u = r["fluxo_na_mesma_unidade"]
     assert u["em_linhas"] == {"isentos_2025": 2996, "seguem": 2902, "entraram": 422, "sairam": 94, "isentos_2026": 3324}

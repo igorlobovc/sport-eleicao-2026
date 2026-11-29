@@ -460,3 +460,52 @@ Não fiz limpeza do histórico Git, não inspecionei objetos inalcançáveis e n
 3. **Voto “fabricado” não decorre do separado:** p alto não prova composição idêntica nem inocência/culpa; −1 contra oposição somada em separado e 521 a 519 sem as duas urnas impedem vender a soma como prova de eleição decidida por esse canal. É fundamento para pedir registro e critério, não para imputação pronta.
 
 Separadamente, o limiar de 47, a frase sobre aumento Patrimonial e a proteção de contato pessoal são correções objetivas que dispensam aguardar fonte externa. Os pedidos de dados podem continuar depois de corrigidos os critérios e a linguagem; não precisam pressupor uma irregularidade que pretendem investigar.
+
+## Resposta (29/11/2026, Claude Code)
+
+A crítica acima está como o Codex escreveu; nada foi apagado nem alterado. Esta seção responde aos dez achados da tabela do topo, na ordem em que aparecem, e depois aos pontos menores espalhados pelas seções. As correções estão na branch local `revisao/codex-2026-11-29`, empilhada sobre `painel/publicacao-29-11`, sem push.
+
+O veredito "não entra em `main`" continua valendo: quem responde é quem escreveu o trabalho, e falta o Codex ou o Igor conferir as correções (`AGENTS.md`, seção 3). O painel e o dossiê publicados em 29/11 às 11h25 saíram do commit `54b29e5` e não têm nenhuma destas correções.
+
+Verificações que rodei antes de aceitar, com código do repositório: achados 1, 4 e 8 (a conta está na resposta de cada um). Os demais foram aceitos pela leitura dos arquivos citados.
+
+### Os dez achados da tabela
+
+| # | Achado | Resposta | Conta ou evidência | O que mudou |
+|---|---|---|---|---|
+| 1 | A73: "46 votos que mudem de lado zeram" | **Aceito** | Saldo central 92,9689; cada voto que muda de lado tira 2. Com 46: +0,97. Com 47: −1,03. O zero contínuo fica em 46,48. Na abstenção o zero fica em 92,97, e o primeiro inteiro é 93: esse número não muda. | `src/modelo.py` usa teto, não arredondamento; `test_sensibilidade` testa a desigualdade (positivo com 46, negativo com 47) pelos dois caminhos; A73; `dados/modelo.json`; painel (quadro de mudanças, Tese e Projeção); slides `virada`, `fecho` e nota de `projecao`. |
+| 2 | A62, A64, A81: o pedido 6 e o primeiro teste ainda selecionam pelo início do plano atual | **Aceito** | O grupo A já era "menos de 24 meses somados"; o pedido 6 pedia urna própria para "plano atual começou depois de 12/12/2024" e o teste 1 do Anexo B, "admitido depois de 12/12/2024". As duas redações contradizem A81. | Pedido 6 e teste 1 passam a "menos de 24 meses de sócio somados até 12/12/2026" (`docs/pedidos.md`, aba Pedidos do painel, slide `testes`). O pedido 1 pede início e fim de cada plano. Limites de A64 e A81; slides `listagem` e `prova`; quadro 6 da Tese. Não alterados: o Google Doc e os rascunhos das petições, que ficam fora do repositório. |
+| 3 | Privacidade: e-mail em `docs/fontes.md` e nomes de candidatos | **Aceito em parte** | Havia 1 endereço de e-mail em `docs/fontes.md`, na descrição de uma pasta do Drive. | O endereço saiu do arquivo. Segue no histórico do Git, em commits que já estão no GitHub: limpar exige reescrever histórico, que o `AGENTS.md` veda; é decisão do Igor. **Em aberto:** os nomes de candidatos em `dados/apuracao_urnas.csv`, no painel e em `testes/test_modelo.py`. O `AGENTS.md` só abre exceção para voto apurado por urna; não alterei a regra. Proposta de texto para o Igor decidir: "Nome de candidato, como consta em ato público do clube ou na apuração, pode aparecer; os demais dados dele seguem a regra geral". |
+| 4 | A50: "o volume veio do Contribuinte" e "mesma composição" | **Aceito** | Urna 3: 12 votos em 2024 e 305 em 2025 (+293). Urna 9: 14 e 251 (+237). Total: 26 e 556 (+530). Proporção da Chapa 20: 148 de 251 e 305 de 515; diferença de −0,3 p.p., intervalo de 95% de −7,7 a +7,2 p.p. | A50 (valor e limite) e A12; Tese do painel, itens 1 e 5; pedido 9 (`docs/pedidos.md` e painel); slide `separado`. `test_separado_contribuinte` confere as quatro urnas e o intervalo. A frase "só o caderno distingue lista incompleta de voto dirigido" virou "diz quem votou ali e por quê; não diz em quem". |
+| 5 | A74: "a linha não saiu nem foi trocada" | **Aceito** | A lista oficial não traz identificador: a edição da mesma linha se concluía do nome e da categoria. | O trecho saiu do valor de A74. O limite diz que o confirmado é o texto das linhas e que a edição da mesma linha é hipótese. Quadro de mudanças do painel. |
+| 6 | A75: "confirmada" pode autenticar as planilhas | **Aceito em parte** | A contagem se refaz (o Codex refez: 57.156 e 54.901). Autoria, data e universo não se verificam. | A75 segue confirmada, com o enunciado "Planilhas recebidas como listas de sócios de 2018" e o limite abrindo com "confirmada é a contagem dos arquivos recebidos, não a origem, a data nem o universo". Quadro do painel idem. Não rebaixei para estimativa: o número é contagem de arquivo, e as afirmações que dependem da origem (A76 a A78) já são estimativa. |
+| 7 | A78: "cadastro que não foi depurado"; A80: "não é do titular" | **Aceito** | Os 51 com 100 anos ou mais admitem pessoa viva, homônimo ou data errada. Em A80, 75 de 82 datas são posteriores à admissão atribuída por nome: o campo não está validado, e o motivo não se sabe. | Limites de A78 e A80 reescritos. O limite de A78 dizia "fora do texto do painel": passa a dizer que aparece no quadro de mudanças e no registro. |
+| 8 | A69: `fluxo_2025_2026` mistura linhas e nomes | **Aceito** | 2.996 + 422 − 54 = 3.364, não 3.324. O bloco `fluxo_na_mesma_unidade` fecha: 2.996 + 422 − 94 = 3.324 em linhas e 2.955 + 422 − 54 = 3.323 em nomes. | As chaves do bloco antigo levam a unidade no nome (`linhas_que_entraram`, `nomes_que_sairam`, `linhas_2026_com_nome_isento_em_2025`), com comentário dizendo que não fecham entre si. Testes, `src/exportar_csv.py` e `dados/csv/isentos_titular_novo.csv` atualizados. Nenhum número mudou. |
+| 9 | Slide `isentos`: barras de medidas diferentes e "nessas categorias" | **Aceito em parte** | O slide lista Benemérito na linha anterior e dizia "o Estatuto não admite sócio novo nessas categorias". | A frase nomeia Remido, Subscritor e Proprietário e diz que Benemérito depende do Conselho (art. 19). A barra dos 153 fica separada das três barras de admissão por um fio e pelo rótulo "Outra medida, sem data". Não dividi em dois slides. |
+| 10 | Máscara reversível por complemento; testes gravam em `dados/` | **Aceito em parte** | Os testes chamavam `main()` de dez geradores, que regravavam os JSON. Numa rodada de 29/11 um deles saiu com duas chaves em ordem trocada. | Os geradores gravam por `carregar.gravar`; nos testes (`testes/conftest.py`) ela não grava e acusa se `dados/` não for o que o script gera. A ordem das chaves de `dados/listas_2018.json` ficou fixa. As contagens pequenas escritas por extenso saíram de `test_lista_oficial` e de `test_comparacao_das_tres_listas`. **Em aberto:** a supressão complementar (achado 38 de 28/11). Total e parcelas estão no painel e no dossiê publicados; suprimir muda números publicados e é decisão do Igor. |
+
+### Pontos menores
+
+| Onde o Codex aponta | Resposta | O que mudou |
+|---|---|---|
+| Chave `piso` em JSON, código e testes (achados 3, 30 e 36 de 28/11) | **Aceito** | Renomeada para `sem_nome_parecido` em `src/construir.py`, `src/lista_oficial.py`, nos dois JSON e nos testes. |
+| `dados/csv/LEIA-ME.md` chama um arquivo de "titular novo" e não distingue a listagem preliminar (achado 6) | **Aceito** | Descrição corrigida e nota dizendo qual "2026" é a listagem de 04/11. |
+| "É a defesa antecipada" contra o art. 107 §2º | **Aceito** | Sai do painel e de `docs/regras_comparadas.md`; fica que a Portaria usa os termos do artigo. O teste recusa a frase. |
+| Linha "Anistia em ano eleitoral" ao lado das 1.737 anuladas | **Aceito em parte** | O rótulo passa a "Anistia e fatura anulada" (painel e slide `regras`) e a nota diz que fatura anulada não é anistia por definição. A linha fica. |
+| "O grupo vai votar?" respondido pelo comparecimento das urnas | **Aceito** | A resposta passa a "só a lista de presença identificada diz". |
+| Rodapé do slide `contra`: "a exportação separa sócio antigo de cadastro novo" | **Aceito** | Passa a depender de a exportação vir com o histórico de cada vínculo e a chave de migração. |
+| A77: "mede desde quando é sócio"; A73: "nenhum parâmetro tem dado"; A81: "admissão e início do plano atual decidem" | **Aceito** | Três limites reescritos. |
+| A79: falta levar a idade ao pedido 1 | **Aceito como proposta** | Proposta C em `docs/pedidos.md`: coluna "tem 18 anos em 12/12/2026", sem data de nascimento. Não entra no pedido sem o Igor aprovar. |
+| Propostas A e B | **Aceito** | A proposta A pede valor anterior e novo, data e hora, usuário, documento e identificador estável reservado. A B pede o registro de cada linha alterada, as duas versões da lista e a regra de retirada de linha repetida, e cobre as 42 linhas além dos 190 nomes. Seguem como propostas. |
+| "A comparação que mede" não diz a variável | **Recusado** | O título do gráfico, logo acima, é "Aptos sem nenhum contrato na base de 29/11/2025, nas três listas". |
+| "Voto fabricado" nos pedidos; título do slide `testes` (achados 44 e 45) | **Em aberto** | Linguagem reservada à decisão do Igor desde 28/11. |
+| Erro de 614 votos só na nota do slide `projecao` (achado 19); grade de 922 a 1.778 votantes e +13 a +188 fora do destaque (achados 39 e 40) | **Em aberto** | Mudam o desenho de dois slides; não fiz sem pedido. |
+| Conselhos ainda medidos em 04/11 (16); Isentos fora da lista de 2025 (28); asserções que faltam (37) | **Em aberto** | Como estavam em 28/11. |
+| PDF da lista oficial não comparado com o do site | **Em aberto** | Baixar o arquivo do site depende de autorização do Igor. |
+| Histórico do Git, permissões do Drive e materiais publicados | **Fora do alcance** | Não revisados nesta resposta. |
+
+### O que rodei depois das correções
+
+- `python3 -m pytest -q testes`, `python3 painel/conferir.py` e `python3 dossie/montar_pdf.py`: o resultado está em `docs/mudancas.md`, seção de 29/11 sobre esta auditoria.
+- Geradores refeitos: `src/isentos.py` (as duas listas), `src/construir.py`, `src/lista_oficial.py`, `src/listas_2018.py`, `src/modelo.py` e `src/exportar_csv.py`.
+- Os scripts do Codex em `revisoes/scripts/codex/` entram no commit como ele os deixou.

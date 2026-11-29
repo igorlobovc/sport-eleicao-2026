@@ -89,7 +89,7 @@ def main() -> dict:
         ctrl = random.sample(ctrl, min(1200, len(ctrl)))
         ra = sum(1 for x in alvo if vizinho(x, idx)) / len(alvo); rf = sum(1 for x in ctrl if vizinho(x, idx)) / len(ctrl)
         sens[f] = dict(sem_contrato_exato=len(alvo), com_vizinho_aproximado=round(ra * len(alvo)), taxa_no_controle=round(rf, 4),
-                       piso=len(alvo) - round(ra * len(alvo)))
+                       sem_nome_parecido=len(alvo) - round(ra * len(alvo)))
     out["sensibilidade_nome"] = sens
 
     # ---- auditoria de 28/11/2026 (revisoes/2026-11-28_claude-code_auditoria-matematica.md)
@@ -144,7 +144,7 @@ def main() -> dict:
     except (ImportError, FileNotFoundError):
         out["chapas_2026"] = "sem as relações das chapas ou sem rapidfuzz"
 
-    (c.RAIZ / "dados" / "lista_oficial_2026.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("lista_oficial_2026.json", out)
     return out
 
 

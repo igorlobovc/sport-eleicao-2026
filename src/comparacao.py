@@ -28,7 +28,7 @@ def main() -> dict:
         sem = collections.Counter(f for f, n in itens if n not in na_base)
         out[ano] = dict(total=len(itens), sem_contrato=sum(sem.values()),
                         por_faixa={f: dict(aptos=tot[f], sem_contrato=sem[f]) for f in "CPI"})
-    (c.RAIZ / "dados" / "comparacao_listas.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("comparacao_listas.json", out)
     return out
 
 

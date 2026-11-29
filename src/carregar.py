@@ -1,6 +1,6 @@
 """Leitura e normalização das fontes. Nenhuma função deste módulo imprime dado pessoal."""
 from __future__ import annotations
-import csv, re, sqlite3, unicodedata
+import csv, json, os, re, sqlite3, unicodedata
 from datetime import date, datetime
 from pathlib import Path
 
@@ -135,3 +135,14 @@ def mascarar(o):
     if isinstance(o, list): return [mascarar(v) for v in o]
     if isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5: return "menos de 5"
     return o
+
+
+def gravar(nome: str, out, mascara: bool = True) -> None:
+    """Grava dados/<nome>. Com SPORT_SO_CONFERIR=1 (é como os testes rodam) não grava nada:
+    confere se o que seria gravado é o que já está no arquivo e acusa dados/ desatualizado."""
+    texto = json.dumps(mascarar(out) if mascara else out, ensure_ascii=False, indent=1)
+    arq = RAIZ / "dados" / nome
+    if os.environ.get("SPORT_SO_CONFERIR") == "1":
+        assert arq.exists() and json.loads(arq.read_text(encoding="utf-8")) == json.loads(texto), f"dados/{nome} não é o que o script gera: rode o script de src/ e confira"
+        return
+    arq.write_text(texto, encoding="utf-8")

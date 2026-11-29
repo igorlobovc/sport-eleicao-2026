@@ -52,7 +52,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
 - Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/1J-ESFm0jdaKko08rA-g80BRphkaaq8Ms/view) da Comissão.
 - Objeto: Lista de sócios aptos em planilha, com a regra de aptidão de cada sócio.
 - Requer:
-  1. A lista oficial de 27/11 em planilha, com matrícula, CPF mascarado, categoria, data de admissão no clube, data de início do plano atual e urna.
+  1. A lista oficial de 27/11 em planilha, com matrícula, CPF mascarado, categoria, data de admissão no clube, data de início e de fim de cada plano do sócio (o tempo é somado) e urna.
   2. Uma coluna com a regra que tornou o sócio apto: art. 107 do Estatuto, Portaria 002/2026-CE ou plano novo de 2026.
   3. Um registro por CPF, com as duplicidades corrigidas antes da publicação, como em 2024.
 
@@ -111,7 +111,7 @@ Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções 
 - Fundamento: Seções da [Portaria 061/2024](https://sportrecife.com.br/wp-content/uploads/2024/12/PORTARIA_NC2BA_061.2024_-_PREXEC_-_MESARIOS_-_SECOES_ELEITORAIS_061220244_assinado.pdf) e da [Portaria 002/2025-CD](https://sportrecife.com.br/wp-content/uploads/2025/12/PORTARIA-No-002.2025-CD-MESARIOS-ELEICAO-SUPLEMENTAR_09.12.2025.pdf); [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia, como a Comissão fez com julgados do TSE em 2025.
 - Objeto: Seções próprias para os sócios de aptidão controvertida, com apuração separada.
 - Requer:
-  1. Que o art. 13 da Portaria 047/2026 e a Portaria 003/2026-CE sejam complementados para criar urna própria para: sócio cujo plano atual começou depois de 12/12/2024; sócio apto só por força da Portaria 002/2026-CE; titular de título isento cadastrado ou transferido desde 19/12/2025; sócio com a mensalidade de novembro quitada por terceiro; e sócio incluído depois da lista de 27/11.
+  1. Que o art. 13 da Portaria 047/2026 e a Portaria 003/2026-CE sejam complementados para criar urna própria para: sócio com menos de 24 meses de sócio somados até 12/12/2026, contado o tempo do plano anterior (nota do clube de 12/10); sócio apto só por força da Portaria 002/2026-CE; titular de título isento cadastrado ou transferido desde 19/12/2025; sócio com a mensalidade de novembro quitada por terceiro; e sócio incluído depois da lista de 27/11.
   2. Apuração e boletim próprios de cada uma dessas urnas.
   3. Cédulas dessas urnas guardadas em invólucro lacrado até o julgamento de eventual impugnação.
   4. Fiscal de cada chapa em cada uma delas.
@@ -151,7 +151,7 @@ Regras do dia da votação, para que a impugnação seja por urna e com registro
 ### Pedido 9. Voto em separado e controle da lista até 12/12
 
 - Grupos: todos
-- Lógica: Em 2025, 556 dos 1.685 votos apurados por urna foram em separado, com a mesma composição do voto na lista (A50); só o registro de cada caso diz por quê. Toda inclusão depois de 27/11 fica registrada antes de a urna abrir, e cada voto em separado tem matrícula e motivo.
+- Lógica: Em 2025, 556 dos 1.685 votos apurados por urna foram em separado; entre Contribuintes, a proporção de voto não se distingue da da lista (A50). Só o registro de cada caso diz por quê. Toda inclusão depois de 27/11 fica registrada antes de a urna abrir, e cada voto em separado tem matrícula e motivo.
 - Fundamento: [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), art. 7º, §3º, e art. 13; [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia.
 - Objeto: Regra e registro do voto em separado e das alterações da lista entre 27/11 e 12/12/2026.
 - Requer:
@@ -191,7 +191,7 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 
 | Teste | Sinal de alerta |
 |---|---|
-| Existência na linha de base | Apto sem registro na Imply, ou admitido depois de 12/12/2024 |
+| Existência na linha de base | Apto sem registro na Imply, ou com menos de 24 meses de sócio somados até 12/12/2026 |
 | Data de admissão | Campo alterado depois de 17/03/2026 |
 | Pagador diferente do titular | Mesmo pagador, cartão ou conta Pix para três ou mais titulares |
 | Concentração | Quitações em sequência na mesma maquininha ou no mesmo IP |
@@ -200,7 +200,7 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 
 ## Propostas em revisão (29/11/2026)
 
-Dois pedidos propostos, com redação ainda não aprovada. Não entram na contagem de pedidos do painel e do dossiê nem nos rascunhos das petições até o Igor aprovar.
+Três propostas, com redação ainda não aprovada. A e B foram revistas e a C é nova, pela auditoria do Codex de 29/11/2026. Não entram na contagem de pedidos do painel e do dossiê nem nos rascunhos das petições até o Igor aprovar.
 
 ### Proposta A. Histórico de cadastro dos títulos isentos com marca de falecimento
 
@@ -209,20 +209,32 @@ Dois pedidos propostos, com redação ainda não aprovada. Não entram na contag
 - Lógica: A marca não diz se o titular morreu, se o título passou a descendente ou se a anotação estava errada. O histórico do cadastro diz qual das três e quem vota com o título.
 - Fundamento: Estatuto, art. 10 (categorias fechadas a sócio novo) e art. 34 §3º (o título passa só a descendente, até o segundo grau); arts. 107 e 110, como no pedido 1. A conferir com o jurídico.
 - Requer:
-  1. Para cada título isento cujo nome trazia marca de falecimento em lista de aptos anterior: a data e o autor de cada alteração de cadastro, o ato que a fundamentou e o titular atual.
-  2. A data em que o titular atual passou a constar como apto e a regra de aptidão aplicada.
+  1. Para cada título isento cujo nome trazia marca de falecimento em lista de aptos anterior: cada alteração de cadastro, com o valor anterior e o novo do campo, data e hora, usuário, motivo e sistema de origem, pelo menos de 04/11 a 27/11/2026.
+  2. O documento que fundamentou a anotação, a retirada da marca ou a sucessão, e o vínculo entre o titular anterior e o atual, quando houver.
+  3. Se o caso é anotação de cadastro, óbito comprovado ou transferência aprovada, e a data e o ato da aptidão do titular atual.
+  4. Identificador estável do título e do titular anterior e atual, só para o auditor credenciado.
+- Não parte de que um falecido votou: a marca não prova óbito e o histórico registra eventos, não o motivo; o documento é que valida o motivo.
 - Identificação: o título vai em anexo reservado à petição. Não entra neste repositório, no painel nem no dossiê.
 
 ### Proposta B. Correspondência entre a gestão e a Comissão Eleitoral
 
 - Etapa: 1 · Escrutinar. Pedido novo: o pedido 2 trata só da Portaria 002.
-- O que está medido: entre a listagem de 04/11 e a lista oficial de 27/11 saíram 190 nomes e entraram 44 (A61), sem o motivo de cada um.
+- O que está medido: entre a listagem de 04/11 e a lista oficial de 27/11 saíram 190 nomes e entraram 44, e outras 42 linhas saíram de nomes que seguem na lista (A61, A72), sem o motivo de cada caso. Em linhas: 232 a menos e 44 a mais.
 - Lógica: A lista sai da base da gestão e é fechada pela Comissão. Sem as solicitações e respostas trocadas, não se sabe quem pediu cada inclusão, exclusão ou mudança de regra, nem quando.
 - Fundamento: a definir com o jurídico. Os pedidos 1 e 2 usam Estatuto, arts. 107 e 110, e a Portaria 047/2026.
 - Requer:
   1. Cópia de todos os ofícios, mensagens e solicitações trocados entre a gestão do clube e a Comissão Eleitoral desde a abertura do processo eleitoral, com data e autor.
   2. Os atos que mudaram regra de aptidão, de competência ou de prazo nesse período, com quem os pediu.
-  3. Para cada nome que saiu ou entrou entre 04/11 e 27/11, a solicitação ou o ato que deu causa.
+  3. Para cada linha alterada entre 04/11 e 27/11 (retirada, incluída, com categoria ou grafia mudada), o tipo de operação, o valor anterior e o novo, o motivo, o documento, data e hora e usuário; se foi automática, o lote e a regra.
+  4. As duas versões da lista como foram exportadas e a correspondência entre elas por identificador estável, com a regra de retirada de linha repetida e o tratamento de homônimo.
+  5. A solicitação ou o ato que deu causa a cada alteração, com a indicação expressa dos casos sem solicitação e dos automáticos.
+- Limite: a correspondência dá a cronologia e quem pediu; o que explica a diferença entre as listas é o registro de alterações do sistema (itens 3 e 4).
+
+### Proposta C. Idade mínima no pedido 1
+
+- Etapa: 1 · Escrutinar. Item novo do pedido 1.
+- O que está medido: nada. A nota do clube de 12/10 exige 18 anos no dia da eleição (A79) e nenhuma fonte mede (A80).
+- Requer: na planilha do pedido 1, uma coluna dizendo se o sócio tem 18 anos completos em 12/12/2026 (sim ou não), sem a data de nascimento.
 
 ## Fora dos pedidos
 

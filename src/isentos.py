@@ -59,9 +59,11 @@ def main(oficial: bool = False) -> dict:
     part = lambda rs, ano: dict(aptos=len(rs), isentos=sum(1 for f in rs if f == "I"))
     fluxo = dict(
         participacao={"2024": part([r["faixa"] for r in cad], 2024), "2025": part([faixa25(r["nome"]) for r in l25], 2025), "2026": part([r["faixa"] for r in l26], 2026)},
-        isentos_2026_ja_isentos_em_2025=len(i26) - len(entraram),
-        entraram=len(entraram), entraram_por_origem=dict(collections.Counter(origem(r) for r in entraram)),
-        sairam=len(i25 - s26_),
+        # unidade no nome de cada chave (auditoria do Codex de 29/11/2026): estoque e entradas em linhas, saídas em nomes.
+        # Por isso estes três números não fecham entre si; a conta que fecha está em fluxo_na_mesma_unidade.
+        linhas_2026_com_nome_isento_em_2025=len(i26) - len(entraram),
+        linhas_que_entraram=len(entraram), linhas_que_entraram_por_origem=dict(collections.Counter(origem(r) for r in entraram)),
+        nomes_que_sairam=len(i25 - s26_),
     )
     out = dict(
         fluxo_2025_2026=fluxo,
@@ -89,7 +91,7 @@ def main(oficial: bool = False) -> dict:
         em_nomes=dict(isentos_2025=len(c25), seguem=len(set(c25) & set(c26)), entraram=len(set(c26) - set(c25)), sairam=len(set(c25) - set(c26)), isentos_2026=len(c26)))
     nomes = lambda L, fx: (len({r["nome"] for r in L}), len({r["nome"] for r in L if fx(r) == "I"}))
     out["participacao_em_nomes"] = {a: dict(aptos=t, isentos=i) for a, (t, i) in (("2024", nomes(cad, lambda r: r["faixa"])), ("2025", nomes(l25, lambda r: f25[r["nome"]])), ("2026", nomes(l26, lambda r: r["faixa"])))}
-    (c.RAIZ / "dados" / ("isentos_oficial.json" if oficial else "isentos.json")).write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar(("isentos_oficial.json" if oficial else "isentos.json"), out)
     return out
 
 

@@ -27,7 +27,7 @@ Tudo tirado dos atos oficiais (links em `docs/fontes.md`).
 | Art. 107 §2º: vedada anistia ou promoção para quitar débito depois de 30/06 | 1.737 faturas de regularização anuladas; nota de 12/10 dispensa o período anterior ao plano novo | Falta saber a data e o motivo de cada anulação |
 | Art. 65 §2º: mesma vedação, sem data | Idem | Idem |
 
-A própria Portaria 002 diz, no art. 1º §2º, que a medida "não constitui liberalidade" nem "remissão de dívida". É a defesa antecipada contra o art. 107 §2º.
+A própria Portaria 002 diz, no art. 1º §2º, que a medida "não constitui liberalidade" nem "remissão de dívida", os termos do art. 107 §2º. Fatura anulada não é anistia por definição: faltam a data e o motivo de cada anulação.
 
 ## O que 2025 ensina
 

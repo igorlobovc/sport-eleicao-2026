@@ -211,3 +211,23 @@ Registro autorizado pelo Igor em 29/11, depois da conferência da sessão do pro
 - Não foram atualizados: o GitHub (os commits de 29/11 seguem só na pasta local, sem push), a planilha da fonte da verdade, o documento do projeto e o índice do Drive.
 - A publicação saiu antes da revisão do outro lado. A auditoria do Codex sobre esta pasta vem depois deste commit.
 - Nenhum número mudou.
+
+
+## 2026-11-29 · resposta à auditoria do Codex
+
+Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do Codex foi "não entra em `main`"; as correções abaixo ainda não foram conferidas por ele nem pelo Igor. O painel e o dossiê publicados às 11h25 não as têm.
+
+- **A73:** são 47 os votos que, mudando de lado, tiram a folga de +93, não 46. O saldo central é 92,97 e cada voto que muda de lado tira 2: com 46 a oposição ainda fica 1 à frente. `src/modelo.py` usa teto e o teste confere a desigualdade. Painel, slides `virada`, `fecho` e `projecao`.
+- **A50 e A12:** sai "o volume veio do Contribuinte". O voto em separado cresceu 293 na urna 3 (Patrimonial) e 237 na urna 9. Sai "mesma composição": a diferença de proporção é de −0,3 p.p., com intervalo de 95% de −7,7 a +7,2; não foi detectada diferença.
+- **Tempo de sócio somado (A81):** o pedido 6 e o primeiro teste do Anexo B selecionavam pelo início do plano atual. Passam a "menos de 24 meses de sócio somados até 12/12/2026". O pedido 1 pede início e fim de cada plano. Limites de A64 e A81.
+- **A74:** sai "a linha não saiu nem foi trocada por outra". Sem identificador, a edição da mesma linha é hipótese.
+- **A75:** o enunciado passa a "planilhas recebidas como listas de sócios de 2018". Confirmada é a contagem dos arquivos.
+- **A77, A78 e A80:** limites reescritos. Saem "cadastro que não foi depurado" e "não é do titular".
+- **Isentos:** as chaves do fluxo antigo em `dados/isentos.json` e `dados/isentos_oficial.json` levam a unidade no nome. No slide, Benemérito fica fora de "não admitem sócio novo" e a barra dos 153 fica separada das barras de admissão.
+- **Testes:** deixam de gravar em `dados/`. Os geradores gravam por `carregar.gravar`, que nos testes só confere se o arquivo é o que o script gera. A chave `piso` vira `sem_nome_parecido`. Contagem pequena não fica mais escrita por extenso no teste.
+- **Dado pessoal:** saiu o endereço de e-mail que estava em `docs/fontes.md`. Segue no histórico do Git.
+- **Pedidos:** propostas A e B revistas e proposta C nova (idade mínima), todas sem aprovação e fora da contagem.
+- Em aberto, para o Igor: nomes de candidatos em arquivos versionados, supressão complementar da máscara "menos de 5", a linguagem "voto fabricado" e a limpeza do histórico do Git.
+- Nenhuma situação de afirmação mudou: 81 afirmações, 56 confirmadas. Único número que mudou: 46 para 47.
+- Depois das correções: 34 testes passam sem gravar em `dados/`; `painel/conferir.py` abre as 10 abas nas duas larguras sem problema; `dossie/montar_pdf.py` gera os 17 slides sem conteúdo sobre o rodapé.
+

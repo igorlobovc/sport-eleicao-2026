@@ -32,7 +32,7 @@ def main() -> dict:
         aptos_2026_por_origem={f: {k: org[(f, k)] for k in ("lista_2025", "so_caderno_2024", "nem_2024_nem_2025")} for f in "CPI"},
         nem_2024_nem_2025_por_situacao_na_base={f: {k: nov[(f, k)] for k in ("ativo", "parado", "sem_contrato")} for f in "CPI"},
     )
-    (c.RAIZ / "dados" / "fluxo_2025_2026.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("fluxo_2025_2026.json", out)
     return out
 
 

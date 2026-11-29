@@ -469,7 +469,7 @@
    "taxa_no_controle": 0.0667,
    "grafia_diferente_estimada": 30,
    "sem_contrato_corrigido": 466,
-   "piso": 435
+   "sem_nome_parecido": 435
   },
   "P": {
    "sem_contrato_exato": 102,
@@ -477,7 +477,7 @@
    "taxa_no_controle": 0.0973,
    "grafia_diferente_estimada": 27,
    "sem_contrato_corrigido": 75,
-   "piso": 68
+   "sem_nome_parecido": 68
   },
   "I": {
    "sem_contrato_exato": 83,
@@ -485,7 +485,7 @@
    "taxa_no_controle": 0.0817,
    "grafia_diferente_estimada": 9,
    "sem_contrato_corrigido": 74,
-   "piso": 68
+   "sem_nome_parecido": 68
   }
  },
  "validacao_nome": {

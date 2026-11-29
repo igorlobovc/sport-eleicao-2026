@@ -465,14 +465,14 @@
     "perdido_se_abstem": 0.862,
     "votos": 93,
     "perdido_vai_para_a_situacao": 0.931,
-    "votos_que_mudam_de_lado": 46
+    "votos_que_mudam_de_lado": 47
    },
    "deslocamento_comum_que_zera_o_saldo": 0.037,
    "grupo_no_ponto_central": {
     "comparecem": 245,
     "parte_na_situacao": 0.598,
     "parte_na_situacao_que_zera_o_saldo": 0.79,
-    "votos_que_mudam_de_lado": 46
+    "votos_que_mudam_de_lado": 47
    },
    "saldo_por_tamanho_do_grupo": {
     "0": 93.0,

@@ -58,7 +58,7 @@ def main() -> dict:
         por_faixa_2024={f: dict(n=sum(r["faixa24"] == f for r in ok24), na_lista_2025=sum(bool(r["m"]["2025"]) for r in ok24 if r["faixa24"] == f), na_listagem_2026=sum(bool(r["m"]["2026"]) for r in ok24 if r["faixa24"] == f)) for f in "CPI"},
         fora_de_2026=dict(n=len(fora), na_base=sum(bool(r["m"]["base"]) for r in fora), faixa_na_base=dict(collections.Counter(r["faixa_base"] or "nao_localizado" for r in fora))),
     )
-    (c.RAIZ / "dados" / "lealdade_2022.json").write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
+    c.gravar("lealdade_2022.json", out)
     return out
 
 
