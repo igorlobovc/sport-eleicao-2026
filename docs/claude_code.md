@@ -24,7 +24,7 @@ Versão de 28/11/2026.
 ## Passo a passo
 
 1. Clonar: `git clone https://github.com/igorlobovc/sport-eleicao-2026 && cd sport-eleicao-2026`.
-2. Pôr os arquivos de `fontes/MANIFESTO.csv` em `fontes/` e conferir o SHA-256 de cada um.
+2. Descompactar `fontes_sport_2026.zip` na raiz do repositório (ele cria `fontes/` com os 18 arquivos do manifesto) e conferir o SHA-256 de cada um. O zip é entregue na conversa do projeto do claude.ai; tem nomes de sócios e não vai para o Git nem para pasta compartilhada.
 3. `pip install -r requirements.txt` e `python3 -m pytest -q testes`: 31 testes.
 4. Abrir Claude Code na pasta (`claude`, ou a aba Code do aplicativo). Primeiro pedido: "Leia AGENTS.md e rode os testes."
 5. Os pedidos prontos para colar (primeira sessão, auditoria, resposta à auditoria, atualização do painel e do dossiê, lista definitiva) estão em `docs/prompts_claude_code.md`.

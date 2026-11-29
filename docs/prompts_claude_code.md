@@ -2,6 +2,18 @@
 
 Abrir o Claude Code na pasta do repositório. Cada bloco é um pedido completo.
 
+Os arquivos brutos não vêm no clone. Eles estão em `fontes_sport_2026.zip` (19 MB, com nomes de sócios), entregue na conversa do projeto Sport ELEICOES do claude.ai. O zip já traz a pasta `fontes/`: descompacta-se na raiz do repositório. Sem ele rodam 13 dos 31 testes.
+
+## 0. Pôr o repositório num lugar fixo e trazer as fontes
+
+```
+1. Se este clone está numa pasta temporária da sessão, mova o repositório para <pasta fixa, por exemplo ~/Projects/sport-eleicao-2026> e continue de lá, na branch dados/lista-oficial-2026.
+2. Descompacte ~/Downloads/fontes_sport_2026.zip na raiz do repositório (ele cria fontes/). Não liste o conteúdo dos arquivos.
+3. Confira o SHA-256 dos 18 arquivos contra fontes/MANIFESTO.csv e diga só quantos batem.
+4. Rode python3 -m pytest -q testes. O esperado são 31 testes passando.
+5. Confirme com git status que nada de fontes/ aparece para commit além de MANIFESTO.csv e LEIA-ME.md.
+```
+
 ## 1. Primeira sessão
 
 ```
