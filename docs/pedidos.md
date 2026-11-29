@@ -55,6 +55,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
   1. A lista oficial de 27/11 em planilha, com matrícula, CPF mascarado, categoria, data de admissão no clube, data de início e de fim de cada plano do sócio (o tempo é somado) e urna.
   2. Uma coluna com a regra que tornou o sócio apto: art. 107 do Estatuto, Portaria 002/2026-CE ou plano novo de 2026.
   3. Um registro por CPF, com as duplicidades corrigidas antes da publicação, como em 2024.
+  4. Esclarecer qual regra de soma do tempo aplica: a nota de 24/09 condiciona o plano anterior à adimplência desse período; a de 12/10 omite a condição (A81). Informar o critério aplicado, início e fim de cada vínculo, eventuais interrupções, adimplência anterior e fundamento da decisão, sem presumir que a omissão revogou o requisito.
 
 ### Pedido 2. Portaria 002 na íntegra e o seu alcance
 
@@ -200,7 +201,7 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 
 ## Propostas em revisão (29/11/2026)
 
-Três propostas, com redação ainda não aprovada. A e B foram revistas e a C é nova, pela auditoria do Codex de 29/11/2026. Não entram na contagem de pedidos do painel e do dossiê nem nos rascunhos das petições até o Igor aprovar.
+Propostas com redação ainda não aprovada. A e B foram revistas; C trata de idade mínima e D da documentação de validação das chapas. Não entram na contagem de pedidos do painel e do dossiê nem nos rascunhos das petições até o Igor aprovar.
 
 ### Proposta A. Histórico de cadastro dos títulos isentos com marca de falecimento
 
@@ -235,6 +236,15 @@ Três propostas, com redação ainda não aprovada. A e B foram revistas e a C �
 - Etapa: 1 · Escrutinar. Item novo do pedido 1.
 - O que está medido: nada. A nota do clube de 12/10 exige 18 anos no dia da eleição (A79) e nenhuma fonte mede (A80).
 - Requer: na planilha do pedido 1, uma coluna dizendo se o sócio tem 18 anos completos em 12/12/2026 (sim ou não), sem a data de nascimento.
+
+
+### Proposta D. Planilha de validação e trilha de consulta das chapas
+
+- Complemento documental dos pedidos 1 (base e critério de aptidão) e 8 (acesso do auditor), sem criar categoria nova de sócio suspeito.
+- Fonte: o voto da Chapa 10 relata validação no sistema do clube; o da Chapa 20 cita a aba “VALIDAÇÃO” de planilha de conferência (A82). Os meios diferentes não provam critérios diferentes.
+- Requer: a planilha citada, incluindo a aba VALIDAÇÃO e os critérios/fórmulas empregados, com a versão/data usada no julgamento, origem dos dados e registro das correções; para a outra chapa, trilha equivalente das consultas que fundamentaram a habilitação. Pedir as decisões e documentos que resolveram pendências, com resultado por integrante, exclusivamente ao auditor credenciado.
+- Pedir identificador estável para ligar cada validação à relação final e à lista oficial, preservando os dados pessoais em anexo reservado. Às chapas e neste repositório, somente agregados por cargo, categoria e resultado. Não publicar a planilha nominal.
+- Objetivo: conferir a mesma regra material nos dois procedimentos e esclarecer ausência de correspondência por nome (A66); a existência da planilha, sozinha, não autentica os cadastros de origem.
 
 ## Fora dos pedidos
 

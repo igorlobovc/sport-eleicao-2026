@@ -58,7 +58,7 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 ## Lista oficial de 27/11/2026 e documentos de 26 e 27/11 (lidos em 28/11/2026)
 - Lista de Sócios Aptos a Votar, documento LAV-F1444BED5E, 102 páginas: https://sportrecife.com.br/wp-content/uploads/2026/11/LISTA_SOCIOS_APTOS_VOTAR_2026.pdf . Subida ao site em 27/11/2026, 20h21. Na página o item se chama "Lista dos sócios aptos a votar e ser votados - art. 110". 6.590 registros (A58 a A60). O PDF não tem camada de texto; `src/extrair_lista_oficial.py` remonta o texto e confere o SHA-256 de cada página.
 - A capa cita uma "Resposta da Comissão Eleitoral de 17/11/2026" (competência de novembro quitada até 10/12) e diz que o SHA-256 do arquivo é divulgado no site. Em 28/11 nem a resposta nem o código estavam na página Eleições 2026.
-- Decisão colegiada de 27/11/2026 na Impugnação 001/2026-CE: a Chapa 10 impugnou o registro da Chapa 20; improcedente, por unanimidade. Lida por resumo; os fundamentos estão no voto do relator, não lido. https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO-COL-IMPUGNACAO-001.2026-IMPROCEDENCIA.pdf e https://sportrecife.com.br/wp-content/uploads/2026/11/VOTO-RELATOR-IMPUGNCAO-001.2026-CE-IMPROCEDENCIA.pdf
+- Decisão colegiada de 27/11/2026 na Impugnação 001/2026-CE: a Chapa 10 impugnou o registro da Chapa 20; improcedente, por unanimidade. Lida por resumo; os fundamentos do voto do relator passaram à leitura automática de 29/11, abaixo. https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO-COL-IMPUGNACAO-001.2026-IMPROCEDENCIA.pdf e https://sportrecife.com.br/wp-content/uploads/2026/11/VOTO-RELATOR-IMPUGNCAO-001.2026-CE-IMPROCEDENCIA.pdf
 - Despacho de 26/11/2026 no Requerimento 006/2026-CE (Ofício 077/2026-PREXEC, antecipação da posse): manifestações das duas chapas enviadas às Presidências Executiva e do Conselho Deliberativo; o calendário segue valendo. Lido por resumo. https://sportrecife.com.br/wp-content/uploads/2026/11/Despacho_Req_2026_CE_Encaminhamento_Manifestacoes_Antecipacao_Posse_26-11-2026.pdf
 - Recebidos do Igor em 28/11/2026 e iguais ao que já estava na base: caderno de 2024 no PDF original (13.535 linhas), lista de 2025 no PDF original (6.163 linhas, mesmos nomes) e listagem de 04/11 (mesmo SHA-256).
 - E-mail interno sobre a renda PIX das torcidas (A68): cópia sem cabeçalho nem data; não verificada; não circular.
@@ -69,7 +69,7 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - Decisão 004/2026, de 11/11, cinco assinaturas: tempo de sócio dependente não conta para os dois anos. https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO-Requerimento-no-004.2026-CE-janderson-chaves-ass.pdf
 - Consulta de aptidão: 2 anos "corrido ou alternado"; formulário de relato de inconsistência. https://consulta-eleitoral.sportrecife.com.br/
 - Portaria 047/2026: arquivo subido ao site em 10/10/2026, 14h23 (biblioteca de mídia do site).
-- Não lidos: minuta da Portaria 048/2026-PREXEC, Ofício 060/2026, Portaria 050/2026, Portaria 001/2026-CE, editais, relatórios mensais de sócios. https://sportrecife.com.br/wp-content/uploads/2026/11/Relatorio-Socios-_-Assinaturas-Adm-OUTUBRO.pdf
+- Leitura pendente: minuta da Portaria 048/2026-PREXEC, Portaria 001/2026-CE (assessores; PDF sem texto, acesso bloqueado), editais e relatórios mensais de sócios. Ofício 060 e Portaria 050 passaram à seção de leitura automática de 29/11. https://sportrecife.com.br/wp-content/uploads/2026/11/Relatorio-Socios-_-Assinaturas-Adm-OUTUBRO.pdf
 
 ## Ainda não lidos
 - Ata de 12/12/2024, Portaria 001/2024-CE, decisões de impugnação de 2024.
@@ -87,3 +87,21 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 ## Listas de sócios de 2018 (lidas em 29/11/2026)
 - Cinco planilhas internas do clube, recebidas em 28/11/2026, com título, nome, categoria, admissão e nascimento: lista geral (Contribuintes e Isentos), sócios especiais (os mesmos Isentos da geral) e três de Patrimoniais. Ficam em `fontes/socios_2018_*.xlsx`, fora do Git, com SHA-256 em `fontes/MANIFESTO.csv`.
 - Não têm código de documento, data de emissão nem endereço público. Última admissão: 16/12/2017. Limites em A75.
+
+
+## Leitura automática em 29/11/2026 (A81 e A82)
+
+Marca aplicável aos itens abaixo: **extração automática, sem conferência página a página**. Esta marca não autentica documento nem equivale a verificação nominal. Extrações e cópias reservadas ficam em `fontes/`, fora do Git.
+
+- [Nota de 24/09](https://sportrecife.com.br/o-clube/saiba-ate-quando-se-regularizar-para-participar-das-eleicoes-em-2026/): dois anos corridos ou alternados; a soma do plano anterior é condicionada à adimplência anterior. [Nota de 12/10](https://sportrecife.com.br/o-clube/eleicoes-2026-proxima-terca-13-e-ultimo-dia-para-regularizacao-de-adimplencia/): reafirma a soma, omite essa condição. A81 e pedido 1 pedem esclarecimento; não se conclui revogação por omissão.
+- [Portaria 050/2026-PREXEC](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-050.2026-PREXEC-COMISSAO-ELEITORAL-2026-informacoes-conforme-LGPD.pdf), de 02/10: designação dos cinco membros da Comissão pelo Presidente Executivo. Leitura por OCR da cópia pública arquivada, após bloqueio no acesso direto.
+- [Ofício 060/2026-PREXEC](https://sportrecife.com.br/wp-content/uploads/2026/10/Oficio-no-060.2026-PREXEC-ELEICOES-2026-Membros-Natos-informacoes-conforme-LGPD.pdf), de 08/10: 17 natos, 150 titulares com os natos e 50 suplentes. Cópia fornecida pelo Igor; extração local.
+- [Voto do registro da Chapa 10, 25/11](https://sportrecife.com.br/wp-content/uploads/2026/11/Voto-Relator-10-25112026-assinado.pdf): descreve consulta ao sistema de aptidão do clube; não recebi os registros de cada consulta.
+- [Voto do registro da Chapa 20, 25/11](https://sportrecife.com.br/wp-content/uploads/2026/11/VOTO-RELATOR-20-25112026-assinado.pdf): remete à aba VALIDAÇÃO de planilha de conferência; a planilha não foi entregue. Proposta D sugere acesso reservado e trilha equivalente de ambas as chapas.
+- [Voto da Impugnação 001/2026](https://sportrecife.com.br/wp-content/uploads/2026/11/VOTO-RELATOR-IMPUGNCAO-001.2026-CE-IMPROCEDENCIA.pdf): examina saneamento, exclusões, duplicidades e suficiência da composição. Não confundir deferimento coletivo com prova de identidade em cada casamento por nome.
+- [Despacho do Requerimento 006/2026](https://sportrecife.com.br/wp-content/uploads/2026/11/Despacho_Req_2026_CE_Encaminhamento_Manifestacoes_Antecipacao_Posse_26-11-2026.pdf): encaminha manifestações sobre antecipação de posse; mantém o calendário.
+- Decisões adicionais enviadas pelo Igor: [requerimento da relação atualizada](https://sportrecife.com.br/wp-content/uploads/2026/11/Decisao-requerimento-no-001.2026-CE-PAULO-BIVAR-Relacao-atualizada-de-associados-ass.pdf) e [decisão da Chapa 10](https://sportrecife.com.br/wp-content/uploads/2026/11/DECISAO_CHAPA10_001.2026-CE.pdf). São decisões, não a Portaria 001 de assessores. Extrações em `fontes/`; não foram usadas como substituto da portaria.
+
+### Leitura ainda pendente
+
+- [Portaria 001/2026-CE](https://sportrecife.com.br/wp-content/uploads/2026/10/PORTARIA-001.2026-CE.pdf), de 16/10: o pedido do Igor a descreve como designação de cinco assessores. O acesso direto e pelo cliente de navegador falhou; não havia texto na extração remota nem cópia nos caminhos locais examinados. Não a marquei como lida com base só nessa descrição.

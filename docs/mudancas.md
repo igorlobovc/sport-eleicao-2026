@@ -239,3 +239,10 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - A69: campo legado explicita linhas de nome ausente; CSV tem unidade por linha. Não há mudança dos estoques ou dos fluxos completos em linhas/nomes. Teste verifica 420 versus 424 na preliminar.
 - Anulação de fatura não é apresentada como prova de anistia no slide; títulos dos pedidos/testes descrevem investigação de aptidão/pagamentos. A documentação dos verificadores históricos indica a versão compatível.
 - Seis testes direcionados passaram nesta etapa. Sem publicação, push ou alteração da política do AGENTS.
+
+
+## 2026-11-29 · notas de tempo de sócio e atos auxiliares
+
+- A81 passa à comparação documental de 24/09 e 12/10. A primeira condiciona o plano anterior à adimplência; a segunda omite. A omissão não foi tratada como revogação. Pedido 1 exige esclarecer regra e dados, com reflexo no painel e no dossiê.
+- A82 registra o teor automaticamente extraído de atos sobre Comissão/Conselho e validação das chapas. Ofício recebido do Igor; Portaria 050 lida em cópia pública arquivada. A Portaria 001 de assessores permanece pendente, sem falsa marca de leitura.
+- Fontes lidas são marcadas “extração automática, sem conferência página a página”. Proposta D sugere planilha VALIDAÇÃO e trilha equivalente de consulta, reservadas ao auditor; não foi protocolada nem publicada.
