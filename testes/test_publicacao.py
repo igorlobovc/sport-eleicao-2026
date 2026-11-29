@@ -75,7 +75,10 @@ def test_dossie_numeros():
     assert "556 de 1.683" not in slide("canal") and "556 de 1.685" in slide("canal")      # A10: soma das urnas
     assert f"{sit['ativo']} com plano ativo · {sit['inadimplente']} inadimplentes · {sit['encerrado']} com contrato encerrado · {sit['sem_contrato']} sem nenhum contrato" in slide("listagem")
     l18 = json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))["lista_oficial_nas_listas_de_2018"]["isentos_sem_titulo_isento_na_base"]
-    assert "é o esperado" not in slide("listagem") + slide("contra") and "mais provável" not in slide("isentos")       # auditoria de 28/11: inferência sem fonte
+    todos = "".join(p.read_text(encoding="utf-8") for p in (RAIZ / "dossie" / "project" / "slides").glob("*.html"))
+    registro = (RAIZ / "afirmacoes" / "afirmacoes.csv").read_text(encoding="utf-8")
+    for frase in ("é o esperado", "mais provável é grafia"):                 # auditoria de 28/11: inferência sem fonte, em slide, nota, painel e registro
+        assert frase not in todos and frase not in PAINEL and frase not in registro, frase
     assert f"Dos {l18['n']}, {l18['fora_das_listas_de_2018']} não aparecem nas listas de sócios de 2018 (origem não validada)" in slide("isentos")   # A77
     of = slide("oficial")
     assert f"<b>{br(lo['documento']['linhas'])}</b>" in of and f"<b>{sit['encerrado'] + sit['sem_contrato']}</b>" in of

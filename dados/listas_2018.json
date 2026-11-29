@@ -153,9 +153,9 @@
   },
   "nomes_isentos_que_entraram_desde_2025": {
    "n": 422,
-   "so_como_pagante": 49,
    "fora_das_listas_de_2018": 171,
-   "ja_isento_em_2018": 202
+   "ja_isento_em_2018": 202,
+   "so_como_pagante": 49
   },
   "contribuintes": {
    "fora_de_2024_e_2025": {

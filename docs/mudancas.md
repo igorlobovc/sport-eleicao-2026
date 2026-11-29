@@ -193,3 +193,12 @@ Registro autorizado pelo Igor em 29/11, depois da conferência da sessão do pro
 - Dossiê, slides 5 e 11: sai "não ter contrato na base é o esperado", que se apoiava em 24 pessoas; fica "a base pode não ter o contrato" (A71).
 - Dossiê, slide 6: sai "para os Remidos, a explicação mais provável é grafia ou cobertura da base", inferência sem fonte; entra o número de A77 (dos 153, 103 fora das listas de 2018, origem não validada).
 - Nenhum slide novo e nenhum número novo.
+
+
+## 2026-11-29 · acertos de redação
+
+- "Não ter contrato na base é o esperado" sai de onde ainda estava: aba Tese do painel (duas vezes), limite de A62 e notas de apresentação dos slides 2, 10 e 14. Fica "a base pode não ter o contrato" (A71).
+- A inferência "para os Remidos, a explicação mais provável é grafia ou cobertura" sai do limite de A69 e da aba Tese do painel. As contagens (103 dos 153 e 53 dos 87 são Remidos) ficam.
+- Slide 6: a frase das listas de 2018 fica sem o trecho "é outra conta, não são os 103 Remidos".
+- Capa do dossiê: dados conferidos em 29/11/2026.
+- O teste passa a recusar as duas frases em qualquer slide, no painel e no registro. Nenhum número mudou.
