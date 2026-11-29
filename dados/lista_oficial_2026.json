@@ -291,6 +291,96 @@
    "piso": 70
   }
  },
+ "cobertura_pos_caderno": {
+  "ultima_admissao_no_caderno": "2023-12-16",
+  "contribuintes_do_caderno_admitidos_jan_a_nov_2023": {
+   "admitidos": 4270,
+   "fora_da_base": 88
+  },
+  "contribuintes_do_caderno_admitidos_1_a_16_dez_2023": {
+   "admitidos": 24,
+   "fora_da_base": 18
+  },
+  "contribuintes_ativos_na_base": {
+   "nomes": 2316,
+   "no_caderno_2024": 2186,
+   "fora_do_caderno_2024": 130
+  },
+  "sem_contrato_entre_contribuintes_da_oficial": {
+   "fora_de_2024_e_2025": {
+    "n": 848,
+    "sem_contrato": 464
+   },
+   "no_caderno_ou_na_lista_2025": {
+    "n": 1226,
+    "sem_contrato": 9
+   }
+  }
+ },
+ "sem_contrato_por_categoria": {
+  "BENEMÉRITO": {
+   "n": 164,
+   "sem_contrato": 6
+  },
+  "SUBSCRITOR": {
+   "n": 1238,
+   "sem_contrato": 19
+  },
+  "REMIDO": {
+   "n": 1699,
+   "sem_contrato": 53
+  },
+  "PROPRIETÁRIO": {
+   "n": 223,
+   "sem_contrato": 9
+  },
+  "PATRIMONIAIS": {
+   "n": 1192,
+   "sem_contrato": 90
+  },
+  "CONTRIBUINTES": {
+   "n": 2074,
+   "sem_contrato": 473
+  }
+ },
+ "nomes_repetidos_retirados": {
+  "nomes": 42,
+  "com_dois_ou_mais_cpfs_em_titulo_isento_ativo_na_base": 41,
+  "em_duas_linhas_na_lista_2025": 38,
+  "em_duas_linhas_na_lista_2025_com_cpfs_diferentes": 38
+ },
+ "de_2025_para_oficial_por_linha": {
+  "C": {
+   "linhas_2025": 2084,
+   "sairam": 1212
+  },
+  "P": {
+   "linhas_2025": 1082,
+   "sairam": 503
+  },
+  "I": {
+   "linhas_2025": 2996,
+   "sairam": 94
+  }
+ },
+ "linhas_e_nomes": {
+  "caderno_2024": {
+   "linhas": 13535,
+   "nomes_distintos": 13407
+  },
+  "lista_2025": {
+   "linhas": 6163,
+   "nomes_distintos": 6115
+  },
+  "listagem_0411": {
+   "linhas": 6778,
+   "nomes_distintos": 6732
+  },
+  "lista_oficial": {
+   "linhas": 6590,
+   "nomes_distintos": 6586
+  }
+ },
  "chapas_2026": {
   "chapa10": {
    "eletivos": 190,

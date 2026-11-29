@@ -43,6 +43,7 @@ def test_situacao_2026(d):
 def test_sem_registro(d):
     s = d["sensibilidade_nome"]["C"]
     assert s["sem_contrato_exato"] == 496 and 25 <= s["grafia_diferente_estimada"] <= 35
+    assert s["piso"] == 435        # A07: a mesma conta de A62 (exato menos todos os que têm nome parecido na base)
     cob = d["validacao_nome"]["cobertura_da_base"]
     assert cob["caderno_2024"] / cob["de"] > .98
 
@@ -73,6 +74,7 @@ def test_isentos():
     assert [fl["participacao"][a]["isentos"] for a in ("2024", "2025", "2026")] == [3305, 2996, 3365]
     assert (fl["entraram"], fl["sairam"], fl["isentos_2026_ja_isentos_em_2025"]) == (420, 53, 2945)
     assert fl["entraram_por_origem"]["isento_2024_fora_de_2025"] == 235 and fl["entraram_por_origem"]["fora_de_2024_e_2025"] == 161
+    assert r["participacao_em_nomes"]["2026"] == {"aptos": 6732, "isentos": 3322}        # A69: nomes distintos na listagem de 04/11
 
 
 def test_dados_sem_contagem_abaixo_de_cinco():
@@ -81,7 +83,8 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, dict): return sum(pequenos(v) for v in o.values())
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
-    for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json"):
+    for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json", "isentos_oficial.json", "lista_oficial_2026.json", "fluxo_2025_2026.json",
+                 "chapa20_2024.json", "lealdade_2022.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
 
 
@@ -170,6 +173,12 @@ def test_extracao_lista_oficial():
     P, ident = e.extrair(com_identidade=True)
     assert ident == dict(doc=e.DOC, inicial=e.INICIAL, raiz=e.RAIZ)        # lidos da capa e do termo, iguais aos registrados
     assert e.confere(P, ident) == [] and len(P) == 100 and sum(len(p["registros"]) for p in P) == 6590
+    # auditoria de 28/11/2026, achado 25: o encadeamento inicial sai dos dados da capa (não há chave), e o CSV que as análises leem é a extração
+    import csv, hashlib
+    assert hashlib.sha256(f"{e.DOC}|base 25/11/2026|emissão 27/11/2026 19h23|6590 sócios|102 páginas".encode()).hexdigest() == e.INICIAL
+    if e.CSV.exists():
+        no_csv = [(r["nome"], r["categoria"]) for r in csv.DictReader(open(e.CSV, encoding="utf-8", newline=""), delimiter=";")]
+        assert no_csv == [(r["nome"], r["cat"]) for p in P for r in p["registros"]]
     P[40]["registros"][0]["nome"] += "X"                      # uma letra a mais em um nome tem de quebrar a conferência
     assert e.confere(P)[0] == 42
 
@@ -197,6 +206,21 @@ def test_lista_oficial():
     assert mv["entraram"]["por_situacao_na_base"]["C"]["encerrado"] + mv["entraram"]["por_situacao_na_base"]["C"]["sem_contrato"] == 24
     assert o["de_2025_para_oficial"] == {"C": {"seguem": 872, "sairam": 1212}, "P": {"seguem": 582, "sairam": 500}, "I": {"seguem": 2942, "sairam": 54}}
     assert o["ativos_nov2025"]["C"]["na_2025_e_fora_da_oficial"] == 959
+    # auditoria de 28/11/2026: A71 (cobertura da base depois do caderno), A72 (nomes repetidos), A65 por linha, A62 por categoria
+    cb = o["cobertura_pos_caderno"]
+    assert cb["ultima_admissao_no_caderno"] == "2023-12-16"
+    assert cb["contribuintes_do_caderno_admitidos_jan_a_nov_2023"] == {"admitidos": 4270, "fora_da_base": 88}
+    assert cb["contribuintes_do_caderno_admitidos_1_a_16_dez_2023"] == {"admitidos": 24, "fora_da_base": 18}
+    assert cb["contribuintes_ativos_na_base"] == {"nomes": 2316, "no_caderno_2024": 2186, "fora_do_caderno_2024": 130}
+    sc = cb["sem_contrato_entre_contribuintes_da_oficial"]
+    assert sc == {"fora_de_2024_e_2025": {"n": 848, "sem_contrato": 464}, "no_caderno_ou_na_lista_2025": {"n": 1226, "sem_contrato": 9}}
+    assert o["nomes_repetidos_retirados"] == {"nomes": 42, "com_dois_ou_mais_cpfs_em_titulo_isento_ativo_na_base": 41,
+                                              "em_duas_linhas_na_lista_2025": 38, "em_duas_linhas_na_lista_2025_com_cpfs_diferentes": 38}
+    assert o["sem_contrato_por_categoria"]["REMIDO"] == {"n": 1699, "sem_contrato": 53}
+    assert sum(v["sem_contrato"] for k, v in o["sem_contrato_por_categoria"].items() if k not in ("PATRIMONIAIS", "CONTRIBUINTES")) == 87
+    assert {f: v["sairam"] for f, v in o["de_2025_para_oficial_por_linha"].items()} == {"C": 1212, "P": 503, "I": 94}
+    assert o["linhas_e_nomes"] == {"caderno_2024": {"linhas": 13535, "nomes_distintos": 13407}, "lista_2025": {"linhas": 6163, "nomes_distintos": 6115},
+                                   "listagem_0411": {"linhas": 6778, "nomes_distintos": 6732}, "lista_oficial": {"linhas": 6590, "nomes_distintos": 6586}}
     if isinstance(o["chapas_2026"], dict):
         assert (o["chapas_2026"]["chapa10"]["na_lista_oficial"], o["chapas_2026"]["chapa20"]["na_lista_oficial"]) == (164, 164)
 
@@ -210,6 +234,13 @@ def test_isentos_oficial():
     assert (r["nomes_novos_2026"], r["sem_titulo_isento_na_base"]) == (193, 153)
     assert r["nomes_novos_por_classe"] == {"sem_contrato": 86, "so_contrato_pagante": 67, "titulo_isento_na_base": 40}
     assert (f["entraram"], f["sairam"]) == (422, 54)
+    # auditoria de 28/11/2026, achado 4: o fluxo fecha na mesma unidade, em linhas e em nomes
+    u = r["fluxo_na_mesma_unidade"]
+    assert u["em_linhas"] == {"isentos_2025": 2996, "seguem": 2902, "entraram": 422, "sairam": 94, "isentos_2026": 3324}
+    assert u["em_nomes"] == {"isentos_2025": 2955, "seguem": 2901, "entraram": 422, "sairam": 54, "isentos_2026": 3323}
+    for v in u.values(): assert v["isentos_2025"] + v["entraram"] - v["sairam"] == v["isentos_2026"]
+    assert r["participacao_em_nomes"] == {"2024": {"aptos": 13407, "isentos": 3260}, "2025": {"aptos": 6115, "isentos": 2955}, "2026": {"aptos": 6586, "isentos": 3323}}
+    assert r["sem_titulo_por_categoria"]["Remido"] == 103
     assert r["categorias_2026"] == {"Benemérito": 164, "Subscritor": 1238, "Remido": 1699, "Proprietário": 223}
 
 

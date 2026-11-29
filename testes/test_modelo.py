@@ -30,6 +30,11 @@ def test_decomposicao():
     d = m.decomposicao_2025()["chapa20_menos_chapa30"]
     assert d["total"] == 58 and d["patrimonial_separado"] + d["contribuinte_separado"] == 56
     assert d["isentos"] + d["patrimonial_lista"] + d["contribuinte_lista"] == 2
+    # auditoria de 28/11/2026, achado 20: situação contra oposição somada e placar sem as urnas de voto em separado
+    D = m.decomposicao_2025()
+    assert D["situacao_menos_oposicao_somada"] == {"lista": -79, "separado": -1}
+    pl = lambda k: (D["placar"][k]["chapa20"], D["placar"][k]["chapa30"])
+    assert (pl("sem_urna_9"), pl("sem_urna_3"), pl("sem_urnas_3_e_9")) == ((647, 659), (669, 597), (521, 519))
 
 
 def test_taxas():
@@ -50,6 +55,26 @@ def test_projecao_lista_oficial():
     assert round(p["votantes"]) == 1263 and round(p["saldo"]) == 93
     assert m.projetar(.5, .5, .85, **m.OFICIAL)["saldo"] < 0
     assert sum(m.OFICIAL_2026.values()) == 6590
+
+
+def test_sensibilidade():
+    """A73 (auditoria de 28/11/2026): do que dependem o saldo de +93 e os 76% da lista oficial."""
+    import json
+    cz = json.loads((RAIZ / "dados" / "cruzamentos.json").read_text(encoding="utf-8"))["ativos_nov2025"]
+    assert m.ATIVOS_FORA_LISTA_2025 == {f: cz[f]["nomes"] - cz[f]["na_lista_2025"] for f in "PC"}       # 758 e 670 saem de dados/
+    z = m.zero; kw = m.OFICIAL; opp = m.projetar(.5, **kw)["oposicao"]
+    t = z(lambda t: m.projetar(.5, transferencia=t, **kw)["saldo"], 0, 1)
+    assert round(100 * (1 - t), 1) == 13.8 and round(opp * (1 - t)) == 93
+    t = z(lambda t: m.projetar(.5, transferencia=t, perdido_migra=True, **kw)["saldo"], 0, 1)
+    assert round(100 * (1 - t), 1) == 6.9 and round(opp * (1 - t)) == 46
+    assert round(100 * z(lambda d: m.projetar(.5, desloc=d, **kw)["saldo"], 0, .5), 1) == 3.7
+    assert round(m.projetar(.5, **kw)["grupo"]) == 245 and round(100 * z(lambda y: m.projetar(.5, None, y, **kw)["saldo"], 0, 1)) == 79
+    assert len({round(m.projetar(.5, **{**kw, "grupo": n})["saldo"], 6) for n in (0, 473, 932, 2074)}) == 1      # o tamanho do grupo não entra
+    assert round(m.projetar(.5, separado_c=251, **kw)["saldo"]) == 46 and round(m.projetar(.5, separado_c=251, separado_p=305, **kw)["saldo"]) == 94
+    p = [m.simular(n=4000, desvio=d, **kw)["prob_oposicao_frente"] for d in (.02, .05, .08, .12)]
+    assert p[0] > .9 and .72 < p[1] < .80 and p[3] < .66 and p == sorted(p, reverse=True)
+    s = json.loads((RAIZ / "dados" / "modelo.json").read_text(encoding="utf-8"))["lista_oficial"]["sensibilidade"]
+    assert s["transferencia_que_zera_o_saldo"]["votos"] == 93 and s["grupo_no_ponto_central"]["votos_que_mudam_de_lado"] == 46
 
 
 def test_simulacao():

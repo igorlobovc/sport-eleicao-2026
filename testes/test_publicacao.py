@@ -53,13 +53,19 @@ def test_dossie_numeros():
     pj = slide("projecao")
     assert f"sai {round(c['saldo'])} votos à frente" in pj and f">{round(c['oposicao'])}<" in pj and f">{round(c['situacao'])}<" in pj
     assert f"{round(100 * sim['prob_oposicao_frente'])}% das simulações" in pj
+    se = MOD["sensibilidade"]; g = se["grupo_no_ponto_central"]            # A73: os 76% com o desvio que os produz, e o que zera o saldo
+    assert f"{round(100 * se['oposicao_a_frente_por_desvio']['0.12'])}%" in pj
     assert all(f"<td>{br(m.OFICIAL_2026[f])}</td>" in pj for f in "IPC")
     v = slide("virada")
-    assert f"Bastam {vir['80']} eleitores" in v and f"bastam {vir['90']}." in v and f"dos {m.GRUPO_OFICIAL} Contribuintes" in v
+    assert "Bastam" not in v and f"{g['comparecem']} dos {m.GRUPO_OFICIAL}" in v and f"{g['votos_que_mudam_de_lado']} votos" in v and f"dos {m.GRUPO_OFICIAL} Contribuintes" in v
     num = lambda x: ("+" if x > 0 else "−") + str(abs(x))
     assert all(f">{num(x)}</p>" in v for linha in MOD["grade_saldo"].values() for x in linha.values())
-    assert f"A folga é de {round(c['saldo'])} votos.<br>{vir['80']} eleitores bastam" in slide("fecho")
-    assert f"0 → {sit['sem_contrato']}</p>" in slide("numeros")
+    assert f"A folga é de {round(c['saldo'])} votos.<br>{g['votos_que_mudam_de_lado']} votos que mudem de lado a zeram" in slide("fecho")
+    cmp24 = json.loads((RAIZ / "dados" / "comparacao_listas.json").read_text(encoding="utf-8"))["2024"]["por_faixa"]["C"]
+    pct = lambda a, b: f"{100 * a / b:.1f}%".replace(".", ",")
+    assert "0 → " not in slide("numeros")                     # o zero de 2025 é de construção (A31)
+    assert f"{pct(cmp24['sem_contrato'], cmp24['aptos'])} → {pct(sit['sem_contrato'], m.OFICIAL_2026['C'])}</p>" in slide("numeros")
+    assert "556 de 1.683" not in slide("canal") and "556 de 1.685" in slide("canal")      # A10: soma das urnas
     assert f"{sit['ativo']} com plano ativo · {sit['inadimplente']} inadimplentes · {sit['encerrado']} com contrato encerrado · {sit['sem_contrato']} sem nenhum contrato" in slide("listagem")
     of = slide("oficial")
     assert f"<b>{br(lo['documento']['linhas'])}</b>" in of and f"<b>{sit['encerrado'] + sit['sem_contrato']}</b>" in of

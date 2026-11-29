@@ -80,6 +80,15 @@ def main(oficial: bool = False) -> dict:
         cobertura_base=dict(isentos_2024=len(n_i24), com_titulo_isento_na_base=len(n_i24 & {r["nome"] for r in base if r["faixa"] == "I"})),
     )
     out["linhas_e_nomes_2026"] = dict(linhas=len(i26), nomes_distintos=len(s26))
+    # auditoria de 28/11/2026, achado 4: o fluxo acima é por nome e o estoque é em linhas (2.996 + 422 - 54 não dá 3.324).
+    # Aqui, as duas contas na mesma unidade. Em linhas, por multiconjunto de nomes; em nomes, por conjunto.
+    c25 = collections.Counter(r["nome"] for r in l25 if f25[r["nome"]] == "I"); c26 = collections.Counter(r["nome"] for r in i26)
+    seguem = sum(min(v, c26[n]) for n, v in c25.items())
+    out["fluxo_na_mesma_unidade"] = dict(
+        em_linhas=dict(isentos_2025=sum(c25.values()), seguem=seguem, entraram=len(i26) - seguem, sairam=sum(c25.values()) - seguem, isentos_2026=len(i26)),
+        em_nomes=dict(isentos_2025=len(c25), seguem=len(set(c25) & set(c26)), entraram=len(set(c26) - set(c25)), sairam=len(set(c25) - set(c26)), isentos_2026=len(c26)))
+    nomes = lambda L, fx: (len({r["nome"] for r in L}), len({r["nome"] for r in L if fx(r) == "I"}))
+    out["participacao_em_nomes"] = {a: dict(aptos=t, isentos=i) for a, (t, i) in (("2024", nomes(cad, lambda r: r["faixa"])), ("2025", nomes(l25, lambda r: f25[r["nome"]])), ("2026", nomes(l26, lambda r: r["faixa"])))}
     (c.RAIZ / "dados" / ("isentos_oficial.json" if oficial else "isentos.json")).write_text(json.dumps(c.mascarar(out), ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 

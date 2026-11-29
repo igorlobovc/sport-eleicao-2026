@@ -28,6 +28,32 @@
   }
  },
  "decomposicao_2025": {
+  "situacao_menos_oposicao_somada": {
+   "lista": -79,
+   "separado": -1
+  },
+  "placar": {
+   "todas_as_urnas": {
+    "chapa20": 795,
+    "chapa30": 737,
+    "chapa10": 138
+   },
+   "sem_urna_9": {
+    "chapa20": 647,
+    "chapa30": 659,
+    "chapa10": 115
+   },
+   "sem_urna_3": {
+    "chapa20": 669,
+    "chapa30": 597,
+    "chapa10": 104
+   },
+   "sem_urnas_3_e_9": {
+    "chapa20": 521,
+    "chapa30": 519,
+    "chapa10": 81
+   }
+  },
   "chapa20_menos_chapa30": {
    "isentos": -95,
    "patrimonial_lista": -30,
@@ -426,6 +452,36 @@
     "50": -229,
     "65": -339,
     "80": -450
+   }
+  },
+  "sensibilidade": {
+   "oposicao_a_frente_por_desvio": {
+    "0.02": 0.934,
+    "0.05": 0.763,
+    "0.08": 0.676,
+    "0.12": 0.619
+   },
+   "transferencia_que_zera_o_saldo": {
+    "perdido_se_abstem": 0.862,
+    "votos": 93,
+    "perdido_vai_para_a_situacao": 0.931,
+    "votos_que_mudam_de_lado": 46
+   },
+   "deslocamento_comum_que_zera_o_saldo": 0.037,
+   "grupo_no_ponto_central": {
+    "comparecem": 245,
+    "parte_na_situacao": 0.598,
+    "parte_na_situacao_que_zera_o_saldo": 0.79,
+    "votos_que_mudam_de_lado": 46
+   },
+   "saldo_por_tamanho_do_grupo": {
+    "0": 93.0,
+    "932": 93.0,
+    "2074": 93.0
+   },
+   "saldo_com_voto_em_separado_como_em_2025": {
+    "so_urna_9": 46,
+    "urnas_3_e_9": 94
    }
   }
  }

@@ -136,3 +136,22 @@
 - `src/extrair_lista_oficial.py` lê o código do documento e os hashes do próprio PDF, para servir à lista definitiva.
 - `docs/publicacao.md` e `docs/prompts_claude_code.md`.
 
+
+## 2026-11-28 · resposta à auditoria matemática
+
+Auditoria em `revisoes/2026-11-28_claude-code_auditoria-matematica.md` (48 achados), respondida ponto a ponto no próprio arquivo. O que mudou de resultado:
+
+- **A62 e A64 rebaixadas.** As contagens (473 e 464 sem contrato) se refazem, mas a base só foi conferida contra admitidos até 16/12/2023 e os dados indicam que não guarda quem entrou depois: para um apto admitido entre 17/12/2023 e 12/12/2024, não ter contrato na base é o esperado. Nova **A71** com os números: 18 de 24 Contribuintes admitidos de 1 a 16/12/2023 estão fora da base (contra 88 de 4.270 de janeiro a novembro); só 130 dos 2.316 Contribuintes ativos estão fora do caderno; os sem contrato são 464 de 848 fora das duas listas e 9 de 1.226 dos demais.
+- **"0 → 473" sai.** O zero de 2025 é de construção (A31, limite novo). A comparação que mede é 2024 contra 2026: 2,2% contra 22,8%.
+- **A07 corrigida:** 496 (435 sem nome parecido na base), pela mesma conta de A62 (411). O "piso 420" usava outra fórmula e não tinha teste. Nenhum dos dois é piso.
+- **A61, A69 e nova A72:** as 42 linhas de nome repetido retiradas entre 04/11 e 27/11 podem ser pessoas diferentes: 41 dos 42 nomes têm dois títulos isentos ativos com CPF mascarado diferente na base. O fluxo de Isentos passa a ser dado nas duas unidades e fecha nas duas: em nomes, 2.955 + 422 − 54 = 3.323; em linhas, 2.996 + 422 − 94 = 3.324.
+- **A65:** saídas de 2025 para a oficial também por linha (1.809: 1.212, 503 e 94), como máximo.
+- **A10:** 556 de 1.685 (soma das urnas), não de 1.683 (Ata), no painel e no dossiê.
+- **A12 e A50:** situação contra oposição somada (−79 na lista, −1 em separado) e placar sem a urna 9, sem a urna 3 e sem as duas (521 a 519). O voto em separado teve a composição da lista (p de 0,95).
+- **A67, A19 e nova A73:** os 76% não são probabilidade; vão de 93% a 62% conforme o desvio escolhido. O saldo de +93 zera com 13,8% de abstenção ou 6,9% de migração do voto das Chapas 10 e 30, ou com 3,7 p.p. de deslocamento. "Bastam 236" sai: no ponto central já comparecem 245 do grupo; o saldo zera se votarem 79% na situação (46 votos mudam de lado).
+- **A47** passa a estimativa. **A30** deixa de dizer que a gestão "criou" Isentos. **A70** deixa de ler "tocou pouco". **A60, A66, A36, A42** ganham limite.
+- Premissas: 9b nova (o voto na Chapa 20 de 2025 vai inteiro para a situação de 2026); 1, 2, 4, 10, 13 e 14 revistas.
+- `docs/pedidos.md` e a aba Pedidos do painel: números da lista oficial (473, 464 de 848, 153) no lugar dos de 04/11 (895, 489, 150); o grupo A deixa de ser medido pela origem.
+- Código: `src/lista_oficial.py` (cobertura depois do caderno, sem contrato por categoria, nomes repetidos, saídas por linha), `src/isentos.py` (fluxo na mesma unidade), `src/modelo.py` (`sensibilidade`, `transferencia`, `separado_p`, desvio como parâmetro, placar sem as urnas de separado). `dados/csv/`: as tabelas da listagem de 04/11 passam a dizer isso no rótulo. Pasta antiga `dossie/slides/` removida (o PDF e os testes usam `dossie/project/`).
+- Testes: 32 (um novo, `test_sensibilidade`; os demais ganharam asserções; a máscara "menos de 5" passa a ser conferida em 8 JSON).
+- Em aberto, à espera de dado: contratos iniciados depois de 01/12/2023 na exportação do sistema; CPF mascarado ou matrícula na lista oficial; caderno do voto em separado de 2025; motivo de cada saída e entrada entre 04/11 e 27/11.

@@ -97,5 +97,35 @@
  "linhas_e_nomes_2026": {
   "linhas": 3365,
   "nomes_distintos": 3322
+ },
+ "fluxo_na_mesma_unidade": {
+  "em_linhas": {
+   "isentos_2025": 2996,
+   "seguem": 2941,
+   "entraram": 424,
+   "sairam": 55,
+   "isentos_2026": 3365
+  },
+  "em_nomes": {
+   "isentos_2025": 2955,
+   "seguem": 2902,
+   "entraram": 420,
+   "sairam": 53,
+   "isentos_2026": 3322
+  }
+ },
+ "participacao_em_nomes": {
+  "2024": {
+   "aptos": 13407,
+   "isentos": 3260
+  },
+  "2025": {
+   "aptos": 6115,
+   "isentos": 2955
+  },
+  "2026": {
+   "aptos": 6732,
+   "isentos": 3322
+  }
  }
 }

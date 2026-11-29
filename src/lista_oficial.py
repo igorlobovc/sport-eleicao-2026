@@ -92,6 +92,42 @@ def main() -> dict:
                        piso=len(alvo) - round(ra * len(alvo)))
     out["sensibilidade_nome"] = sens
 
+    # ---- auditoria de 28/11/2026 (revisoes/2026-11-28_claude-code_auditoria-matematica.md)
+    # achados 8 e 9: a base só foi conferida contra admitidos até 16/12/2023; o que ela guarda de quem entrou depois?
+    from datetime import date
+    def fora_da_base(a, b):
+        r = [k for k in K if k["faixa"] == "C" and k["adm"] and a <= k["adm"] <= b]
+        return dict(admitidos=len(r), fora_da_base=sum(1 for k in r if k["nome"] not in bn))
+    loC = [x for x in LO if x["faixa"] == "C"]
+    dentro = [x for x in loC if origem(x["nome"]) != "nem_2024_nem_2025"]
+    out["cobertura_pos_caderno"] = dict(
+        ultima_admissao_no_caderno=str(max(k["adm"] for k in K if k["adm"])),
+        contribuintes_do_caderno_admitidos_jan_a_nov_2023=fora_da_base(date(2023, 1, 1), date(2023, 11, 30)),
+        contribuintes_do_caderno_admitidos_1_a_16_dez_2023=fora_da_base(date(2023, 12, 1), date(2023, 12, 16)),
+        contribuintes_ativos_na_base=dict(nomes=len(atv["C"]), no_caderno_2024=len(atv["C"] & set(kn)), fora_do_caderno_2024=len(atv["C"] - set(kn))),
+        sem_contrato_entre_contribuintes_da_oficial=dict(
+            fora_de_2024_e_2025=dict(n=len(novos_c := [x for x in loC if origem(x["nome"]) == "nem_2024_nem_2025"]), sem_contrato=sum(1 for x in novos_c if x["nome"] not in bn)),
+            no_caderno_ou_na_lista_2025=dict(n=len(dentro), sem_contrato=sum(1 for x in dentro if x["nome"] not in bn))))
+    # achados 11 e 30: sem contrato por categoria; o Remido (categoria fechada a sócio novo) dá um teto para grafia + cobertura
+    cats = collections.Counter(x["cat"] for x in LO); sem = collections.Counter(x["cat"] for x in LO if x["nome"] not in bn)
+    out["sem_contrato_por_categoria"] = {k: dict(n=cats[k], sem_contrato=sem[k]) for k in cats}
+    # achado 12: as linhas de nome repetido retiradas entre 04/11 e 27/11 eram a mesma pessoa?
+    nomes_rep = sorted({x["nome"] for x in repet})
+    cpf_isento = collections.defaultdict(set); cpf25 = collections.defaultdict(set); lin25 = collections.Counter(x["nome"] for x in L25)
+    for b in B:
+        if b["ativo"] and b["faixa"] == "I" and b["cpf_meio"]: cpf_isento[b["nome"]].add(b["cpf_meio"])
+    for x in L25: cpf25[x["nome"]].add(x["cpf_meio"])
+    out["nomes_repetidos_retirados"] = dict(
+        nomes=len(nomes_rep),
+        com_dois_ou_mais_cpfs_em_titulo_isento_ativo_na_base=sum(1 for n in nomes_rep if len(cpf_isento[n]) >= 2),
+        em_duas_linhas_na_lista_2025=sum(1 for n in nomes_rep if lin25[n] >= 2),
+        em_duas_linhas_na_lista_2025_com_cpfs_diferentes=sum(1 for n in nomes_rep if lin25[n] >= 2 and len(cpf25[n]) >= 2))
+    # achados 2 e 4: 2025 -> oficial por linha (multiconjunto): quando só um de dois homônimos segue, o outro conta como saída
+    c25f = collections.Counter((faixa25(x["nome"]), x["nome"]) for x in L25)
+    out["de_2025_para_oficial_por_linha"] = {f: dict(linhas_2025=sum(v for (g, _), v in c25f.items() if g == f),
+                                                    sairam=sum(max(0, v - co[n]) for (g, n), v in c25f.items() if g == f)) for f in "CPI"}
+    out["linhas_e_nomes"] = {a: dict(linhas=len(L), nomes_distintos=len({x["nome"] for x in L})) for a, L in (("caderno_2024", K), ("lista_2025", L25), ("listagem_0411", L26), ("lista_oficial", LO))}
+
     # ---- chapas de 2026: integrantes eletivos localizados na lista oficial
     try:
         import chapas_2026 as ch

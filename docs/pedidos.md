@@ -1,6 +1,6 @@
 # Pedidos para isolar o voto fabricado
 
-Versão de 16/11/2026, 18h. Mesma versão na aba Pedidos do painel e no [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit).
+Versão de 16/11/2026, 18h, com os números medidos atualizados em 28/11/2026 para a lista oficial (resposta à auditoria matemática). Mesma versão na aba Pedidos do painel; o [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit) e os rascunhos das petições ainda estão na versão de 16/11.
 
 O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. Antes da eleição: identificar os grupos de risco, provar o volume e pôr cada grupo em urna própria. Quem quiser mobilizar esse voto terá de fazê-lo à vista, numa urna que se impugna inteira.
 
@@ -8,8 +8,8 @@ O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. A
 
 | Grupo | Quem é | Critério objetivo | O que já está medido |
 |---|---|---|---|
-| A | Sem 24 meses de casa | Admissão ou início do plano atual depois de 12/12/2024 | 895 Contribuintes da listagem não estão no caderno de 2024 nem na lista de 2025; 489 deles não têm contrato na base de 29/11/2025 |
-| B | Novos isentos | Título isento cadastrado ou transferido desde 19/12/2025 | 150 titulares de 2026 não tinham título isento na base de 29/11/2025 |
+| A | Sem 24 meses de casa | Menos de 24 meses de sócio somados até 12/12/2026 (a consulta de aptidão do clube fala em dois anos "corrido ou alternado") | Sem medida direta: a lista oficial não traz data de admissão. Na base de 29/11/2025, 473 dos 2.074 Contribuintes da lista oficial não têm contrato (A62); 464 deles estão entre os 848 fora do caderno de 2024 e da lista de 2025 (A64). Estar fora das duas listas não é indício por si, e a base pode não guardar quem entrou depois de 16/12/2023 (A71) |
+| B | Novos isentos | Título isento cadastrado ou transferido desde 19/12/2025 | 153 nomes isentos da lista oficial não têm título isento na base de 29/11/2025; 103 são Remidos (A69) |
 | C | Regularizados depois do prazo | Apto pela regra da Portaria 002/2026-CE | O parecer traz 207, sob tarja: uso interno, até a Comissão entregar o documento inteiro |
 | D | Novembro pago por terceiro | Mensalidade de novembro quitada por CPF diferente do titular ou por CNPJ | Sem medida: nenhuma base mostra quem pagou |
 
@@ -48,7 +48,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
 ### Pedido 1. Lista oficial em planilha, com admissão, início do plano e regra de aptidão
 
 - Grupos: A, C
-- Lógica: A listagem provisória só traz nome e categoria. Com data de admissão, início do plano e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 895 Contribuintes que não estavam em 2024 nem em 2025.
+- Lógica: A listagem provisória só traz nome e categoria. Com data de admissão, início do plano e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 473 Contribuintes da lista oficial sem contrato na base de 29/11/2025 e os 42 nomes de Isento que perderam uma linha entre 04/11 e 27/11 (A62, A72).
 - Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/1J-ESFm0jdaKko08rA-g80BRphkaaq8Ms/view) da Comissão.
 - Objeto: Lista de sócios aptos em planilha, com a regra de aptidão de cada sócio.
 - Requer:
@@ -81,7 +81,7 @@ Dados para identificar e contar cada grupo. Protocolar agora, uma petição por 
 ### Pedido 4. Ordem à ticketeira: retratos e janelas
 
 - Grupos: A, D
-- Lógica: Compara os aptos de 2025, a última posição da Imply e a primeira da BaladApp, e conta pagamento por terceiro. É o que prova entrada em massa: cadastros criados e quitações concentradas por dia.
+- Lógica: Compara os aptos de 2025, a última posição da Imply e a primeira da BaladApp, e conta pagamento por terceiro. É o que permite contar entradas: cadastros criados e quitações por dia.
 - Fundamento: Estatuto, arts. 107 e 110; [parecer](https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf) anexo à Portaria 002, itens 1, 2 e 6.
 - Objeto: Entrega, pelas empresas que operam ou operaram o sistema de sócios, dos retratos e das janelas do Anexo A.
 - Requer:
@@ -119,7 +119,7 @@ Não espera a etapa 1: a Comissão já tem o dado de cada grupo. As 18 seções 
 ### Pedido 7. Mensalidade de novembro paga só pelo titular
 
 - Grupos: D
-- Lógica: A mensalidade de novembro vence em 10/12, dois dias antes do voto, e a regra de 2026 não repete a proibição de 2024. É a janela para quitar em lote. Se a Comissão não restringir, que conte e separe.
+- Lógica: A mensalidade de novembro vence em 10/12, dois dias antes do voto, e a regra de 2026 não repete a proibição de 2024. É a janela em que quitar em lote é possível. Se a Comissão não restringir, que conte e separe.
 - Fundamento: [Portaria 050/2024](https://sportrecife.com.br/wp-content/uploads/2024/11/Portaria-no-050.2024-PREXEC-calendario-e-normas-regulamentares-Eleicao-bienio-2025-2026-rev-14112024-assinado-final-1.pdf), arts. 4º e 7º, §1º, que dizia “terminantemente proibido”; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que não repete a regra; Estatuto, art. 107.
 - Objeto: Pagamento da mensalidade de novembro por terceiros.
 - Requer:
@@ -151,7 +151,7 @@ Regras do dia da votação, para que a impugnação seja por urna e com registro
 ### Pedido 9. Voto em separado e controle da lista até 12/12
 
 - Grupos: todos
-- Lógica: Em 2025, 556 votos foram em separado. Toda inclusão depois de 27/11 fica registrada antes de a urna abrir, e cada voto em separado tem matrícula e motivo.
+- Lógica: Em 2025, 556 dos 1.685 votos apurados por urna foram em separado, com a mesma composição do voto na lista (A50); só o registro de cada caso diz por quê. Toda inclusão depois de 27/11 fica registrada antes de a urna abrir, e cada voto em separado tem matrícula e motivo.
 - Fundamento: [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), art. 7º, §3º, e art. 13; [Código Eleitoral, art. 147, §§1º e 2º](https://www.legjur.com/legislacao/nivel/lei_00047371965/-capitulo-iv-do-ato-de-votar), por analogia.
 - Objeto: Regra e registro do voto em separado e das alterações da lista entre 27/11 e 12/12/2026.
 - Requer:
