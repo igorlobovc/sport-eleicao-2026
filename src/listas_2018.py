@@ -1,9 +1,10 @@
 """Listas de sócios de 2018 contra a lista oficial de 27/11/2026: quem já era sócio, em que categoria,
-e a linha de votante que traz a marca de falecido no nome. Grava dados/listas_2018.json.
+a idade dos Isentos pelo nascimento de 2018 e a linha de votante que traz a marca de falecido no nome. Grava dados/listas_2018.json.
 Cruzamento por nome exato, como nos outros scripts. Não imprime nem grava dado pessoal.
 Uso: python3 src/listas_2018.py"""
 from __future__ import annotations
 import collections, json, random, sys
+from datetime import date
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import carregar as c
@@ -114,6 +115,25 @@ def main() -> dict:
             fora_de_2024_e_2025=dict(n=len(nv), com_o_nome_em_2018=sum(1 for x in nv if x["nome"] in em18)),
             sem_contrato_na_base=dict(n=len(sc), com_o_nome_em_2018=sum(1 for x in sc if x["nome"] in em18)))
     out["lista_oficial_nas_listas_de_2018"] = of
+
+    # ---- idade dos Isentos da lista oficial no dia da eleição, pelo nascimento das linhas de Isentos de 2018
+    DIA = date(2026, 12, 12)
+    idade = lambda d: DIA.year - d.year - ((DIA.month, DIA.day) < (d.month, d.day))
+    nasc = collections.defaultdict(set)
+    for s in S18:
+        if s["faixa"] == "I" and s["nasc"]: nasc[s["nome"]].add(s["nasc"])
+    um = [(x, next(iter(nasc[x["nome"]]))) for x in iso if len(nasc.get(x["nome"], ())) == 1]
+    cem = [(x, d) for x, d in um if idade(d) >= 100]
+    todos = [idade(next(iter(v))) for v in nasc.values() if len(v) == 1]
+    out["idade_dos_isentos_da_oficial"] = dict(
+        dia=str(DIA), linhas_de_isentos=len(iso), com_nascimento_unico_em_2018=len(um),
+        com_mais_de_uma_data_em_2018=sum(1 for x in iso if len(nasc.get(x["nome"], ())) > 1),
+        por_idade={"ate_89": sum(1 for _, d in um if idade(d) <= 89), "de_90_a_99": sum(1 for _, d in um if 90 <= idade(d) <= 99),
+                   "de_100_a_109": sum(1 for _, d in um if 100 <= idade(d) <= 109), "110_ou_mais": sum(1 for _, d in um if idade(d) >= 110)},
+        menos_de_18=sum(1 for _, d in um if idade(d) < 18),
+        com_100_ou_mais=dict(n=len(cem), no_caderno_2024=sum(1 for x, _ in cem if x["nome"] in kn),
+                             com_data_em_01_01=sum(1 for _, d in cem if (d.day, d.month) == (1, 1)), com_ano_1900=sum(1 for _, d in cem if d.year == 1900)),
+        isentos_das_listas_de_2018=dict(nomes_com_nascimento_unico=len(todos), com_100_ou_mais=sum(1 for i in todos if i >= 100)))
 
     # ---- a marca de falecido escrita no nome
     listas = (("caderno_2024", K), ("lista_2025", L25), ("listagem_0411", L26), ("lista_oficial", LO))

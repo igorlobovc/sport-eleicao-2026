@@ -84,7 +84,7 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
     for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json", "isentos_oficial.json", "lista_oficial_2026.json", "fluxo_2025_2026.json",
-                 "chapa20_2024.json", "lealdade_2022.json", "listas_2018.json"):
+                 "chapa20_2024.json", "lealdade_2022.json", "listas_2018.json", "idade_minima.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
 
 
@@ -245,7 +245,7 @@ def test_isentos_oficial():
 
 
 def test_listas_2018():
-    """A74 a A77: listas de sócios de 2018 contra a lista oficial, e a marca de falecido escrita no nome."""
+    """A74 a A78: listas de sócios de 2018 contra a lista oficial, a idade pelo nascimento de 2018 e a marca de falecido escrita no nome."""
     import carregar, listas_2018
     if not all((carregar.FONTES / a).exists() for a in carregar.ARQUIVOS_2018 + ("lista_oficial_2026.csv",)): pytest.skip("fonte fora do repositório")
     r = listas_2018.main(); l, of, f = r["listas_2018"], r["lista_oficial_nas_listas_de_2018"], r["marca_de_falecido_no_nome"]
@@ -269,6 +269,11 @@ def test_listas_2018():
     assert (e["n"], e["ja_isento_em_2018"], e["so_como_pagante"], e["fora_das_listas_de_2018"]) == (422, 202, 49, 171)
     assert of["contribuintes"] == {"fora_de_2024_e_2025": {"n": 848, "com_o_nome_em_2018": 187}, "sem_contrato_na_base": {"n": 473, "com_o_nome_em_2018": 53}}
     assert of["patrimoniais"]["fora_de_2024_e_2025"] == {"n": 326, "com_o_nome_em_2018": 185}
+    i = r["idade_dos_isentos_da_oficial"]                                                                                    # A78
+    assert (i["linhas_de_isentos"], i["com_nascimento_unico_em_2018"], i["menos_de_18"]) == (3324, 1932, 0)
+    assert i["por_idade"] == {"ate_89": 1754, "de_90_a_99": 127, "de_100_a_109": 41, "110_ou_mais": 10}
+    assert i["com_100_ou_mais"] == {"n": 51, "no_caderno_2024": 51, "com_data_em_01_01": 0, "com_ano_1900": 0}
+    assert i["isentos_das_listas_de_2018"] == {"nomes_com_nascimento_unico": 2335, "com_100_ou_mais": 64}
     m = f["linhas_com_a_marca"]                                                                                               # A74: a contagem é menor que 5 e não se escreve
     assert 0 < m["caderno_2024"] == m["lista_2025"] == m["listagem_0411"] < 5 and m["lista_oficial"] == 0 and f["mesmas_linhas_em_2024_2025_e_0411"]
     s = f["mesmo_nome_sem_a_marca"]
@@ -278,6 +283,16 @@ def test_listas_2018():
     b = f["na_base_de_29_11_2025"]
     assert (b["linhas_com_a_marca"], b["nomes_com_a_marca"], b["mesmo_nome_sem_a_marca"]) == (11, 8, 0) and b["dessas_com_titulo_isento_ativo"] == b["das_que_estao_nas_listas_de_votantes"] == m["listagem_0411"]
     assert carregar.mascarar(r) == json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))
+
+
+def test_idade_minima():
+    """A80: a base não permite medir a regra dos 18 anos no dia da eleição (A79)."""
+    import carregar, idade_minima
+    if not (carregar.FONTES / "lista_oficial_2026.csv").exists(): pytest.skip("fonte fora do repositório")
+    r = idade_minima.main()
+    assert r["base"] == {"contratos": 65065, "com_nascimento": 1599, "todos_nascidos_de_2000_em_diante": True}
+    assert r["isentos_da_lista_oficial"] == {"linhas": 3324, "nome_com_nascimento_na_base": 95, "que_daria_menos_de_18": 82, "desses_com_admissao_no_caderno_2024_anterior_ao_nascimento": 75}
+    assert carregar.mascarar(r) == json.loads((RAIZ / "dados" / "idade_minima.json").read_text(encoding="utf-8"))
 
 
 def test_csv_em_dia():

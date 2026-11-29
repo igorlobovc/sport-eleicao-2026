@@ -1,0 +1,14 @@
+{
+ "dia": "2026-12-12",
+ "base": {
+  "contratos": 65065,
+  "com_nascimento": 1599,
+  "todos_nascidos_de_2000_em_diante": true
+ },
+ "isentos_da_lista_oficial": {
+  "linhas": 3324,
+  "nome_com_nascimento_na_base": 95,
+  "que_daria_menos_de_18": 82,
+  "desses_com_admissao_no_caderno_2024_anterior_ao_nascimento": 75
+ }
+}

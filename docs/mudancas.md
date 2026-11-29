@@ -172,4 +172,16 @@ Duas dúvidas da campanha que o registro não cobria: o eleitor que aparecia com
 - Painel e dossiê: só o registro de afirmações (77; 54 confirmadas) e os contadores.
 - `docs/pedidos.md`: duas propostas em revisão, fora da contagem de pedidos: histórico de cadastro dos títulos com marca de falecimento e correspondência entre gestão e Comissão.
 - Revisão: a sessão do projeto no claude.ai refez A74, A75 e A76 fora desta pasta em 29/11 e os números batem; A77 não foi refeita. Falta a revisão do outro lado (Codex ou ChatGPT) antes de `main`.
-- Propostas ainda não registradas, à espera de decisão: idade dos Isentos pelo nascimento das planilhas de 2018; regra dos 18 anos no dia da eleição e soma do tempo do plano anterior (nota do clube de 12/10/2026).
+
+
+## 2026-11-29 · idade, 18 anos e soma do tempo do plano anterior
+
+Registro autorizado pelo Igor em 29/11, depois da conferência da sessão do projeto no claude.ai.
+
+- **A78, nova, estimativa:** idade dos Isentos da lista oficial em 12/12/2026, pelo nascimento das linhas de Isentos das listas de 2018. Das 3.324 linhas, 1.932 têm data: 127 de 90 a 99 anos, 41 de 100 a 109 e 10 de 110 ou mais. Idade não prova óbito; os 51 com 100 anos ou mais já estavam todos no caderno de 2024. Origem das planilhas não validada.
+- **A79, nova, documento:** a nota do clube de 12/10/2026 exige 18 anos no dia da eleição e dois anos de sócio contados no tempo total. É notícia, não portaria.
+- **A80, nova, não verificada:** nenhuma fonte mede a idade mínima. A base traz nascimento em 1.599 dos 65.065 contratos, todos de 2000 em diante; para 75 dos 82 Isentos em que a data daria menos de 18 anos, a admissão no caderno de 2024 é anterior a ela.
+- **A81, nova, documento:** a mesma nota diz que o tempo de sócio do plano anterior é somado ao do plano refeito na transição de sistema. Liga o pedido 1 ao item T3 do Anexo A.
+- Código: `src/idade_minima.py` e `dados/idade_minima.json`; a idade entra em `src/listas_2018.py`. Teste novo `test_idade_minima` (34 no total); a máscara "menos de 5" passa a ser conferida em 10 JSON.
+- Painel e dossiê: só o registro de afirmações (81; 56 confirmadas) e os contadores.
+- Sem revisão do outro lado ainda.

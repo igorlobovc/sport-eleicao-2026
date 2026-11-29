@@ -106,7 +106,7 @@ ARQUIVOS_2018 = ("socios_2018_geral.xlsx", "socios_2018_especiais.xlsx", "socios
 
 
 def socios_2018(pasta: Path | None = None, repetidas: bool = False) -> list[dict]:
-    """Listas de sócios de 2018 (título, nome, categoria, admissão), com admissões até 28/11/2017.
+    """Listas de sócios de 2018 (título, nome, categoria, admissão, nascimento), com admissões até 16/12/2017.
     A planilha de especiais repete os títulos da geral: por padrão sai uma linha por título + nome.
     Linha sem categoria de sócio é cabeçalho repetido dentro da planilha e fica de fora."""
     import openpyxl
@@ -117,7 +117,7 @@ def socios_2018(pasta: Path | None = None, repetidas: bool = False) -> list[dict
         for r in ws.iter_rows(values_only=True):
             if col is None:
                 cab = [norm(v) for v in r]
-                if "NOME" in cab: col = {k: cab.index(k) if k in cab else next(i for i, v in enumerate(cab) if v.startswith(k)) for k in ("TITULO", "NOME", "CATEGORIA", "ADMISS")}
+                if "NOME" in cab: col = {k: cab.index(k) if k in cab else next(i for i, v in enumerate(cab) if v.startswith(k)) for k in ("TITULO", "NOME", "CATEGORIA", "ADMISS", "NASC")}
                 continue
             nome = r[col["NOME"]]
             cat = str(r[col["CATEGORIA"]] or "").strip().upper()
@@ -125,7 +125,7 @@ def socios_2018(pasta: Path | None = None, repetidas: bool = False) -> list[dict
             chave = (str(r[col["TITULO"]]).strip(), norm(nome))
             if chave in visto and not repetidas: continue
             visto.add(chave)
-            out.append(dict(nome=norm(nome), tok=tokens(nome), cat=cat, faixa=faixa(cat), adm=_data(r[col["ADMISS"]]), arquivo=arq))
+            out.append(dict(nome=norm(nome), tok=tokens(nome), cat=cat, faixa=faixa(cat), adm=_data(r[col["ADMISS"]]), nasc=_data(r[col["NASC"]]), arquivo=arq))
     return out
 
 

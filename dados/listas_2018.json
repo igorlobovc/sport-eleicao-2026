@@ -153,9 +153,9 @@
   },
   "nomes_isentos_que_entraram_desde_2025": {
    "n": 422,
+   "so_como_pagante": 49,
    "fora_das_listas_de_2018": 171,
-   "ja_isento_em_2018": 202,
-   "so_como_pagante": 49
+   "ja_isento_em_2018": 202
   },
   "contribuintes": {
    "fora_de_2024_e_2025": {
@@ -176,6 +176,29 @@
     "n": 90,
     "com_o_nome_em_2018": 34
    }
+  }
+ },
+ "idade_dos_isentos_da_oficial": {
+  "dia": "2026-12-12",
+  "linhas_de_isentos": 3324,
+  "com_nascimento_unico_em_2018": 1932,
+  "com_mais_de_uma_data_em_2018": 5,
+  "por_idade": {
+   "ate_89": 1754,
+   "de_90_a_99": 127,
+   "de_100_a_109": 41,
+   "110_ou_mais": 10
+  },
+  "menos_de_18": 0,
+  "com_100_ou_mais": {
+   "n": 51,
+   "no_caderno_2024": 51,
+   "com_data_em_01_01": 0,
+   "com_ano_1900": 0
+  },
+  "isentos_das_listas_de_2018": {
+   "nomes_com_nascimento_unico": 2335,
+   "com_100_ou_mais": 64
   }
  },
  "marca_de_falecido_no_nome": {

@@ -11,7 +11,7 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - Edital: https://sportrecife.com.br/wp-content/uploads/2026/10/EDITAL-ELEICOES-2026-TRIENIO-2027-2029.pdf
 - Portaria 002/2026-CE (19/10/2026): https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-002.2026-CE-Competencias-de-Janeiro-Fevereiro-Marco-26-transicao-de-gestao-de-socios.pdf . Lido em 16/11/2026.
 - Parecer técnico anexo (19/10/2026): https://sportrecife.com.br/wp-content/uploads/2026/10/Anexo-Parecer-Tecnico-Portaria-no-002-2026-CE.pdf . Lido em 16/11/2026.
-- Nota de 12/10/2026: https://sportrecife.com.br/o-clube/eleicoes-2026-proxima-terca-13-e-ultimo-dia-para-regularizacao-de-adimplencia/ . Lida em 16/11/2026.
+- Nota de 12/10/2026: https://sportrecife.com.br/o-clube/eleicoes-2026-proxima-terca-13-e-ultimo-dia-para-regularizacao-de-adimplencia/ . Lida em 16/11/2026 e relida em 29/11/2026: 18 anos no dia da eleição, dois anos de sócio no tempo total e soma do tempo do plano anterior (A79 e A81).
 - Decisão 001/2026-CE: https://sportrecife.com.br/wp-content/uploads/2026/11/Decisao-requerimento-no-001.2026-CE-PAULO-BIVAR-Relacao-atualizada-de-associados-ass.pdf
 
 ## 2025 (suplementar, 15/12/2025)

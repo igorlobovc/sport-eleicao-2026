@@ -57,7 +57,7 @@ pip install -r requirements.txt        # pdftotext (poppler) é necessário só 
 python3 -m pytest -q testes            # sem fontes/, rodam os testes do modelo e os de formato
 ```
 
-- Com os arquivos de `fontes/MANIFESTO.csv` na pasta `fontes/`, a ordem é: `src/extrair_lista_oficial.py`, `src/lista_oficial.py`, `src/construir.py`, `src/fluxo.py`, `src/comparacao.py`, `src/isentos.py` (e `--oficial`), `src/listas_2018.py`, `src/chapas_2026.py`, `src/modelo.py`, `src/exportar_csv.py`. `modelo.py` leva alguns minutos.
+- Com os arquivos de `fontes/MANIFESTO.csv` na pasta `fontes/`, a ordem é: `src/extrair_lista_oficial.py`, `src/lista_oficial.py`, `src/construir.py`, `src/fluxo.py`, `src/comparacao.py`, `src/isentos.py` (e `--oficial`), `src/listas_2018.py`, `src/idade_minima.py`, `src/chapas_2026.py`, `src/modelo.py`, `src/exportar_csv.py`. `modelo.py` leva alguns minutos.
 - Lista de aptos que vale: a oficial de 27/11/2026 (`carregar.lista_oficial_2026`, A58 a A70). A listagem de 04/11 (`carregar.listagem_2026`) fica para comparação.
 - Auditoria matemática: o roteiro está em `revisoes/BRIEFING_auditor_eleitoral.md`. Em Claude Code há o subagente `auditor-eleitoral` (`.claude/agents/`). O revisor não altera `afirmacoes.csv`, `dados/` nem `src/`.
 - Não leia `fontes/` em voz alta: nada de nome, CPF ou matrícula na saída do terminal, em resposta ou em arquivo versionado. Scripts imprimem contagens.

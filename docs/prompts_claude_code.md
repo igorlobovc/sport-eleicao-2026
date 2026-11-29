@@ -10,7 +10,7 @@ Os arquivos brutos não vêm no clone. Eles estão em `fontes_sport_2026.zip` (1
 1. Se este clone está numa pasta temporária da sessão, mova o repositório para <pasta fixa, por exemplo ~/Projects/sport-eleicao-2026> e continue de lá, na branch dados/lista-oficial-2026.
 2. Descompacte ~/Downloads/fontes_sport_2026.zip na raiz do repositório (ele cria fontes/). Não liste o conteúdo dos arquivos.
 3. Confira o SHA-256 dos arquivos do zip (18 dos 23 do manifesto) contra fontes/MANIFESTO.csv e diga só quantos batem.
-4. Rode python3 -m pytest -q testes. O esperado são 33 testes passando (32 e 1 pulado sem as planilhas de 2018, que não estão no zip).
+4. Rode python3 -m pytest -q testes. O esperado são 34 testes passando (33 e 1 pulado sem as planilhas de 2018, que não estão no zip).
 5. Confirme com git status que nada de fontes/ aparece para commit além de MANIFESTO.csv e LEIA-ME.md.
 ```
 
@@ -19,7 +19,7 @@ Os arquivos brutos não vêm no clone. Eles estão em `fontes_sport_2026.zip` (1
 ```
 Leia AGENTS.md e docs/claude_code.md. Depois:
 1. Confira se os arquivos de fontes/MANIFESTO.csv estão em fontes/ e se o SHA-256 de cada um bate. Liste só o que faltar ou divergir.
-2. Rode pip install -r requirements.txt e python3 -m pytest -q testes. O esperado são 33 testes passando (32 e 1 pulado sem as planilhas de 2018, que não estão no zip).
+2. Rode pip install -r requirements.txt e python3 -m pytest -q testes. O esperado são 34 testes passando (33 e 1 pulado sem as planilhas de 2018, que não estão no zip).
 3. Rode git status e git log --oneline -5.
 Não imprima nome, CPF nem matrícula de sócio: só contagens. Diga em poucas linhas o estado do repositório e pare.
 ```
