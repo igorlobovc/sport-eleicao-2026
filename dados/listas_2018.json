@@ -1,0 +1,213 @@
+{
+ "listas_2018": {
+  "arquivos": {
+   "socios_2018_geral.xlsx": {
+    "linhas": 20931,
+    "nomes_distintos": 20707,
+    "ultima_admissao": "2017-12-16"
+   },
+   "socios_2018_especiais.xlsx": {
+    "linhas": 3434,
+    "nomes_distintos": 3393,
+    "ultima_admissao": "2017-11-28"
+   },
+   "socios_2018_patrimonial_1.xlsx": {
+    "linhas": 14755,
+    "nomes_distintos": 14325,
+    "ultima_admissao": "2016-04-18"
+   },
+   "socios_2018_patrimonial_2.xlsx": {
+    "linhas": 14753,
+    "nomes_distintos": 14511,
+    "ultima_admissao": "2016-04-18"
+   },
+   "socios_2018_patrimonial_3.xlsx": {
+    "linhas": 6717,
+    "nomes_distintos": 6656,
+    "ultima_admissao": "2017-08-18"
+   }
+  },
+  "linhas_sem_repetir_titulo": 57156,
+  "nomes_distintos": 54901,
+  "por_faixa": {
+   "C": 17497,
+   "P": 36225,
+   "I": 3434
+  },
+  "isentos_por_categoria": {
+   "Remido": 1695,
+   "Subscritor": 1224,
+   "Benemérito": 157,
+   "Proprietário": 358
+  },
+  "ultima_admissao": "2017-12-16",
+  "sem_data_de_admissao": 195
+ },
+ "controle_pelo_caderno_2024": {
+  "C": {
+   "no_caderno_2024_admitidos_ate_o_corte": 1242,
+   "com_o_nome_em_2018": 884
+  },
+  "P": {
+   "no_caderno_2024_admitidos_ate_o_corte": 2327,
+   "com_o_nome_em_2018": 1742
+  },
+  "I": {
+   "no_caderno_2024_admitidos_ate_o_corte": 2897,
+   "com_o_nome_em_2018": 2715
+  }
+ },
+ "lista_oficial_nas_listas_de_2018": {
+  "por_faixa": {
+   "C": {
+    "linhas": 2074,
+    "com_o_nome_em_2018": 703
+   },
+   "P": {
+    "linhas": 1192,
+    "com_o_nome_em_2018": 819
+   },
+   "I": {
+    "linhas": 3324,
+    "com_o_nome_em_2018": 2903
+   }
+  },
+  "isentos_por_categoria": {
+   "Remido": {
+    "linhas": 1699,
+    "com_o_nome_em_2018": 1440,
+    "fora_das_listas_de_2018": 259
+   },
+   "Subscritor": {
+    "linhas": 1238,
+    "com_o_nome_em_2018": 1119,
+    "fora_das_listas_de_2018": 119
+   },
+   "Proprietário": {
+    "linhas": 223,
+    "com_o_nome_em_2018": 190,
+    "fora_das_listas_de_2018": 33
+   },
+   "Benemérito": {
+    "linhas": 164,
+    "com_o_nome_em_2018": 154,
+    "fora_das_listas_de_2018": 10
+   }
+  },
+  "isentos_em_2018_so_como_pagante": {
+   "Remido": 65,
+   "Subscritor": 24,
+   "Proprietário": 10
+  },
+  "isentos_fora_das_listas_de_2018": {
+   "linhas": 421,
+   "por_admissao_no_caderno_2024": {
+    "caderno_diz_admissao_ate_o_corte": 162,
+    "caderno_diz_admissao_depois_do_corte": 141,
+    "fora_do_caderno_2024": 118
+   },
+   "por_categoria_e_admissao": {
+    "Remido": {
+     "caderno_diz_admissao_depois_do_corte": 93,
+     "caderno_diz_admissao_ate_o_corte": 84,
+     "fora_do_caderno_2024": 82
+    },
+    "Subscritor": {
+     "caderno_diz_admissao_ate_o_corte": 69,
+     "caderno_diz_admissao_depois_do_corte": 27,
+     "fora_do_caderno_2024": 23
+    }
+   },
+   "com_nome_parecido_em_2018": 108,
+   "sem_nome_parecido_em_2018": 313,
+   "taxa_de_nome_parecido_no_controle": 0.115
+  },
+  "remidos_fora_de_2018_com_admissao_posterior": {
+   "n": 93,
+   "por_ano_de_admissao_no_caderno": {
+    "2018_a_2020": 25,
+    "2021": 11,
+    "2022": 22,
+    "2023": 35
+   },
+   "no_dia_de_pico_de_2021": {
+    "dia": "2021-02-15",
+    "admissoes_de_isentos_no_dia": 124,
+    "remidos_do_grupo": 0
+   },
+   "na_lista_de_2025": 74,
+   "com_titulo_isento_na_base": 86,
+   "so_com_contrato_pagante_na_base": 7
+  },
+  "isentos_fora_dos_isentos_do_caderno_2024": {
+   "n": 193,
+   "so_como_pagante": 43,
+   "ja_isento_em_2018": 19,
+   "fora_das_listas_de_2018": 131
+  },
+  "isentos_sem_titulo_isento_na_base": {
+   "n": 153,
+   "so_como_pagante": 37,
+   "ja_isento_em_2018": 13,
+   "fora_das_listas_de_2018": 103
+  },
+  "nomes_isentos_que_entraram_desde_2025": {
+   "n": 422,
+   "fora_das_listas_de_2018": 171,
+   "ja_isento_em_2018": 202,
+   "so_como_pagante": 49
+  },
+  "contribuintes": {
+   "fora_de_2024_e_2025": {
+    "n": 848,
+    "com_o_nome_em_2018": 187
+   },
+   "sem_contrato_na_base": {
+    "n": 473,
+    "com_o_nome_em_2018": 53
+   }
+  },
+  "patrimoniais": {
+   "fora_de_2024_e_2025": {
+    "n": 326,
+    "com_o_nome_em_2018": 185
+   },
+   "sem_contrato_na_base": {
+    "n": 90,
+    "com_o_nome_em_2018": 34
+   }
+  }
+ },
+ "marca_de_falecido_no_nome": {
+  "linhas_com_a_marca": {
+   "caderno_2024": "menos de 5",
+   "lista_2025": "menos de 5",
+   "listagem_0411": "menos de 5",
+   "lista_oficial": 0
+  },
+  "mesmas_linhas_em_2024_2025_e_0411": true,
+  "faixa_na_listagem_0411": {
+   "I": "menos de 5"
+  },
+  "mesmo_nome_sem_a_marca": {
+   "caderno_2024": 0,
+   "lista_2025": 0,
+   "listagem_0411": 0,
+   "lista_oficial": "menos de 5"
+  },
+  "na_oficial_com_a_mesma_categoria_de_0411": true,
+  "conta_como_saida_e_entrada_de_0411_para_2711": true,
+  "nas_listas_de_2018": {
+   "linhas_com_a_marca": "menos de 5",
+   "das_que_estao_nas_listas_de_votantes": "menos de 5",
+   "mesmo_nome_sem_a_marca": 0
+  },
+  "na_base_de_29_11_2025": {
+   "linhas_com_a_marca": 11,
+   "nomes_com_a_marca": 8,
+   "das_que_estao_nas_listas_de_votantes": "menos de 5",
+   "dessas_com_titulo_isento_ativo": "menos de 5",
+   "mesmo_nome_sem_a_marca": 0
+  }
+ }
+}

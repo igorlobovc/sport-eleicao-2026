@@ -155,3 +155,21 @@ Auditoria em `revisoes/2026-11-28_claude-code_auditoria-matematica.md` (48 achad
 - Código: `src/lista_oficial.py` (cobertura depois do caderno, sem contrato por categoria, nomes repetidos, saídas por linha), `src/isentos.py` (fluxo na mesma unidade), `src/modelo.py` (`sensibilidade`, `transferencia`, `separado_p`, desvio como parâmetro, placar sem as urnas de separado). `dados/csv/`: as tabelas da listagem de 04/11 passam a dizer isso no rótulo. Pasta antiga `dossie/slides/` removida (o PDF e os testes usam `dossie/project/`).
 - Testes: 32 (um novo, `test_sensibilidade`; os demais ganharam asserções; a máscara "menos de 5" passa a ser conferida em 8 JSON).
 - Em aberto, à espera de dado: contratos iniciados depois de 01/12/2023 na exportação do sistema; CPF mascarado ou matrícula na lista oficial; caderno do voto em separado de 2025; motivo de cada saída e entrada entre 04/11 e 27/11.
+
+
+## 2026-11-29 · listas de sócios de 2018 e marca de falecido no nome
+
+Duas dúvidas da campanha que o registro não cobria: o eleitor que aparecia como falecido e deixou de aparecer, e desde quando são sócios os Isentos da lista.
+
+- **A74, nova, confirmada.** Há linha de votante (menos de 5) com a marca de falecido escrita no nome no caderno de 2024, na lista de 2025 e na listagem de 04/11/2026. Na lista oficial de 27/11 a marca sumiu e o mesmo nome segue apto, na mesma categoria de Isentos. Em 04/11 o nome sem a marca não estava em outra linha: a linha não saiu, a marca é que foi retirada entre 04/11 e 27/11. A marca já estava no nome na base de 29/11/2025 e nas listas de 2018. Não se sabe se a pessoa morreu, se o título passou a herdeiro ou se a anotação estava errada.
+- **Efeito em A61 e A69:** o cruzamento é por nome, e esse caso conta como uma saída e uma entrada entre 04/11 e 27/11 e no fluxo de Isentos. Os números não mudam.
+- **Fontes novas:** cinco planilhas de sócios de 2018 (`fontes/socios_2018_*.xlsx`, no manifesto, fora do Git e fora de `fontes_sport_2026.zip`; nomes e início do SHA-256 em `fontes/LEIA-ME.md`). Sem código de documento nem data de emissão. **Origem não validada pelo jurídico.**
+- **A75, nova, confirmada:** 57.156 linhas de sócio e 54.901 nomes, com admissões até 16/12/2017. Elas pegam 94% dos Isentos, 75% dos Patrimoniais e 71% dos Contribuintes que o caderno de 2024 diz admitidos até essa data. A primeira conta dava 57.161 e 54.903 porque incluía linhas de cabeçalho repetidas dentro das planilhas.
+- **A76, nova, estimativa:** 2.903 das 3.324 linhas de Isentos da lista oficial têm o nome nas listas de 2018; 421 não têm (Remido 259, Subscritor 119, Proprietário 33, Benemérito 10). Das 421, 162 têm no caderno de 2024 admissão até 16/12/2017, 141 admissão posterior e 118 não estão no caderno. Dos Remidos, 93 têm admissão posterior ao corte: 25 de 2018 a 2020, 11 em 2021, 22 em 2022 e 35 em 2023. Estar fora de 2018 não é irregularidade.
+- **A77, nova, estimativa:** onde estavam em 2018 os grupos de A64 e A69. Dos 153 Isentos sem título isento na base, 103 estão fora das listas de 2018. Dos 473 Contribuintes sem contrato na base, 53 têm o nome em 2018.
+- A76 e A77 são estimativa porque o cruzamento é por nome e a origem das planilhas não foi validada. As quatro seguem fora do texto do painel e do dossiê.
+- Código: `src/listas_2018.py`, `carregar.socios_2018`, `dados/listas_2018.json`. Teste novo `test_listas_2018` (33 no total); a máscara "menos de 5" passa a ser conferida em 9 JSON. Em `dados/listas_2018.json`, a coluna com contagem pequena sai sem a categoria afetada e sem total, para o valor não sair por subtração.
+- Painel e dossiê: só o registro de afirmações (77; 54 confirmadas) e os contadores.
+- `docs/pedidos.md`: duas propostas em revisão, fora da contagem de pedidos: histórico de cadastro dos títulos com marca de falecimento e correspondência entre gestão e Comissão.
+- Revisão: a sessão do projeto no claude.ai refez A74, A75 e A76 fora desta pasta em 29/11 e os números batem; A77 não foi refeita. Falta a revisão do outro lado (Codex ou ChatGPT) antes de `main`.
+- Propostas ainda não registradas, à espera de decisão: idade dos Isentos pelo nascimento das planilhas de 2018; regra dos 18 anos no dia da eleição e soma do tempo do plano anterior (nota do clube de 12/10/2026).

@@ -101,6 +101,34 @@ def lista_oficial_2026(caminho: Path | None = None) -> list[dict]:
         return [dict(nome=norm(r["nome"]), tok=tokens(r["nome"]), faixa=faixa(r["categoria"]), cat=r["categoria"]) for r in csv.DictReader(f, delimiter=";")]
 
 
+ARQUIVOS_2018 = ("socios_2018_geral.xlsx", "socios_2018_especiais.xlsx", "socios_2018_patrimonial_1.xlsx",
+                 "socios_2018_patrimonial_2.xlsx", "socios_2018_patrimonial_3.xlsx")
+
+
+def socios_2018(pasta: Path | None = None, repetidas: bool = False) -> list[dict]:
+    """Listas de sócios de 2018 (título, nome, categoria, admissão), com admissões até 28/11/2017.
+    A planilha de especiais repete os títulos da geral: por padrão sai uma linha por título + nome.
+    Linha sem categoria de sócio é cabeçalho repetido dentro da planilha e fica de fora."""
+    import openpyxl
+    out, visto = [], set()
+    for arq in ARQUIVOS_2018:
+        ws = openpyxl.load_workbook((pasta or FONTES) / arq, read_only=True, data_only=True).worksheets[0]
+        col = None
+        for r in ws.iter_rows(values_only=True):
+            if col is None:
+                cab = [norm(v) for v in r]
+                if "NOME" in cab: col = {k: cab.index(k) if k in cab else next(i for i, v in enumerate(cab) if v.startswith(k)) for k in ("TITULO", "NOME", "CATEGORIA", "ADMISS")}
+                continue
+            nome = r[col["NOME"]]
+            cat = str(r[col["CATEGORIA"]] or "").strip().upper()
+            if not nome or faixa(cat) is None: continue
+            chave = (str(r[col["TITULO"]]).strip(), norm(nome))
+            if chave in visto and not repetidas: continue
+            visto.add(chave)
+            out.append(dict(nome=norm(nome), tok=tokens(nome), cat=cat, faixa=faixa(cat), adm=_data(r[col["ADMISS"]]), arquivo=arq))
+    return out
+
+
 def mascarar(o):
     """Regra do AGENTS.md: contagem de pessoas entre 1 e 4 não vai para dados/. Vira 'menos de 5'."""
     if isinstance(o, dict): return {k: mascarar(v) for k, v in o.items()}

@@ -83,3 +83,7 @@ Documentos oficiais lidos, com link. "Lido em" é a data em que o texto foi conf
 - As duas chapas de 2024 são PDF digitalizado: os nomes foram transcritos da leitura automática para `fontes/` (fora do Git).
 - Chapa 30 de 2024 (Sport para Todos) foi indeferida em 06/12/2024 e não tem relação publicada: https://sportrecife.com.br/wp-content/uploads/2024/12/Decisao-Chapa-30-INDEFERIMENTO-assinado.pdf
 - Planilha fonte da verdade (Sheets, sem nomes): https://claude.ai/artifact/8NW3mccMBNn5hqBy6kw9De
+
+## Listas de sócios de 2018 (lidas em 29/11/2026)
+- Cinco planilhas internas do clube, recebidas em 28/11/2026, com título, nome, categoria, admissão e nascimento: lista geral (Contribuintes e Isentos), sócios especiais (os mesmos Isentos da geral) e três de Patrimoniais. Ficam em `fontes/socios_2018_*.xlsx`, fora do Git, com SHA-256 em `fontes/MANIFESTO.csv`.
+- Não têm código de documento, data de emissão nem endereço público. Última admissão: 16/12/2017. Limites em A75.

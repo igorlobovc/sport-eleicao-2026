@@ -84,7 +84,7 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
     for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json", "isentos_oficial.json", "lista_oficial_2026.json", "fluxo_2025_2026.json",
-                 "chapa20_2024.json", "lealdade_2022.json"):
+                 "chapa20_2024.json", "lealdade_2022.json", "listas_2018.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
 
 
@@ -242,6 +242,42 @@ def test_isentos_oficial():
     assert r["participacao_em_nomes"] == {"2024": {"aptos": 13407, "isentos": 3260}, "2025": {"aptos": 6115, "isentos": 2955}, "2026": {"aptos": 6586, "isentos": 3323}}
     assert r["sem_titulo_por_categoria"]["Remido"] == 103
     assert r["categorias_2026"] == {"Benemérito": 164, "Subscritor": 1238, "Remido": 1699, "Proprietário": 223}
+
+
+def test_listas_2018():
+    """A74 a A77: listas de sócios de 2018 contra a lista oficial, e a marca de falecido escrita no nome."""
+    import carregar, listas_2018
+    if not all((carregar.FONTES / a).exists() for a in carregar.ARQUIVOS_2018 + ("lista_oficial_2026.csv",)): pytest.skip("fonte fora do repositório")
+    r = listas_2018.main(); l, of, f = r["listas_2018"], r["lista_oficial_nas_listas_de_2018"], r["marca_de_falecido_no_nome"]
+    assert (l["linhas_sem_repetir_titulo"], l["nomes_distintos"], l["ultima_admissao"]) == (57156, 54901, "2017-12-16")      # A75
+    assert l["por_faixa"] == {"C": 17497, "P": 36225, "I": 3434} and l["isentos_por_categoria"] == {"Remido": 1695, "Subscritor": 1224, "Proprietário": 358, "Benemérito": 157}
+    assert [tuple(r["controle_pelo_caderno_2024"][k].values()) for k in "IPC"] == [(2897, 2715), (2327, 1742), (1242, 884)]
+    assert of["por_faixa"]["I"] == {"linhas": 3324, "com_o_nome_em_2018": 2903}                                                 # A76
+    cat = of["isentos_por_categoria"]
+    assert {k: (v["linhas"], v["com_o_nome_em_2018"], v["fora_das_listas_de_2018"]) for k, v in cat.items()} == {"Remido": (1699, 1440, 259), "Subscritor": (1238, 1119, 119), "Proprietário": (223, 190, 33), "Benemérito": (164, 154, 10)}
+    assert of["isentos_em_2018_so_como_pagante"] == {"Remido": 65, "Subscritor": 24, "Proprietário": 10}      # sem Benemérito e sem total: a contagem pequena não sai por subtração
+    rem = of["remidos_fora_de_2018_com_admissao_posterior"]
+    assert rem["n"] == 93 and rem["por_ano_de_admissao_no_caderno"] == {"2018_a_2020": 25, "2021": 11, "2022": 22, "2023": 35}
+    assert rem["no_dia_de_pico_de_2021"] == {"dia": "2021-02-15", "admissoes_de_isentos_no_dia": 124, "remidos_do_grupo": 0}
+    assert (rem["na_lista_de_2025"], rem["com_titulo_isento_na_base"], rem["so_com_contrato_pagante_na_base"]) == (74, 86, 7)
+    fora = of["isentos_fora_das_listas_de_2018"]
+    assert fora["linhas"] == 421 and fora["por_admissao_no_caderno_2024"] == {"caderno_diz_admissao_ate_o_corte": 162, "caderno_diz_admissao_depois_do_corte": 141, "fora_do_caderno_2024": 118}
+    assert fora["por_categoria_e_admissao"]["Remido"] == {"caderno_diz_admissao_ate_o_corte": 84, "caderno_diz_admissao_depois_do_corte": 93, "fora_do_caderno_2024": 82}
+    assert (fora["com_nome_parecido_em_2018"], fora["sem_nome_parecido_em_2018"], fora["taxa_de_nome_parecido_no_controle"]) == (108, 313, .115)
+    g = of["isentos_sem_titulo_isento_na_base"]; e = of["nomes_isentos_que_entraram_desde_2025"]                              # A77
+    assert (g["n"], g["fora_das_listas_de_2018"], g["so_como_pagante"], g["ja_isento_em_2018"]) == (153, 103, 37, 13)
+    assert (e["n"], e["ja_isento_em_2018"], e["so_como_pagante"], e["fora_das_listas_de_2018"]) == (422, 202, 49, 171)
+    assert of["contribuintes"] == {"fora_de_2024_e_2025": {"n": 848, "com_o_nome_em_2018": 187}, "sem_contrato_na_base": {"n": 473, "com_o_nome_em_2018": 53}}
+    assert of["patrimoniais"]["fora_de_2024_e_2025"] == {"n": 326, "com_o_nome_em_2018": 185}
+    m = f["linhas_com_a_marca"]                                                                                               # A74: a contagem é menor que 5 e não se escreve
+    assert 0 < m["caderno_2024"] == m["lista_2025"] == m["listagem_0411"] < 5 and m["lista_oficial"] == 0 and f["mesmas_linhas_em_2024_2025_e_0411"]
+    s = f["mesmo_nome_sem_a_marca"]
+    assert (s["caderno_2024"], s["lista_2025"], s["listagem_0411"]) == (0, 0, 0) and s["lista_oficial"] == m["listagem_0411"]
+    assert f["na_oficial_com_a_mesma_categoria_de_0411"] and f["conta_como_saida_e_entrada_de_0411_para_2711"] and set(f["faixa_na_listagem_0411"]) == {"I"}
+    assert f["nas_listas_de_2018"]["das_que_estao_nas_listas_de_votantes"] == m["listagem_0411"] and f["nas_listas_de_2018"]["mesmo_nome_sem_a_marca"] == 0
+    b = f["na_base_de_29_11_2025"]
+    assert (b["linhas_com_a_marca"], b["nomes_com_a_marca"], b["mesmo_nome_sem_a_marca"]) == (11, 8, 0) and b["dessas_com_titulo_isento_ativo"] == b["das_que_estao_nas_listas_de_votantes"] == m["listagem_0411"]
+    assert carregar.mascarar(r) == json.loads((RAIZ / "dados" / "listas_2018.json").read_text(encoding="utf-8"))
 
 
 def test_csv_em_dia():
