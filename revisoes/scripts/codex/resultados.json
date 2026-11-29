@@ -1,0 +1,334 @@
+{
+  "A62": {
+    "situacoes": {
+      "encerrado": 459,
+      "ativo": 898,
+      "sem_contrato": 473,
+      "inadimplente": 244
+    },
+    "sem_nome_parecido": 411,
+    "sem_ativo": 1176
+  },
+  "A64": {
+    "n": 848,
+    "situacoes": {
+      "encerrado": 260,
+      "ativo": 34,
+      "sem_contrato": 464,
+      "inadimplente": 90
+    }
+  },
+  "A71": {
+    "coortes": {
+      "jan_nov": [
+        4270,
+        88
+      ],
+      "dez": [
+        24,
+        18
+      ]
+    },
+    "ativos": [
+      2316,
+      2186,
+      130
+    ],
+    "oficial_fora": [
+      848,
+      464
+    ],
+    "oficial_dentro": [
+      1226,
+      9
+    ]
+  },
+  "A72": {
+    "nomes": 42,
+    "cpfs_base": 41,
+    "cpfs_2025": 38
+  },
+  "A74": {
+    "marcadas": {
+      "2024": "menos de 5",
+      "2025": "menos de 5",
+      "0411": "menos de 5",
+      "oficial": 0
+    },
+    "sem_marca": {
+      "2024": 0,
+      "2025": 0,
+      "0411": 0,
+      "oficial": "menos de 5",
+      "2018": 0
+    },
+    "base": [
+      11,
+      8
+    ],
+    "categoria_igual": true,
+    "2018": "menos de 5"
+  },
+  "A75": {
+    "linhas": 57156,
+    "nomes": 54901,
+    "faixas": {
+      "I": 3434,
+      "C": 17497,
+      "P": 36225
+    },
+    "categorias_isentas": {
+      "REMIDO": 1695,
+      "PROPRIETARIO": 358,
+      "SUBSCRITOR": 1224,
+      "BENEMERITO": 157
+    },
+    "corte": "2017-12-16",
+    "sem_admissao": 195,
+    "arquivos": {
+      "socios_2018_especiais.xlsx": {
+        "linhas": 3434,
+        "nomes": 3393,
+        "corte": "2017-11-28"
+      },
+      "socios_2018_geral.xlsx": {
+        "linhas": 20931,
+        "nomes": 20707,
+        "corte": "2017-12-16"
+      },
+      "socios_2018_patrimonial_1.xlsx": {
+        "linhas": 14755,
+        "nomes": 14325,
+        "corte": "2016-04-18"
+      },
+      "socios_2018_patrimonial_2.xlsx": {
+        "linhas": 14753,
+        "nomes": 14511,
+        "corte": "2016-04-18"
+      },
+      "socios_2018_patrimonial_3.xlsx": {
+        "linhas": 6717,
+        "nomes": 6656,
+        "corte": "2017-08-18"
+      }
+    },
+    "controle": {
+      "I": [
+        2897,
+        2715
+      ],
+      "P": [
+        2327,
+        1742
+      ],
+      "C": [
+        1242,
+        884
+      ]
+    }
+  },
+  "A76": {
+    "presentes": 2903,
+    "fora": 421,
+    "fora_categoria": {
+      "BENEMERITO": 10,
+      "SUBSCRITOR": 119,
+      "REMIDO": 259,
+      "PROPRIETARIO": 33
+    },
+    "so_pagante": {
+      "BENEMERITO": "menos de 5",
+      "SUBSCRITOR": 24,
+      "REMIDO": 65,
+      "PROPRIETARIO": 10
+    },
+    "admissao": {
+      "ate_corte": 162,
+      "depois_corte": 141,
+      "sem_caderno": 118
+    },
+    "remidos": {
+      "n": 93,
+      "anos": {
+        "2018_a_2020": 25,
+        "2021": 11,
+        "2022": 22,
+        "2023": 35
+      },
+      "em2025": 74,
+      "isento_base": 86,
+      "pagante_base": 7
+    },
+    "parecido": 108,
+    "controle": 0.115
+  },
+  "A77": {
+    "sem_titulo": {
+      "pagante": 37,
+      "isento": 13,
+      "fora": 103
+    },
+    "entraram": {
+      "fora": 171,
+      "isento": 202,
+      "pagante": 49
+    },
+    "C_sem_contrato_2018": 53,
+    "C_fora_duas_2018": 187,
+    "P_fora_duas_2018": 185
+  },
+  "A78": {
+    "com_data": 1932,
+    "sem_data_unica": 1392,
+    "faixas": [
+      1754,
+      127,
+      41,
+      10
+    ],
+    "centenarios": [
+      51,
+      51,
+      0,
+      0
+    ],
+    "referencia_2018": [
+      2335,
+      64
+    ]
+  },
+  "A80": {
+    "base": [
+      65065,
+      1599
+    ],
+    "todos_2000": true,
+    "isentos": [
+      95,
+      82,
+      75
+    ]
+  },
+  "identidade_cobertura": {
+    "cpf_sem_nome": [
+      5844,
+      5844
+    ],
+    "C_caderno": [
+      7341,
+      162
+    ],
+    "esperados_em_2074": [
+      45.76869636289334,
+      38.798877824496984,
+      52.73851490128968
+    ],
+    "remido_taxa": [
+      53,
+      1699,
+      64.69805768098881
+    ]
+  },
+  "A61": {
+    "C": {
+      "antes": 2180,
+      "depois": 2074,
+      "linhas_saem": 135,
+      "linhas_entram": 29
+    },
+    "P": {
+      "antes": 1233,
+      "depois": 1192,
+      "linhas_saem": 52,
+      "linhas_entram": 11
+    },
+    "I": {
+      "antes": 3365,
+      "depois": 3324,
+      "linhas_saem": 45,
+      "linhas_entram": "menos de 5"
+    }
+  },
+  "A70": {
+    "sai_grupo": [
+      73,
+      981
+    ],
+    "sai_demais": [
+      62,
+      1199
+    ],
+    "z": 2.188079984571222,
+    "p": 0.028663776596425553,
+    "situacoes": {
+      "ativo": 44,
+      "encerrado": 37,
+      "inadimplente": 18,
+      "sem_contrato": 36
+    }
+  },
+  "modelo": {
+    "central": {
+      "saldo": 92.96890017879241,
+      "oposicao": 673.3396519949213,
+      "situacao": 580.3707518161289,
+      "votantes": 1263.4445696608987,
+      "grupo_comparece": 244.7720021967698,
+      "grupo_parte_situacao": 0.5976253298153035
+    },
+    "A73": {
+      "simulacoes": {
+        "0.02": 0.9337,
+        "0.05": 0.7628,
+        "0.08": 0.67555,
+        "0.12": 0.61925
+      },
+      "perda_abstencao": 0.13807132834573307,
+      "perda_migracao": 0.06903566417286654,
+      "votos_migram": 46.484450089396205,
+      "deslocamento": 0.03707750206753648,
+      "voto_grupo_zera": 0.7895388277814062,
+      "separado9": 45.96890017879241,
+      "separado3e9": 93.96890017879241
+    },
+    "A50": {
+      "z": -0.0684853132909192,
+      "p": 0.945399310921486,
+      "IC_diferenca_pp": [
+        -7.678528384492841,
+        7.160213295334924
+      ]
+    },
+    "votantes_historicos": {
+      "2025 2025-12-15": 1685,
+      "2024 2024-12-16": 2168,
+      "2022 2022-12-16": 1526,
+      "2021 2021-07-15": 1304,
+      "2021 2021-04-09": 2359
+    },
+    "delta_lista": 1.6207352809875601,
+    "coeficientes": {
+      "I": 0.04172229639519359,
+      "P": 0.04993758996856052,
+      "C": -0.050743307753787506
+    }
+  },
+  "manifesto": {
+    "arquivos": 23,
+    "hash_ok": 23,
+    "ausentes": 0
+  },
+  "privacidade": {
+    "arquivos_texto": 123,
+    "arquivos_com_nome_de_fonte": {
+      "dados/apuracao_urnas.csv": "menos de 5",
+      "painel/index.html": "menos de 5",
+      "testes/test_modelo.py": "menos de 5"
+    },
+    "arquivos_com_cpf_valido": {},
+    "arquivos_com_email": {
+      "docs/fontes.md": "menos de 5"
+    },
+    "limite": "Nome de fonte pode ser candidato público. Varredura não prova ausência de título ou nascimento sem contexto. Nenhum identificador é emitido."
+  }
+}

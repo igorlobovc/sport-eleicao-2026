@@ -1,0 +1,56 @@
+{
+  "chave_2018": {
+    "titulos_sem_categoria": 57156,
+    "titulo_nome": 57156,
+    "titulos_com_varios_nomes": 0,
+    "pares_titulo_nome_com_campos_divergentes": 0,
+    "faixa_titulo": 57156,
+    "faixa_titulo_com_varios_nomes": 0
+  },
+  "homonimos_C_situacao_ambigua": 49,
+  "grafia_fluxo_independente": {
+    "pares": 10,
+    "C_pares": 6,
+    "C_nome_novo_fora_base": 6,
+    "apos_pares": [
+      180,
+      34
+    ]
+  },
+  "grade_comparecimento": {
+    "votantes_min": 922.2531846171214,
+    "votantes_max": 1777.5121607749834,
+    "saldo_min": 12.861051584472222,
+    "saldo_max": 188.12611748973558,
+    "taxas24_lista": {
+      "I": 0.09198184568835098,
+      "P": 0.2350294219453098,
+      "C": 0.15788039776597193
+    },
+    "taxas25_lista": {
+      "I": 0.1178237650200267,
+      "P": 0.2412199630314233,
+      "C": 0.24712092130518235
+    }
+  },
+  "cobertura_minima_alternativa": {
+    "observacao": "Se 2024 usar apenas urnas da lista, o extremo inferior de presença diminui; a grade principal usa todas as urnas de 2024, como a auditoria anterior."
+  },
+  "validacao_2024_2025": {
+    "saldo_previsto": -534.0981563423873,
+    "saldo_observado": 80,
+    "erro_saldo": 614.0981563423873,
+    "limite": "Linhagem politica suposta; não mede erro calibrado em uma população de eleições."
+  },
+  "46_votos": {
+    "saldo_inicial": 92.96890017879241,
+    "saldo_apos46": 0.9689001787924099,
+    "minimo_inteiro": 47
+  },
+  "pdf_site": {
+    "falha_tipo": "URLError"
+  },
+  "A79_A81_documento": {
+    "erro_http": true
+  }
+}

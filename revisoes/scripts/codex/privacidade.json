@@ -1,0 +1,10 @@
+{
+  "arquivos": 123,
+  "candidatos_contextuais_nascimento": {
+    "src/carregar.py": "menos de 5"
+  },
+  "candidatos_contextuais_titulo_matricula": {},
+  "candidatos_cpf_mascarado": {},
+  "emails_que_tambem_constam_na_base": {},
+  "fontes_nominais_versionadas": []
+}
