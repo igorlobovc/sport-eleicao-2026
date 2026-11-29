@@ -59,6 +59,10 @@ def tabelas() -> dict[str, list[list]]:
                                 ["caderno de 2024: nomes presentes na base", v["cobertura_da_base"]["de"], v["cobertura_da_base"]["caderno_2024"]],
                                 ["lista de 2025: nomes presentes na base", v["cobertura_da_base"]["de_2025"], v["cobertura_da_base"]["lista_2025"]],
                                 ["listagem de 2026: nomes presentes na base", v["cobertura_da_base"]["de_2026"], v["cobertura_da_base"]["listagem_2026"]]]
+    novo = json.loads((c.RAIZ / "dados" / "chapa20_2022.json").read_text(encoding="utf-8"))
+    t["chapa20_2022_comparacao"] = [["universo", "nomes_referencia", "alvo", "localizados", "unidade"]]
+    for universo, n, presentes in (("relacao_completa", novo["nomes_distintos"], novo["presentes"]), ("conselho_sem_direcao_e_natos", novo["conselho_sem_direcao_e_natos"]["nomes"], novo["conselho_sem_direcao_e_natos"]["presentes"])):
+        t["chapa20_2022_comparacao"] += [[universo, n, alvo, achados, "nomes normalizados; exatos/aproximados"] for alvo, achados in presentes.items()]
     return t
 
 

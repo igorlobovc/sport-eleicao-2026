@@ -105,3 +105,11 @@ Marca aplicável aos itens abaixo: **extração automática, sem conferência p�
 ### Leitura ainda pendente
 
 - [Portaria 001/2026-CE](https://sportrecife.com.br/wp-content/uploads/2026/10/PORTARIA-001.2026-CE.pdf), de 16/10: o pedido do Igor a descreve como designação de cinco assessores. O acesso direto e pelo cliente de navegador falhou; não havia texto na extração remota nem cópia nos caminhos locais examinados. Não a marquei como lida com base só nessa descrição.
+
+
+## Relação final de 2022: Chapa 20 Sport do Futuro (A83)
+
+- [Cópia arquivada em 22/12/2022](https://web.archive.org/web/20221222175918/https://sportrecife.com.br/wp-content/uploads/2022/12/CHAPA-20-SPORT-DO-FUTURO-RELACAO-FINAL-DEFERIMENTO.pdf), baixada em 29/11/2026: cinco páginas de imagem, sem camada de texto extraível. Marca: **extração automática, sem conferência página a página**. OCR local Vision/Tesseract reconciliado por posição; original e CSV nominal ficam em fontes/, com hashes no manifesto.
+- Colunas/campos identificados: ordem/numeração, Categoria e Nome, com seções de direção, natos e titulares. O bloco final de 50 repete o cabeçalho Titulares; foi preservado como `bloco_final`, sem assumir automaticamente a categoria de suplente. “Categoria” não foi usada como situação financeira.
+- 203 registros, 202 nomes; 18 natos, 133 no primeiro bloco de titulares, 50 no bloco final, direção menos de 5. Não são 203 pessoas únicas confirmadas. A83 e dados/chapa20_2022.json distinguem o recorte do Conselho sem direção/natos e as relações completas/eletivas de 2026.
+- Conferência OCR em fontes/: análise de requisitos de 2024 com 191 linhas/31 sem correspondência; consolidada Chapa 20 de 2024, 202/22; consolidada Chapa 10 de 2024, 185/25. Correspondência exata/aproximada, não identidade. Coluna de correção manual vazia. Uma conferência adicional foi gerada para a leitura nova de 2022. Nenhuma correção manual foi presumida ou aplicada.

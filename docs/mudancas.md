@@ -246,3 +246,12 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - A81 passa à comparação documental de 24/09 e 12/10. A primeira condiciona o plano anterior à adimplência; a segunda omite. A omissão não foi tratada como revogação. Pedido 1 exige esclarecer regra e dados, com reflexo no painel e no dossiê.
 - A82 registra o teor automaticamente extraído de atos sobre Comissão/Conselho e validação das chapas. Ofício recebido do Igor; Portaria 050 lida em cópia pública arquivada. A Portaria 001 de assessores permanece pendente, sem falsa marca de leitura.
 - Fontes lidas são marcadas “extração automática, sem conferência página a página”. Proposta D sugere planilha VALIDAÇÃO e trilha equivalente de consulta, reservadas ao auditor; não foi protocolada nem publicada.
+
+
+## 2026-11-29 · referência de 2022 (A83)
+
+- Fonte de cinco páginas baixada do arquivo público e registrada no manifesto, junto do CSV nominal OCR reservado. Não havia texto extraível; leitura local automática reconciliada entre motores, sem conferência nominal página a página.
+- A83 e `dados/chapa20_2022.json`: 203 registros, 202 nomes; comparação com 2018, caderno, oficial e relações de 2026, com unidades e modos de casamento. O cabeçalho repetido do bloco final foi mantido como limite, sem normalização silenciosa para suplentes.
+- CSV agregado, quadro do painel e slide novo mostram os recortes completo e sem direção/natos. Planilhas de correção manual ficam em fontes/, com células de correção vazias; não foram incluídas no Git.
+
+- Validação integrada: 36 testes passaram, zero pulados; PDF com 18 slides, sem conteúdo sobre rodapé ou fora da largura. A verificação do painel ficou retida em fonte externa e será repetida em modo offline explícito na etapa de entrega local.

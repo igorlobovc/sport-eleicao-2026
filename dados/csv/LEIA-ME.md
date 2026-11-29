@@ -24,3 +24,5 @@ Uma medida por linha, só agregados. Cada arquivo sai de `src/exportar_csv.py`, 
 Nos comparativos de listas explicitamente rotulados como preliminares, "2026" é a listagem preliminar de 04/11/2026; a lista oficial de 27/11 está nos arquivos `lista_oficial_2026_*`, `listagem_0411_para_lista_oficial.csv` e `lista_2025_para_lista_oficial.csv`.
 
 Método em `docs/metodo.md`; premissas em `docs/premissas.md`.
+
+- `chapa20_2022_comparacao.csv`: presença nominal automática da referência de 2022, distinguindo relação completa e Conselho sem direção/natos, e chapas completas/eletivas; A83.

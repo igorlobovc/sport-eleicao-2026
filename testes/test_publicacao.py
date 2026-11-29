@@ -25,7 +25,7 @@ def test_painel_afirmacoes():
     # bloco "O que mudou em 29/11": uma linha por afirmação nova ou alterada, com a situação do registro e o aviso das listas de 2018
     nm = {"nao verificada": "não verificada"}
     linhas = dict(re.findall(r'<tr data-af="(A\d+)">(.*?)</tr>', PAINEL))
-    assert list(linhas) == ["A62", "A64"] + [f"A{n}" for n in range(71, 83)]
+    assert list(linhas) == ["A62", "A64"] + [f"A{n}" for n in range(71, 84)]
     for i, t in linhas.items():
         assert f"</i>{nm.get(AF[i]['situacao'], AF[i]['situacao'])}</span>" in t, i
         assert ("origem não validada" in t) == (i in {"A75", "A76", "A77", "A78"}), i

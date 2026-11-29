@@ -84,7 +84,7 @@ def test_dados_sem_contagem_abaixo_de_cinco():
         if isinstance(o, list): return sum(pequenos(v) for v in o)
         return int(isinstance(o, int) and not isinstance(o, bool) and 0 < o < 5)
     for nome in ("cruzamentos.json", "isentos.json", "comparacao_listas.json", "isentos_oficial.json", "lista_oficial_2026.json", "fluxo_2025_2026.json",
-                 "chapa20_2024.json", "lealdade_2022.json", "listas_2018.json", "idade_minima.json"):
+                 "chapa20_2024.json", "lealdade_2022.json", "listas_2018.json", "idade_minima.json", "chapa20_2022.json"):
         assert pequenos(json.loads((RAIZ / "dados" / nome).read_text(encoding="utf-8"))) == 0, nome
 
 
@@ -314,3 +314,16 @@ def test_unidades_fluxo_preliminar_e_csv():
     tabela = exportar_csv.tabelas()["isentos_titular_novo"]
     assert tabela[0] == ["grupo", "valor", "unidade"]
     assert tabela[-2][1:] == [420, "linhas"] and tabela[-1][1:] == [53, "nomes distintos"]
+
+
+def test_chapa20_2022():
+    """A83: distingue linhas, nomes e os dois blocos que o cabeçalho chama de titulares."""
+    import carregar, chapa20_2022
+    if not (carregar.FONTES / "chapa20_2022_final.csv").exists(): pytest.skip("fonte fora do repositório")
+    r = chapa20_2022.main()
+    assert r["registros"] == 203 and r["nomes_distintos"] == 202
+    s = r["por_secao_em_linhas"]
+    assert s["nato"] == 18 and s["titular"] == 133 and s["bloco_final"] == 50 and 0 < s["direcao"] < 5
+    assert sum(s.values()) == r["registros"]
+    assert all(0 <= n <= r["nomes_distintos"] for n in r["presentes"].values())
+    assert all(r["presentes"][f"chapa{k}_2026_eletivos"] <= r["presentes"][f"chapa{k}_2026_completa"] for k in ("10", "20"))
