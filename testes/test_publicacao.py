@@ -96,57 +96,69 @@ def test_dossie_numeros():
     assert [int(x) for x in re.findall(r'<p class="num">(\d+)</p>', me)] == [len(AF), confirmadas, N_TESTES, tabelas]
 
 
-def _somas_a83(d):
-    """Toda soma que o arquivo deixa montar: (rótulo, total, parcelas). Parcela None é parcela que o arquivo não traz."""
-    rc, cs, sec = d["relacao_completa"]["com_correspondencia"], d["conselho_sem_direcao_e_natos"]["com_correspondencia"], d["por_secao_em_nomes"]
-    yield "linhas por seção", d["registros"], list(d["por_secao_em_linhas"].values())
-    yield "nomes fora do Conselho", d["relacao_completa"]["nomes"], [d["conselho_sem_direcao_e_natos"]["nomes"], None]
-    for alvo in cs:
-        yield f"Conselho em {alvo}", cs[alvo], [sec["titular"]["com_correspondencia"][alvo], sec["bloco_final"]["com_correspondencia"][alvo]]
-        yield f"direção e natos em {alvo}", rc.get(alvo), [cs[alvo], None]
-    for alvo, m in d["modo_da_correspondencia"].items():
-        yield f"modo em {alvo}", rc[alvo], [m["exato"], m["aproximado"]]
+def test_recuperaveis_acusa_subtracao():
+    """carregar.recuperaveis, com números inventados: acusa a contagem de 1 a 4 que sai por uma subtração, por duas em cadeia,
+    pela diferença entre dois recortes comparados com a mesma fonte e por um alvo contido em outro; não acusa o que não se monta."""
+    import carregar, pytest
+    U = {"tudo": {"a", "b", "c"}, "parte": {"a", "b"}, "a": {"a"}, "b": {"b"}}
+    limpo = {("tudo", "*"): 100, ("parte", "*"): 80, ("tudo", "x"): 60}
+    assert carregar.recuperaveis(limpo, U) == []
+    assert carregar.recuperaveis({**limpo, ("parte", "*"): 97}, U)                              # total menos parcela
+    assert carregar.recuperaveis({("tudo", "*"): 100, ("a", "*"): 50, ("b", "*"): 47}, U)       # total menos duas parcelas
+    assert carregar.recuperaveis({**limpo, ("parte", "x"): 42}, U)                              # 20 nomes fora da parte, 18 com correspondência
+    com_sub = {**limpo, ("tudo", "x_estreito"): 57}
+    assert carregar.recuperaveis(com_sub, U, {"x_estreito": "x"}) and carregar.recuperaveis(com_sub, U) == []
+    with pytest.raises(AssertionError): carregar.recuperaveis({("tudo", "*"): 10, ("parte", "*"): 11}, U)
 
 
 def test_a83_sem_complemento():
     """A83: nenhuma contagem de 1 a 4 sai de dados/, do CSV, do registro, do painel ou de docs/, nem escrita nem por subtração.
-    Lê o que está versionado, que é o que o leitor tem."""
+    Lê o que está versionado, que é o que o leitor tem. Não parte de somas escolhidas: toma todas as células do arquivo e fecha a
+    família por diferença (carregar.recuperaveis), com a estrutura dos recortes declarada em src/chapa20_2022.py, que o gerador
+    confere contra a fonte. Exceção declarada: linhas e nomes são unidades diferentes (203 e 202), e a diferença é a repetição
+    de um nome num documento público, não uma contagem de pessoas."""
+    import carregar, chapa20_2022 as g
     d = json.loads((RAIZ / "dados" / "chapa20_2022.json").read_text(encoding="utf-8"))
     texto = json.dumps(d, ensure_ascii=False)
     assert "menos de 5" not in texto and '"direcao"' not in texto and '"nato"' not in texto     # direção e natos só juntos
-    def pequeno(x): return isinstance(x, int) and not isinstance(x, bool) and 0 < x < 5
-    def folhas(o):
-        if isinstance(o, dict):
-            for v in o.values(): yield from folhas(v)
-        else: yield o
-    assert not any(pequeno(x) for x in folhas(d))
-    assert set(d["por_secao_em_linhas"]) == {"direcao_e_natos", "titular", "bloco_final"}
-    for rotulo, total, parcelas in _somas_a83(d):
-        faltam = parcelas.count(None)
-        if total is None or faltam > 1: continue                # sem total, ou com duas parcelas ausentes, não há conta a fazer
-        resto = total - sum(x for x in parcelas if x is not None)
-        assert resto >= 0, rotulo
-        if faltam == 0: assert resto == 0, rotulo               # a soma publicada fecha
-        else: assert not pequeno(resto), rotulo                 # a parcela que falta não sai por subtração
-    # só eletivos existe apenas no recorte do Conselho: na relação completa, a diferença seria a de direção e natos
-    assert not any(a.endswith("_eletivos") for a in d["relacao_completa"]["com_correspondencia"]) and not any(a.endswith("_eletivos") for a in d["modo_da_correspondencia"])
-    assert not any(a.endswith("_eletivos") for f in d["por_faixa_no_caderno_2024"].values() for a in f["com_correspondencia"])
+    inteiros = lambda o: [x for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else ()) for x in inteiros(v)] or \
+        ([o] if isinstance(o, int) and not isinstance(o, bool) else [])
+    assert not any(0 < x < 5 for x in inteiros(d))
+    # todo número do arquivo entra na conferência: bloco novo no arquivo acusa aqui antes de sair sem ser conferido
+    tabelas = ("relacao_completa", "conselho_sem_direcao_e_natos", "por_secao_em_nomes", "por_faixa_no_caderno_2024")
+    assert set(d) == {"fonte", "unidade", "registros", "nomes_distintos", "por_secao_em_linhas", "modo_da_correspondencia",
+                      "alvo_serve_a_mais_de_um_nome", "suprimido", "limite", *tabelas}
+    cel = g.celulas(d)
+    assert {u for u, _ in cel} <= set(g.UNIVERSOS) and set(g.ALVOS) == set(g.UNIVERSOS)
+    assert sum(len(inteiros(d[t])) for t in tabelas) == sum(1 for (u, a) in cel if "#" not in a)
+    assert g.recuperaveis(d) == []
+    # o que o gerador suprimiu não está no arquivo, e cada recorte só traz os alvos que o desenho permite
+    assert all((s["recorte"], s["alvo"]) not in cel for s in d["suprimido"])
+    assert all(a == "*" or a.split("#")[0] in g.ALVOS[u] for u, a in cel)
+    # as linhas, na sua unidade: as seções somam o total e nenhuma parcela sai por subtração
+    linhas = d["por_secao_em_linhas"]
+    assert set(linhas) == {"direcao_e_natos", "titular", "bloco_final"} and sum(linhas.values()) == d["registros"]
+    assert carregar.recuperaveis({("linhas", "*"): d["registros"], **{(s, "*"): n for s, n in linhas.items()}},
+                                 {"linhas": set(linhas), **{s: {s} for s in linhas}}) == []
+    assert d["nomes_distintos"] == cel[("relacao_completa", "*")]
     # as outras saídas: tabela em CSV, registro, cartão do painel e docs/fontes.md
     tabela = list(csv.DictReader((RAIZ / "dados" / "csv" / "chapa20_2022_comparacao.csv").open(encoding="utf-8", newline="")))
     assert {(r["universo"], r["alvo"]): int(r["com_pelo_menos_uma_correspondencia"]) for r in tabela} == \
         {(u, a): n for u in ("relacao_completa", "conselho_sem_direcao_e_natos") for a, n in d[u]["com_correspondencia"].items()}
+    assert all(int(r["nomes_de_2022"]) == d[r["universo"]]["nomes"] for r in tabela)
     reg = next(r for r in csv.DictReader((RAIZ / "afirmacoes" / "afirmacoes.csv").open(encoding="utf-8", newline="")) if r["id"] == "A83")
     painel = (RAIZ / "painel" / "index.html").read_text(encoding="utf-8")
-    cartao = painel[painel.index("Chapa 20 Sport do Futuro (A83)"):]; cartao = cartao[:cartao.index("</section>")]
-    fontes = (RAIZ / "docs" / "fontes.md").read_text(encoding="utf-8"); fontes = fontes[fontes.index("Chapa 20 Sport do Futuro (A83)"):]
-    natos = d["por_secao_em_linhas"]["direcao_e_natos"]
-    completa_eletivos = re.compile(r"só (cargos )?eletivos:? 19 e 30")
+    cartao = painel[painel.index("Chapa 20 Sport do Futuro (A83)"):]; cartao = re.sub(r"<[^>]+>", " ", cartao[:cartao.index("</section>")])
+    fontes = (RAIZ / "docs" / "fontes.md").read_text(encoding="utf-8")
+    fontes = next(l for l in fontes[fontes.index("Chapa 20 Sport do Futuro (A83)"):].splitlines() if l.startswith("- 203 registros"))
+    # nesses textos, todo número é uma célula conferida acima, ou é ano, data, número de chapa, o 5 do limite ou o 83 do código
+    publicados = set(cel.values()) | set(linhas.values()) | {d["registros"]}
+    fora_de_conta = {2018, 2022, 2024, 2026, 10, 20, 5, 83}
     for nome, saida in (("registro", reg["valor"] + " " + reg["limite"]), ("painel", cartao), ("docs/fontes.md", fontes)):
-        s = saida.lower()
-        assert "direção menos de 5" not in s and "direção: menos de 5" not in s, nome
-        assert not re.search(r"natos:? 1\d\b|\b1\d natos", s), nome         # natos sozinhos entregariam a direção
-        assert not completa_eletivos.search(s), nome
-        assert f"{natos}" in saida and "pelo menos uma correspondência" in saida, nome
+        numeros = {int(x) for x in re.findall(r"\d+", re.sub(r"\d{1,2}/\d{1,2}(/\d{4})?", " ", saida))}
+        assert numeros <= publicados | fora_de_conta, (nome, sorted(numeros - publicados - fora_de_conta))
+        assert not re.search(r"dire[cç][aã]o:? menos de 5", saida.lower()), nome
+        assert f"{linhas['direcao_e_natos']}" in saida and "pelo menos uma correspondência" in saida, nome
     assert "localizados" not in reg["valor"] and "pode servir a mais de um" in reg["limite"] and "pode servir a mais de um" in cartao
 
 

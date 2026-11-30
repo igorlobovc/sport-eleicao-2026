@@ -137,6 +137,43 @@ def mascarar(o):
     return o
 
 
+def recuperaveis(celulas: dict, universos: dict, contido: dict | None = None, teto: int = 20000) -> list:
+    """Supressão complementar: que contagens de 1 a 4 saem por subtração do que se publica. Devolve os recortes, sem o tamanho.
+    celulas: {(universo, alvo): n}; o alvo "*" é o total do universo. universos: {universo: átomos disjuntos que o compõem}.
+    contido: {alvo: alvo que o contém}, por exemplo só eletivos dentro da relação completa; "*" contém todos.
+    Cada célula é um conjunto de pontos (átomo, camada do alvo). A família é fechada por diferença de conjuntos aninhados
+    até não surgir conjunto novo: cobre total menos parcela, universo menos subuniverso e a diferença entre as duas diferenças.
+    Acusa também número incoerente com a estrutura declarada (parcela maior que o total, duas contas para o mesmo recorte)."""
+    contido = contido or {}
+    achados = set()
+    for fundo in sorted({a for _, a in celulas if a != "*"}) or [None]:        # sem alvo algum, confere só os totais
+        cadeia = [fundo] if fundo else []
+        while cadeia and cadeia[-1] in contido: cadeia.append(contido[cadeia[-1]])
+        cadeia.reverse()                                        # do alvo mais largo ao mais estreito
+        nivel = {"*": 0, **{a: i + 1 for i, a in enumerate(cadeia)}}
+        fam = {}
+        for (u, a), n in celulas.items():
+            if a not in nivel: continue
+            pontos = frozenset((x, k) for x in universos[u] for k in range(nivel[a], len(cadeia) + 1))
+            assert fam.setdefault(pontos, n) == n, f"duas contagens para o mesmo recorte: {u}, {a}"
+        fila = list(fam)
+        while fila:
+            x = fila.pop()
+            for y in list(fam):
+                for maior, menor in ((x, y), (y, x)):
+                    if not menor < maior: continue
+                    resto, n = maior - menor, fam[maior] - fam[menor]
+                    assert n >= 0, f"parcela maior que o total em {cadeia}"
+                    assert fam.get(resto, n) == n, f"duas contas dão valores diferentes para o mesmo recorte em {cadeia}"
+                    if resto not in fam: fam[resto] = n; fila.append(resto)
+            assert len(fam) <= teto, "recortes demais para enumerar"
+        for pontos, n in fam.items():
+            if 0 < n < 5:
+                camadas = sorted({k for _, k in pontos})
+                achados.add((" > ".join(cadeia) or "*", tuple(sorted({x for x, _ in pontos})), tuple(camadas)))
+    return sorted(achados)
+
+
 def gravar(nome: str, out, mascara: bool = True) -> None:
     """Grava dados/<nome>. Com SPORT_SO_CONFERIR=1 (é como os testes rodam) não grava nada:
     confere se o que seria gravado é o que já está no arquivo e acusa dados/ desatualizado."""

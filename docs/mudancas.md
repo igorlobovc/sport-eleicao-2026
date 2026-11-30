@@ -304,3 +304,15 @@ Crítica e resposta em `revisoes/2026-11-29_codex_revisao_quatro_commits.md`. Qu
 - A comparação da folga com as frentes virou: "cada frente envolve mais registros do que isso; nenhuma é contagem de votos".
 - "Vota sem pagar" virou "pode votar sem pagar"; o cartão dos 93 Remidos perdeu "a categoria não admite sócio novo".
 - O dossiê publicado em 29/11, 19h15, ainda traz as frases antigas até a próxima publicação.
+
+## 2026-11-30 · A83: supressão conjunta dos recortes e conferência de toda subtração
+
+Crítica e resposta em `revisoes/2026-11-30_codex_revisao_v8.md`. Nenhum número novo.
+
+- **O que ainda saía:** a relação completa e o Conselho sem direção e natos eram comparados com as mesmas fontes. A diferença entre os dois recortes dava os nomes de direção e natos com correspondência e, por subtração, os sem correspondência: contagens de 1 a 4 nas cinco fontes. A faixa Isentos, contra as listas de 2018 e a lista oficial, deixava complemento de 1 a 4. A conferência nova achou mais duas famílias, fora do parecer: os nomes sem faixa no caderno contra as chapas de 2026 (relação completa menos as três faixas) e, no Conselho, a relação completa de cada chapa menos só eletivos.
+- **O que sai agora:** relação completa (202 nomes) contra as cinco fontes inteiras: 157, 158, 102, 37 e 46, com as exatas. Conselho sem direção e natos (183) e os seus dois blocos, só contra os cargos eletivos das chapas de 2026: 19 e 27. Faixa no caderno, só contra as listas de 2018 e a lista oficial; a faixa Isentos sai sem essas duas células, listadas em `suprimido`.
+- **O que saiu do registro, do painel, de `docs/fontes.md`, do CSV e do JSON:** o Conselho contra 2018, caderno, oficial e relações completas das chapas; os dois blocos contra as mesmas fontes; a faixa contra o caderno e as chapas.
+- **Conferência:** `carregar.recuperaveis` toma todas as células publicadas e fecha a família por diferença de recortes aninhados, nos dois eixos (recorte e alvo), até não surgir recorte novo. `src/chapa20_2022.py` confere a estrutura declarada contra a fonte e não grava se houver contagem de 1 a 4 recuperável. `test_a83_sem_complemento` roda a mesma conferência sobre o arquivo versionado, sem fontes, e exige que todo número do registro, do cartão do painel e da linha de `docs/fontes.md` seja célula conferida. `test_recuperaveis_acusa_subtracao` prova o detector com números inventados. `test_chapa20_2022` devolve as comparações antigas e exige que o gerador se recuse a gravar. São 40 testes.
+- **Exceção declarada:** 203 linhas e 202 nomes. A diferença é a repetição de um nome no documento de 2022, que é público; não foi tratada como contagem de pessoas. Se deve sair, decide o Igor.
+- **Limite da conferência:** cobre o que se monta por diferença de recortes aninhados dentro de `dados/chapa20_2022.json` e dos textos da A83. Não cruza a A83 com outras afirmações nem certifica anonimização.
+- Cabeçalho do painel: 30/11, 8h30. Nada foi publicado: o painel no ar segue com a A83 na forma de 29/11.
