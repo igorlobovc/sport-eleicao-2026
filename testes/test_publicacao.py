@@ -148,3 +148,12 @@ def test_a83_sem_complemento():
         assert not completa_eletivos.search(s), nome
         assert f"{natos}" in saida and "pelo menos uma correspondência" in saida, nome
     assert "localizados" not in reg["valor"] and "pode servir a mais de um" in reg["limite"] and "pode servir a mais de um" in cartao
+
+
+def test_roteiro_cita_todos_os_geradores():
+    """AGENTS.md, seção 7: todo script de src/ que grava em dados/ está na ordem de execução, antes do exportador, que só lê."""
+    agents = (RAIZ / "AGENTS.md").read_text(encoding="utf-8")
+    ordem = re.findall(r"`src/(\w+)\.py`", next(l for l in agents.splitlines() if l.startswith("- Com os arquivos de `fontes/MANIFESTO.csv`")))
+    geradores = {p.stem for p in (RAIZ / "src").glob("*.py") if re.search(r"\bgravar\(", p.read_text(encoding="utf-8")) and p.stem != "carregar"}
+    assert geradores <= set(ordem), sorted(geradores - set(ordem))
+    assert ordem[-1] == "exportar_csv" and len(ordem) == len(set(ordem))
