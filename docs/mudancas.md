@@ -340,3 +340,23 @@ Decisão do Igor em 30/11, sobre a exceção que a resposta ao Codex tinha deixa
 - `test_chapa20_2022` lê o total de linhas da fonte na hora do teste e exige que ele não apareça em nenhuma saída da A83; o número não está escrito em teste algum. `test_a83_sem_complemento` recusa, nos textos da A83, qualquer número que não seja célula conferida. Continuam 40 testes.
 - O total também foi retirado, com nota entre colchetes, das entradas antigas deste arquivo e de três arquivos de `revisoes/`, um deles com texto do Codex, e da descrição da leitura de 2022 em `fontes/MANIFESTO.csv`.
 - Histórico: o total segue nos commits de `aba03bd` a `ad04160`, nos bundles v6 a v10, nos patches e painéis gravados em Downloads até a v10 e no painel publicado. Reescrever o histórico e trocar o que está publicado continuam decisão do Igor.
+
+## 2026-11-30 · dossiê: as duas pontas da conferência fechadas (`f121703`)
+
+Entrada acrescentada depois, pelo Claude Code: o commit `f121703`, da sessão do claude.ai, saiu sem registro aqui. Nenhum número novo.
+
+- `fecho`: "os 207 aptos por exceção" virou "os 207 que passariam a aptos pela Portaria 002 (estimativa do parecer)", com o aviso de que 1.737 e 207 estão sob tarja no parecer.
+- `numeros`: "nenhuma é contagem de votos" virou "nenhuma é contagem de votos de 2026"; a frente 5 conta votos em separado de 2025.
+- `anuladas`: a conclusão passou a estar à vista: "se as anuladas forem só desse período, o efeito já está na frente 2".
+- `isentos`: a frase do art. 10 ao lado dos 153 fica como está; a redação é decisão do Igor.
+- Crítica, resposta e conferência em `revisoes/2026-11-29_claude-code_revisao-do-dossie.md`. Conferido em `f121703`: 40 testes, painel sem problemas, PDF de 20 slides sem estouro.
+
+## 2026-11-30 · publicação de 30/11, 9h05
+
+Feita pela sessão do claude.ai, a partir da branch `painel/publicacao-30-11` (`82e9f47`, sobre `f121703`). Registro em `docs/publicacao.md`.
+
+- Publicados: dossiê, PDF no Drive e painel, no artefato e no site com senha.
+- O painel publicado é o de `82e9f47`: aba Tese pelas cinco frentes, A83 só em nomes e sem os recortes do Conselho contra as fontes inteiras, linha "Dossiê em PDF (30/11)" apontando para o PDF novo, cabeçalho 30/11, 9h05.
+- Com isso deixa de valer, para o painel e o dossiê no ar, o que as entradas acima diziam: "o painel publicado traz a forma de 29/11" e "o dossiê publicado ainda traz as frases antigas". Este registro vem de `docs/publicacao.md`; o Claude Code não conferiu o artefato nem o site.
+- Seguem com as formas antigas da A83 o histórico do Git, os bundles v6 a v13, os patches e os painéis gravados em Downloads até a v10.
+- Ficaram sem atualizar na publicação: planilha da fonte da verdade, documento do projeto e índice do Drive.
