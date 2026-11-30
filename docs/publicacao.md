@@ -41,6 +41,7 @@ python3 dossie/montar_pdf.py                # gera o PDF e dossie/saida/contato.
 | 29/11/2026, 11h25 | `54b29e5` | Painel, dossiê (15 slides alterados) e PDF de 29/11 no Drive | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
 | 29/11/2026, 16h25 | `3595361` | Painel no artefato e no site com senha (painel inteiro, por decisão do Igor) | Dossiê, PDF, GitHub, planilha da fonte da verdade, documento do projeto e índice do Drive |
 | 29/11/2026, 19h15 | branch `dossie/tese-por-gravidade` | Dossiê de 20 slides (sumário, tese por gravidade, faturas anuladas, cadastro de Isentos), PDF no Drive e painel com a linha do PDF nova, no artefato e no site | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
+| 30/11/2026, 9h05 | branch `dossie/duas-pontas` (`f121703` e o commit do registro) | Dossiê corrigido pelas revisões do Claude Code e do Codex, PDF no Drive, painel com a aba Tese pelas cinco frentes e a A83 só em nomes, no artefato e no site com senha | GitHub (sem push), planilha da fonte da verdade, documento do projeto e índice do Drive |
 
 ## O que os testes cobrem e o que não cobrem
 
