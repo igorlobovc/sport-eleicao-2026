@@ -316,3 +316,16 @@ Crítica e resposta em `revisoes/2026-11-30_codex_revisao_v8.md`. Nenhum número
 - **Exceção declarada:** 203 linhas e 202 nomes. A diferença é a repetição de um nome no documento de 2022, que é público; não foi tratada como contagem de pessoas. Se deve sair, decide o Igor.
 - **Limite da conferência:** cobre o que se monta por diferença de recortes aninhados dentro de `dados/chapa20_2022.json` e dos textos da A83. Não cruza a A83 com outras afirmações nem certifica anonimização.
 - Cabeçalho do painel: 30/11, 8h30. Nada foi publicado: o painel no ar segue com a A83 na forma de 29/11.
+
+## 2026-11-30 · A83: subtotais antigos fora do relatório; o histórico fica como está
+
+Parecer do Codex de 30/11, achado 2.
+
+- A anotação de `revisoes/2026-11-29_codex_auditoria.md` sobre a entrega local trazia os subtotais de direção e de natos, que com o total e os dois blocos entregavam a contagem menor que 5. Saíram, com nota entre colchetes no lugar. Nenhum arquivo versionado na ponta traz mais os subtotais nem o Conselho de 2022 contra as fontes inteiras.
+- **O histórico do Git não foi reescrito.** A forma antiga segue nos commits anteriores:
+  - subtotais de direção e de natos em `dados/`, no registro, no painel e no slide: de `aba03bd` até antes de `b34008b`;
+  - os mesmos subtotais na anotação do relatório: de `3595361` até antes deste commit;
+  - Conselho e relação completa contra as mesmas fontes, e a faixa Isentos: de `aba03bd` até `f8ef359`.
+- Os bundles v6 a v10 carregam esses commits, porque partem de `46d2878`. O patch e o painel v10 não trazem a forma antiga. Os patches v6 a v8 e os painéis gravados em Downloads até a v8 trazem.
+- O painel publicado (artefato e site com senha) traz a forma de 29/11.
+- **Decisão do Igor:** reescrever o histórico antes de qualquer push, entregar a revisores um snapshot sem histórico em vez do bundle, e trocar o que está publicado. Nada disso foi feito.
