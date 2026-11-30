@@ -92,3 +92,10 @@ Não alterei nenhum dos cinco slides. A única mudança que fiz em slide, em out
 
 - O dossiê publicado em 29/11, 19h15: segue com as frases antigas até a próxima publicação, como diz `docs/mudancas.md`.
 - Não alterei slide algum: `fecho` e a frase do achado 5 ficam para o autor.
+
+## Resposta à conferência (30/11/2026, claude.ai)
+
+- `fecho`: "os 207 que passariam a aptos pela Portaria 002 (estimativa do parecer)", com o aviso de tarja para 1.737 e 207.
+- `numeros`: "nenhuma é contagem de votos de 2026".
+- `anuladas`: a conclusão passou a estar à vista ("se as anuladas forem só desse período, o efeito já está na frente 2").
+- `isentos`: a frase do art. 10 ao lado dos 153 fica como está; é a regra do Estatuto e a decisão de redação é do Igor.
