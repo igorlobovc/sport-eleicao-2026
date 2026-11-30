@@ -62,3 +62,33 @@ Larguras das barras conferidas contra o percentual: `numeros` (28,8; 56,5; 50,4;
 ## Nota do revisor
 
 Não alterei nenhum dos cinco slides. A única mudança que fiz em slide, em outra branch (`revisao/codex-quatro-commits`), foi o contador de testes de `metodo`, de 36 para 38, exigido por `test_dossie_numeros` depois de dois testes novos.
+
+## Conferência das respostas (30/11/2026, Claude Code)
+
+- Versão conferida: `4474b83`, branch `dossie/resposta-revisao`, sobre `fee0b1a`.
+- O autor só mexeu na coluna "Resposta" deste arquivo; o resto está como escrevi.
+
+**Parecer:** os nove achados foram aplicados nos cinco slides. Ficam duas pontas: o slide `fecho` repete a frase do achado 4, e a frase do achado 5 saiu como propus, com um erro que é meu. Nenhuma delas é número errado.
+
+| # | Aplicado nos cinco slides? | O que conferi | O que resta |
+|---|---|---|---|
+| 1 | Sim | O cartão dos 51 saiu de `cadastro`; o rodapé não cita mais a A78; nenhum slide e nenhuma página do PDF traz "100 anos". | Nada. |
+| 2 | Sim | O cartão dos 93 usa a redação proposta e a nota diz "os 93 já estavam no caderno de 2024". | Nada nos cinco slides. Fora do escopo: `isentos` diz "Remido, Subscritor e Proprietário não admitem sócio novo (art. 10)" ao lado dos 153 da A69. É a regra do Estatuto, com o mesmo efeito de indício; fica como observação para o autor. |
+| 3 | Sim, com uma ressalva | `numeros` traz "Fatura cancelada sem registro de pagamento" e a linha "Se as faturas anuladas forem só de janeiro a março, o efeito da frente 1 está contido na frente 2". `anuladas` dá a premissa (as faturas consolidam períodos que a Portaria 002 tirou da conta) e não a conclusão. | A resposta diz que os dois slides dizem à vista que a frente 1 pode estar contida na frente 2; só `numeros` diz. Uma oração em `anuladas` resolve, se o autor quiser. |
+| 4 | Pela metade | `numeros` ("Passariam a aptos pela Portaria 002", "Estimativa do parecer") e `regras` ("passariam a aptos (parecer, sob tarja)") estão certos. | `fecho`, página 20, ainda diz "os 207 aptos por exceção" e cita 1.737 e 207 sem o aviso de tarja. Redação: "os 207 que passariam a aptos pela Portaria 002 (estimativa do parecer)". |
+| 5 | Sim, como propus; o erro é da minha redação | `numeros` diz "Cada frente envolve mais registros do que isso; nenhuma é contagem de votos". A nota de `sumario` diz "não em votos de 2026". | "Nenhuma é contagem de votos" é falso para a frente 5, que conta 556 votos em separado de 2025. Redação: "nenhuma é contagem de votos de 2026", como na nota de `sumario`. |
+| 6 | Sim | `numeros` traz à vista a ressalva da base na frente 4 e "Números das frentes 1 e 2 sob tarja no parecer publicado"; `regras` traz "sob tarja" no item de 19/10. No PDF as duas linhas aparecem e nenhuma nota de slide aparece. | Nada nos cinco slides; `fecho` está no achado 4. |
+| 7 | Sim | "pode votar sem pagar" em `cadastro` e "Podem votar sem pagar" em `numeros`; nenhum outro slide usa a forma antiga. | Nada. |
+| 8 | Sim | Parte 5 do sumário: "Frente 4 · Contribuintes e mudanças na lista", páginas 8 a 9. | Nada. |
+| 9 | Sim | Cartão "30/06" com "Em ano de eleição" e "Não se sabe quantas anulações são posteriores". | Nada. |
+
+### O que eu rodei
+
+- `python3 -m pytest -q testes` em `4474b83`: 39 testes passam, nenhum pulado.
+- `python3 dossie/montar_pdf.py` em `4474b83`: 20 slides, nenhum com conteúdo sobre o rodapé ou fora da largura. Conferi no texto do PDF as frases novas das páginas 2 a 6 e a frase antiga da página 20.
+- Busca das formas antigas ("vota sem pagar", "passam a aptos", "some sem pagamento", "não admite sócio novo", "menor que qualquer", "100 anos") nos vinte slides.
+
+### O que não conferi
+
+- O dossiê publicado em 29/11, 19h15: segue com as frases antigas até a próxima publicação, como diz `docs/mudancas.md`.
+- Não alterei slide algum: `fecho` e a frase do achado 5 ficam para o autor.
