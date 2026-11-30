@@ -25,4 +25,4 @@ Nos comparativos de listas explicitamente rotulados como preliminares, "2026" é
 
 Método em `docs/metodo.md`; premissas em `docs/premissas.md`.
 
-- `chapa20_2022_comparacao.csv`: presença nominal automática da referência de 2022, distinguindo relação completa e Conselho sem direção/natos, e chapas completas/eletivas; A83.
+- `chapa20_2022_comparacao.csv`: nomes da referência de 2022 com pelo menos uma correspondência automática em cada alvo (um mesmo nome do alvo pode servir a mais de um), na relação completa e no Conselho sem direção e natos; só eletivos apenas para o Conselho; A83.

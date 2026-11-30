@@ -60,9 +60,10 @@ def tabelas() -> dict[str, list[list]]:
                                 ["lista de 2025: nomes presentes na base", v["cobertura_da_base"]["de_2025"], v["cobertura_da_base"]["lista_2025"]],
                                 ["listagem de 2026: nomes presentes na base", v["cobertura_da_base"]["de_2026"], v["cobertura_da_base"]["listagem_2026"]]]
     novo = json.loads((c.RAIZ / "dados" / "chapa20_2022.json").read_text(encoding="utf-8"))
-    t["chapa20_2022_comparacao"] = [["universo", "nomes_referencia", "alvo", "localizados", "unidade"]]
-    for universo, n, presentes in (("relacao_completa", novo["nomes_distintos"], novo["presentes"]), ("conselho_sem_direcao_e_natos", novo["conselho_sem_direcao_e_natos"]["nomes"], novo["conselho_sem_direcao_e_natos"]["presentes"])):
-        t["chapa20_2022_comparacao"] += [[universo, n, alvo, achados, "nomes normalizados; exatos/aproximados"] for alvo, achados in presentes.items()]
+    # A unidade é o nome de 2022 com pelo menos uma correspondência no alvo; o mesmo nome do alvo pode servir a mais de um.
+    t["chapa20_2022_comparacao"] = [["universo", "nomes_de_2022", "alvo", "com_pelo_menos_uma_correspondencia", "unidade"]]
+    for universo in ("relacao_completa", "conselho_sem_direcao_e_natos"):
+        t["chapa20_2022_comparacao"] += [[universo, novo[universo]["nomes"], alvo, n, novo["unidade"] + "; exata ou aproximada"] for alvo, n in novo[universo]["com_correspondencia"].items()]
     return t
 
 

@@ -1,75 +1,26 @@
 {
  "fonte": "Relação final Chapa 20 Sport do Futuro de 2022; cópia arquivada, cinco páginas; leitura OCR automática sem conferência página a página",
+ "unidade": "nomes de 2022 com pelo menos uma correspondência no alvo",
  "registros": 203,
  "nomes_distintos": 202,
  "por_secao_em_linhas": {
-  "direcao": "menos de 5",
-  "nato": 18,
+  "direcao_e_natos": 20,
   "titular": 133,
   "bloco_final": 50
  },
- "presentes": {
-  "listas_2018": 157,
-  "caderno_2024": 158,
-  "lista_oficial_2026": 102,
-  "chapa10_2026_completa": 37,
-  "chapa10_2026_eletivos": 19,
-  "chapa20_2026_completa": 46,
-  "chapa20_2026_eletivos": 30
- },
- "por_secao_em_nomes": {
-  "bloco_final": {
-   "nomes": 50,
-   "presentes": {
-    "listas_2018": 36,
-    "caderno_2024": 37,
-    "lista_oficial_2026": 28,
-    "chapa10_2026_completa": 5,
-    "chapa10_2026_eletivos": 5,
-    "chapa20_2026_completa": 8,
-    "chapa20_2026_eletivos": 8
-   }
-  },
-  "direcao": {
-   "nomes": "menos de 5",
-   "presentes": {
-    "listas_2018": "menos de 5",
-    "caderno_2024": "menos de 5",
-    "lista_oficial_2026": "menos de 5",
-    "chapa10_2026_completa": "menos de 5",
-    "chapa10_2026_eletivos": 0,
-    "chapa20_2026_completa": "menos de 5",
-    "chapa20_2026_eletivos": "menos de 5"
-   }
-  },
-  "nato": {
-   "nomes": 18,
-   "presentes": {
-    "listas_2018": 18,
-    "caderno_2024": 17,
-    "lista_oficial_2026": 15,
-    "chapa10_2026_completa": 15,
-    "chapa10_2026_eletivos": 0,
-    "chapa20_2026_completa": 15,
-    "chapa20_2026_eletivos": "menos de 5"
-   }
-  },
-  "titular": {
-   "nomes": 133,
-   "presentes": {
-    "listas_2018": 103,
-    "caderno_2024": 103,
-    "lista_oficial_2026": 58,
-    "chapa10_2026_completa": 17,
-    "chapa10_2026_eletivos": 14,
-    "chapa20_2026_completa": 22,
-    "chapa20_2026_eletivos": 19
-   }
+ "relacao_completa": {
+  "nomes": 202,
+  "com_correspondencia": {
+   "listas_2018": 157,
+   "caderno_2024": 158,
+   "lista_oficial_2026": 102,
+   "chapa10_2026_completa": 37,
+   "chapa20_2026_completa": 46
   }
  },
  "conselho_sem_direcao_e_natos": {
   "nomes": 183,
-  "presentes": {
+  "com_correspondencia": {
    "listas_2018": 139,
    "caderno_2024": 140,
    "lista_oficial_2026": 86,
@@ -79,80 +30,92 @@
    "chapa20_2026_eletivos": 27
   }
  },
+ "por_secao_em_nomes": {
+  "titular": {
+   "nomes": 133,
+   "com_correspondencia": {
+    "listas_2018": 103,
+    "caderno_2024": 103,
+    "lista_oficial_2026": 58,
+    "chapa10_2026_completa": 17,
+    "chapa10_2026_eletivos": 14,
+    "chapa20_2026_completa": 22,
+    "chapa20_2026_eletivos": 19
+   }
+  },
+  "bloco_final": {
+   "nomes": 50,
+   "com_correspondencia": {
+    "listas_2018": 36,
+    "caderno_2024": 37,
+    "lista_oficial_2026": 28,
+    "chapa10_2026_completa": 5,
+    "chapa10_2026_eletivos": 5,
+    "chapa20_2026_completa": 8,
+    "chapa20_2026_eletivos": 8
+   }
+  }
+ },
  "por_faixa_no_caderno_2024": {
   "C": {
    "nomes": 58,
-   "presentes": {
+   "com_correspondencia": {
     "listas_2018": 42,
     "caderno_2024": 58,
     "lista_oficial_2026": 25,
     "chapa10_2026_completa": 9,
-    "chapa10_2026_eletivos": "menos de 5",
-    "chapa20_2026_completa": 11,
-    "chapa20_2026_eletivos": 6
+    "chapa20_2026_completa": 11
    }
   },
   "I": {
    "nomes": 45,
-   "presentes": {
+   "com_correspondencia": {
     "listas_2018": 41,
     "caderno_2024": 45,
     "lista_oficial_2026": 42,
     "chapa10_2026_completa": 16,
-    "chapa10_2026_eletivos": 7,
-    "chapa20_2026_completa": 18,
-    "chapa20_2026_eletivos": 11
+    "chapa20_2026_completa": 18
    }
   },
   "P": {
    "nomes": 55,
-   "presentes": {
+   "com_correspondencia": {
     "listas_2018": 47,
     "caderno_2024": 55,
     "lista_oficial_2026": 26,
     "chapa10_2026_completa": 8,
-    "chapa10_2026_eletivos": 5,
-    "chapa20_2026_completa": 13,
-    "chapa20_2026_eletivos": 10
+    "chapa20_2026_completa": 13
    }
   }
  },
  "modo_da_correspondencia": {
   "listas_2018": {
    "exato": 124,
-   "grafia": 28,
-   "parcial": 5
+   "aproximado": 33
   },
   "caderno_2024": {
    "exato": 128,
-   "grafia": 21,
-   "parcial": 9
+   "aproximado": 30
   },
   "lista_oficial_2026": {
    "exato": 80,
-   "grafia": 17,
-   "parcial": 5
+   "aproximado": 22
   },
   "chapa10_2026_completa": {
    "exato": 32,
-   "grafia": "menos de 5",
-   "parcial": "menos de 5"
-  },
-  "chapa10_2026_eletivos": {
-   "exato": 16,
-   "grafia": "menos de 5",
-   "parcial": "menos de 5"
+   "aproximado": 5
   },
   "chapa20_2026_completa": {
    "exato": 38,
-   "parcial": "menos de 5",
-   "grafia": 7
-  },
-  "chapa20_2026_eletivos": {
-   "parcial": "menos de 5",
-   "exato": 24,
-   "grafia": 5
+   "aproximado": 8
   }
  },
- "limite": "203 são linhas e 202 são nomes normalizados, não pessoas identificadas. O bloco final tem 50 linhas e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. Cruzamento exato/grafia/parcial usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão."
+ "alvo_serve_a_mais_de_um_nome": {
+  "listas_2018": true,
+  "caderno_2024": false,
+  "lista_oficial_2026": true,
+  "chapa10_2026_completa": true,
+  "chapa20_2026_completa": true
+ },
+ "limite": "203 são linhas e 202 são nomes normalizados, não pessoas identificadas. Direção e natos somam 20 linhas e saem juntos. O bloco final tem 50 linhas e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. A unidade é o nome de 2022 com pelo menos uma correspondência no alvo: cada nome é consultado sozinho, e um mesmo nome do alvo pode servir a mais de um nome de 2022, de modo que a contagem não é de pares um a um nem de pessoas. Cruzamento exato ou aproximado (grafia ou parcial) usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão."
 }

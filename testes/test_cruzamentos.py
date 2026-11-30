@@ -323,7 +323,17 @@ def test_chapa20_2022():
     r = chapa20_2022.main()
     assert r["registros"] == 203 and r["nomes_distintos"] == 202
     s = r["por_secao_em_linhas"]
-    assert s["nato"] == 18 and s["titular"] == 133 and s["bloco_final"] == 50 and 0 < s["direcao"] < 5
-    assert sum(s.values()) == r["registros"]
-    assert all(0 <= n <= r["nomes_distintos"] for n in r["presentes"].values())
-    assert all(r["presentes"][f"chapa{k}_2026_eletivos"] <= r["presentes"][f"chapa{k}_2026_completa"] for k in ("10", "20"))
+    assert s == {"direcao_e_natos": 20, "titular": 133, "bloco_final": 50} and sum(s.values()) == r["registros"]
+    assert carregar.mascarar(r) == r                            # o gerador não produz contagem de 1 a 4: nada a mascarar, nada a recuperar
+    rc, cs = r["relacao_completa"], r["conselho_sem_direcao_e_natos"]
+    assert rc["nomes"] == 202 and cs["nomes"] == 183
+    assert rc["com_correspondencia"] == {"listas_2018": 157, "caderno_2024": 158, "lista_oficial_2026": 102, "chapa10_2026_completa": 37, "chapa20_2026_completa": 46}
+    assert cs["com_correspondencia"] == {"listas_2018": 139, "caderno_2024": 140, "lista_oficial_2026": 86, "chapa10_2026_completa": 22, "chapa10_2026_eletivos": 19, "chapa20_2026_completa": 30, "chapa20_2026_eletivos": 27}
+    assert [r["modo_da_correspondencia"][k]["exato"] for k in ("listas_2018", "caderno_2024", "lista_oficial_2026")] == [124, 128, 80]
+    assert all(cs["com_correspondencia"][f"chapa{k}_2026_eletivos"] <= cs["com_correspondencia"][f"chapa{k}_2026_completa"] for k in ("10", "20"))
+    # unidade: nome de 2022 com pelo menos uma correspondência; o mesmo nome do alvo serve a mais de um em quatro dos cinco alvos
+    assert r["unidade"].startswith("nomes de 2022 com pelo menos uma correspondência")
+    assert r["alvo_serve_a_mais_de_um_nome"] == {"listas_2018": True, "caderno_2024": False, "lista_oficial_2026": True, "chapa10_2026_completa": True, "chapa20_2026_completa": True}
+    # as linhas que o arquivo junta: a parcela pequena existe na fonte e não aparece em nenhuma chave nem sobra de nenhuma soma
+    tipos = [x["tipo"] for x in chapa20_2022.registros()]
+    assert 0 < tipos.count("direcao") < 5 and tipos.count("direcao") + tipos.count("nato") == s["direcao_e_natos"]
