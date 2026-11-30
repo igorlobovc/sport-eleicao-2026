@@ -276,3 +276,14 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 - `testes`, `prova` e `fecho` começam pelas anulações.
 - `test_dossie_numeros` passa a conferir a soma das faturas, a ordem das frentes e as páginas do sumário.
 - Feito na sessão do claude.ai sobre o commit `3595361`; falta a revisão do outro lado.
+
+## 2026-11-29 · resposta ao parecer do Codex sobre os quatro commits
+
+Crítica e resposta em `revisoes/2026-11-29_codex_revisao_quatro_commits.md`. Quatro achados, quatro aceitos. Nenhum número já publicado mudou de valor; saíram números da A83.
+
+- **A83, máscara:** a direção tinha menos de 5 linhas e saía por subtração do total, dos natos e dos dois blocos. Direção e natos passam a uma linha só (20). Pelo mesmo motivo, só eletivos fica apenas no recorte do Conselho (19/27; saem 19 e 30 da relação completa) e o modo da correspondência vira exato ou aproximado. `dados/chapa20_2022.json`, `dados/csv/chapa20_2022_comparacao.csv`, registro, painel e `docs/fontes.md`.
+- **A83, unidade:** "nomes de 2022 com pelo menos uma correspondência". Um mesmo nome do outro lado pode servir a mais de um; acontece em quatro dos cinco alvos.
+- **A81:** linha de "O que mudou", pedido 1 da aba Pedidos e pergunta da Tese alinhados ao tempo somado, ao início e fim de cada vínculo e à condição de adimplência de 24/09 omitida em 12/10. Pedido 1 de `docs/pedidos.md` com o mesmo título.
+- **AGENTS.md, seção 7:** entram `src/chapa20_2024.py`, `src/lealdade_2022.py` e `src/chapa20_2022.py` antes de `src/exportar_csv.py`.
+- Testes: `test_a83_sem_complemento` e `test_roteiro_cita_todos_os_geradores`. São 38; o contador mudou no painel, no slide `metodo` e em `docs/metodo.md`.
+- Não corrigido aqui: o histórico Git, os bundles v6 e v7 e o painel publicado às 16h25 e às 19h15 ainda trazem a A83 na forma antiga.
