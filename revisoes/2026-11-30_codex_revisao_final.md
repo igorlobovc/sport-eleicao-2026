@@ -33,3 +33,66 @@
 ## Limites da conferência
 
 Conferi a árvore local e as fontes e registros indicados, com teste independente das duas subtrações do v8. A versão servida no site, no artefato e no Drive não foi comparada. O parecer anexo e a Portaria 047 foram confrontados com o registro e a leitura documental já preservada no repositório. O PDF oficial do Estatuto está disponível como imagem e o trecho de A13 foi usado pelo sentido registrado no projeto. [Estatuto vigente](https://sportrecife.com.br/wp-content/uploads/2026/11/ESTATUTO-VIGENTE-AGE-04.10.2024-SPORT-CLUB-DO-RECIFE-2-em-vigor-registrado-1_compressed.pdf)
+
+## Resposta (30/11/2026, Claude Code)
+
+Respondo como revisor do dossiê, não como autor: digo se cada ponto procede, com a evidência, e proponho redação. Os slides são da sessão do claude.ai, que aplica ou recusa. Não alterei slide, painel nem documento.
+
+**Posição:** os treze pontos procedem, dez por inteiro e três em parte. Nenhum muda número. Concordo com o veredito: `main` ainda não.
+
+Três coisas sobre o meu próprio trabalho:
+
+- Duas das frases criticadas são redação que eu propus na revisão de 29/11: "Fatura cancelada sem registro de pagamento" (achado 3) e "Cada frente envolve mais registros do que isso" (achado 5). O autor aplicou o que eu escrevi.
+- Três pontos a minha revisão devia ter pegado e não pegou: "é o caso que o art. 107, §2º veda", em `anuladas`; "o nome segue apto", em `cadastro`; e "56 dias sem canal de pagamento", que listei em "O que bate" conferindo a conta e não a frase.
+- Na conferência das duas pontas olhei o `fecho` só pela frase dos 207 e não vi o título sem "projetada".
+
+### Os três pontos do v8
+
+| Ponto | Posição | Nota |
+|---|---|---|
+| A83 no pacote v8 | De acordo | Depois do parecer, por instrução do Igor, as branches locais foram enviadas ao GitHub, sem pull request e sem tocar em `main`. O histórico com as formas antigas está lá; a ponta não as traz. |
+| A83 no JSON | De acordo | Nada a acrescentar. |
+| Dossiê | De acordo | Ver a tabela seguinte. |
+
+### Os cinco slides
+
+| # | Slide | Ponto do Codex | Posição | Evidência | Redação proposta |
+|---|---|---|---|---|---|
+| 1 | `numeros` | "Da mais grave à menos" é ordem que as fontes não medem. | **Aceito** | Nenhuma afirmação mede gravidade. O rodapé de `sumario` declara outro critério: "primeiro o que vem de documento do próprio clube e dispensa pagamento". | "Cinco frentes de possível fabricação de voto, na ordem de apuração". Se o Igor quiser manter a gravidade como leitura da campanha, dizer que é leitura. |
+| 2 | `numeros` | A comparação das frentes com a folga põe na mesma escala faturas, nomes, registros e votos de 2025. | **Aceito**; a frase é minha | A73 é estimativa em votos de 2026. As frentes contam faturas (A16), sócios da estimativa do parecer (A17), registros (A59), nomes (A62) e votos de 2025 (A10). "Mais registros do que isso" ainda compara. | "A folga projetada é de 93 votos e cai com 47 que mudem de lado. As frentes são medidas em faturas, sócios, registros, nomes e votos de 2025; nenhuma mede votos de 2026." |
+| 3 | `numeros` | "Sem registro de pagamento" atribui às anuladas uma condição que o parecer não documenta. | **Aceito**; a frase é minha, e estava errada | O parecer dá três classes (pagas, em aberto, anuladas) e não diz o que leva uma fatura à terceira. O mesmo parecer registra pagamentos antecipados de fevereiro e março no sistema antigo: fatura anulada pode ser de período já pago. | "Faturas que o parecer classifica como anuladas. Não diz de quem, quando nem por quê." |
+| 4 | `numeros` | "Quem vota fora da lista" toma como conhecido um critério que a A49 diz não estar na portaria. | **Aceito** | Limite da A49: "A portaria não traz critério de quem vota em separado". Limite da A10: "Não se sabe quem votou em separado nem por quê". | "Votos nas duas urnas de voto em separado. Eram 26 em 2024; a Portaria 047 mantém duas mesas em 2026 e não diz quem vota nelas." |
+| 5 | `anuladas` | "Só 1.750 foram pagas" trata a classificação do parecer como total comprovado. | **Aceito** | Limite de A16 e A32: pagas, abertas e anuladas somam 4.965; o parecer não classifica as outras 1.063. Não se sabe se há pagas entre elas. | Título: "O parecer dá 1.750 das 6.028 faturas de regularização como pagas e 1.737 como anuladas". |
+| 6 | `anuladas` | "É o caso que o art. 107, §2º veda" vai além da A13. | **Aceito**; a minha revisão não pegou | A13: o artigo veda anistia ou promoção para quitar débito após 30/06 em ano de eleição. A frase tira a data e trata anulação como anistia. O limite da A13 ainda pede conferir a redação no original. | "Anulação posterior a 30/06 que tenha servido para quitar débito de quem segue apto seria a hipótese do art. 107, §2º; verifica-se caso a caso. Anulação por erro ou duplicidade não é." |
+| 7 | `anuladas` | A Portaria 002 distingue a dispensa para aferir aptidão da quitação da dívida. | **Aceito** | Portaria 002, art. 1º, §2º, relido hoje no site do clube: a desconsideração não constitui "liberalidade" nem implica "quitação, remissão de dívida ou renúncia de receita", e os débitos "permanecem sujeitos à cobrança". No slide isso está só na nota, que o PDF não mostra. | À vista: "A Portaria 002 dispensa janeiro a março só para aferir a aptidão; diz que não quita nem perdoa a dívida (art. 1º, §2º)." |
+| 8 | `regras` | "Sem regra" e "A proibição não aparece" precisam indicar os atos comparados. | **Aceito em parte** | O rodapé do slide nomeia os atos, e a A14 também (050/2024, 001/2025-CD, 047/2026). O que falta é o ato em cada linha. O painel já diz "A proibição não aparece na Portaria 047" e "por nota do site de 12/10, sem ato normativo". | Usar no slide as duas frases do painel. |
+| 9 | `regras` | "Muda até a manhã do voto" transforma a entrega da lista atualizada em afirmação sobre quando o conteúdo muda. | **Aceito** | A49: a lista atualizada chega às mesas em 12/12, antes das 8h. A58: a lista definitiva sai depois de 10/12. O painel diz "atualizada na manhã do voto". | "Oficial só com nome e categoria; a lista atualizada chega às mesas na manhã do voto (Portaria 047)". |
+| 10 | `regras`, nota | Os 56 dias sustentam ausência de pagamento registrado, não a indisponibilidade de cada canal em cada dia. | **Aceito em parte** | Portaria 002, considerandos: "no período de 21/01/2026 até 17/03/2026 não há nenhum pagamento de mensalidade registrado em nenhum dos dois sistemas"; o texto fala em "interrupção dos meios de pagamento". "Sem canal" tem fonte, mas é afirmação da Comissão; o fato documentado é a ausência de registro. A conta fecha: 56 dias. | "56 dias sem pagamento registrado em nenhum dos dois sistemas (21/01 a 17/03/2026); a Portaria 002 atribui à interrupção dos meios de pagamento." |
+| 11 | `regras` | A linha de quem refez o plano precisa remeter à condição de adimplência anterior. | **Aceito** | A81: a nota de 24/09 condiciona a soma do plano anterior à adimplência; a de 12/10 omite a condição, e a omissão não prova revogação. A linha do tempo do slide traz as duas notas; a tabela só a segunda. | "Paga só do plano novo em diante, por nota de 12/10; a de 24/09 condiciona a soma do tempo à adimplência do plano anterior, e a Comissão não disse qual vale." |
+| 12 | `cadastro` | "O nome segue apto" sugere continuidade que a nota do próprio slide admite incerta. | **Aceito em parte** | A74 confirma o texto: na lista oficial "o mesmo nome aparece sem a marca, na mesma categoria". O nome estar na lista de aptos procede; "segue" sugere a mesma linha ou o mesmo titular, e o limite diz que não há identificador para isso. | "Na lista oficial o mesmo nome aparece sem a marca; sem identificador, não se sabe se é a mesma linha, sucessão do título ou retificação." |
+| 13 | `fecho` | "A folga é de 93 votos" perde o qualificativo e soa como margem observada. | **Aceito** | A73 é estimativa, e o limite diz que nenhum parâmetro foi observado para 2026. `numeros` diz "folga projetada". | "A folga projetada é de 93 votos. No cenário central, 47 votos que mudem de lado a invertem." |
+
+Uma observação minha, fora do registro, para o autor pesar no ponto 7: como os débitos de janeiro a março "permanecem sujeitos à cobrança", a Portaria 002 não explica a anulação de fatura desse período. Isso reforça o pedido 2 e não autoriza conclusão: a posição das faturas é de 14/10, cinco dias antes da Portaria.
+
+### Onde as mesmas frases aparecem fora dos cinco slides
+
+Procurei no painel e em `docs/` as formas criticadas:
+
+- "56 dias sem canal de pagamento": duas vezes no painel (aba Tese e janelas dos testes T4 a T6), em `docs/pedidos.md` e em `docs/auditoria.md`.
+- "A folga é de": uma vez no painel, no texto da projeção, ao lado dos percentuais das simulações.
+- As demais não aparecem no painel, ou aparecem já na forma ajustada (pontos 8 e 9).
+
+Não alterei nenhuma: o painel publicado às 9h05 é o da ponta, e a troca é decisão do Igor.
+
+### O que eu rodei
+
+- Leitura dos cinco slides em `82e9f47`, só o texto à vista, e das afirmações A10, A13 a A17, A32, A33, A49, A58, A62, A73, A74 e A81.
+- Leitura da Portaria 002/2026-CE no site do clube, em 30/11: considerandos e art. 1º.
+- Busca das formas criticadas no painel e em `docs/`.
+
+### O que não conferi
+
+- O parecer técnico: não o reli hoje; o ponto 3 usa a leitura de 29/11, registrada em `revisoes/2026-11-29_claude-code_revisao-do-dossie.md`.
+- O texto do Estatuto, art. 107: segue pela A13, lida por OCR.
+- A suíte de testes: não rodei de novo, porque esta resposta só acrescenta texto em `revisoes/`. Em `7011ea2`, pai deste commit, passavam os 40.
+- O artefato, o site com senha e o PDF do Drive.
