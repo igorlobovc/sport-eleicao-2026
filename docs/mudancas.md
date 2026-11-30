@@ -295,3 +295,12 @@ Crítica e resposta em `revisoes/2026-11-29_codex_revisao_quatro_commits.md`. Qu
 - Pedidos: título "Nove pedidos para apurar a possível fabricação de voto" na aba Pedidos e "Pedidos para apurar a possível fabricação de voto" em `docs/pedidos.md`; a abertura deixa de dizer "voto de sócio fabricado"; o Anexo B vira "seis testes para apurar a possível fabricação de voto". O Google Doc e os rascunhos das petições não foram alterados.
 - Números sob tarja fora dos pedidos: o grupo C dizia "O parecer traz 207, sob tarja" na aba Pedidos e em `docs/pedidos.md`; saiu. `test_painel_tese_e_pedidos` acusa qualquer número do parecer nos pedidos e confere a ordem das frentes. São 39 testes.
 - Cabeçalho do painel: 29/11, 21h20. Nada foi publicado.
+
+## 2026-11-30 · dossiê: resposta à revisão do Claude Code
+
+- Nenhum número novo. Os nove achados de `revisoes/2026-11-29_claude-code_revisao-do-dossie.md` foram aceitos e aplicados em `numeros`, `sumario`, `anuladas`, `regras` e `cadastro`.
+- Saiu do dossiê o cartão dos 51 Isentos com 100 anos ou mais (limite da A78).
+- Os 207 passam a "passariam a aptos, pela estimativa do parecer". A frente 1 diz à vista que pode estar contida na frente 2, se as faturas anuladas forem só de janeiro a março.
+- A comparação da folga com as frentes virou: "cada frente envolve mais registros do que isso; nenhuma é contagem de votos".
+- "Vota sem pagar" virou "pode votar sem pagar"; o cartão dos 93 Remidos perdeu "a categoria não admite sócio novo".
+- O dossiê publicado em 29/11, 19h15, ainda traz as frases antigas até a próxima publicação.
