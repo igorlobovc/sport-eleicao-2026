@@ -338,5 +338,5 @@ Decisão do Igor em 30/11, sobre a exceção que a resposta ao Codex tinha deixa
 - Agora tudo sai em nomes: 202, dos quais direção e natos 19 (juntos), primeiro bloco de titulares 133 e bloco final 50. O total de linhas e as linhas por seção saíram de `dados/chapa20_2022.json`, do registro, do cartão e do quadro de mudanças do painel e de `docs/fontes.md`.
 - Nenhum número novo: o 19 é a diferença entre 202 e 183, que já saíam.
 - `test_chapa20_2022` lê o total de linhas da fonte na hora do teste e exige que ele não apareça em nenhuma saída da A83; o número não está escrito em teste algum. `test_a83_sem_complemento` recusa, nos textos da A83, qualquer número que não seja célula conferida. Continuam 40 testes.
-- O total também foi retirado, com nota entre colchetes, das entradas antigas deste arquivo e de três arquivos de `revisoes/`, um deles com texto do Codex.
+- O total também foi retirado, com nota entre colchetes, das entradas antigas deste arquivo e de três arquivos de `revisoes/`, um deles com texto do Codex, e da descrição da leitura de 2022 em `fontes/MANIFESTO.csv`.
 - Histórico: o total segue nos commits de `aba03bd` a `ad04160`, nos bundles v6 a v10, nos patches e painéis gravados em Downloads até a v10 e no painel publicado. Reescrever o histórico e trocar o que está publicado continuam decisão do Igor.

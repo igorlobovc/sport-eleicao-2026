@@ -353,7 +353,8 @@ def test_chapa20_2022(monkeypatch):
               "painel, cartão": painel[painel.index("Chapa 20 Sport do Futuro (A83)"):].split("</section>")[0],
               "painel, quadro de mudanças": next(l for l in painel.splitlines() if 'data-af="A83"' in l),
               "painel, registro embutido": re.search(r'\["A83".*?\]', painel).group(0),
-              "docs/fontes.md": fontes_md[fontes_md.index("Chapa 20 Sport do Futuro (A83)"):].split("\n## ")[0]}
+              "docs/fontes.md": fontes_md[fontes_md.index("Chapa 20 Sport do Futuro (A83)"):].split("\n## ")[0],
+              "fontes/MANIFESTO.csv": "\n".join(l for l in (raiz / "fontes" / "MANIFESTO.csv").read_text(encoding="utf-8").splitlines() if "2022" in l)}
     for nome, saida in saidas.items():
         assert not re.search(rf"(?<![\d.,/]){total_linhas}(?![\d.,/])", saida), nome
         assert not re.search(rf"natos\D{{0,25}}{linhas_dn}\b|\b{linhas_dn} (linhas|registros)", saida), nome
