@@ -157,3 +157,25 @@ def test_roteiro_cita_todos_os_geradores():
     geradores = {p.stem for p in (RAIZ / "src").glob("*.py") if re.search(r"\bgravar\(", p.read_text(encoding="utf-8")) and p.stem != "carregar"}
     assert geradores <= set(ordem), sorted(geradores - set(ordem))
     assert ordem[-1] == "exportar_csv" and len(ordem) == len(set(ordem))
+
+
+def test_painel_tese_e_pedidos():
+    """A aba Tese segue as cinco frentes do slide numeros, e nenhum número sob tarja do parecer (A16, A17, A32) entra nos pedidos."""
+    tese = PAINEL[PAINEL.index('id="p-sumario"'):]; tese = tese[:tese.index("</section>")]
+    assert [x.split(". ", 1)[0] for x in re.findall(r"<h2>(\d\. [^<]+)</h2>", tese)] == list("12345678")
+    frentes = re.findall(r'<p class="lab"[^>]*>([^<]+)</p>', slide("numeros"))
+    assert len(frentes) == 5
+    titulos = re.findall(r"<h2>\d\. ([^<]+)</h2>", tese)[:5]
+    chaves = ("anuladas", "Regra mudada", "Isentos", "Contribuintes sem contrato", "separado")      # mesma ordem nas duas peças
+    lab = ("anuladas", "Portaria 002", "Isentos", "Contribuintes sem contrato", "separado")
+    assert all(k in ti for k, ti in zip(chaves, titulos)) and all(k in f for k, f in zip(lab, frentes))
+    assert "apurar a possível fabricação de voto" in slide("pedidos") and "apurar a possível fabricação de voto" in slide("testes")
+    aba = PAINEL[PAINEL.index('id="p-pedidos"'):]; aba = aba[:aba.index("</section>")]
+    constantes = PAINEL[PAINEL.index("const P=[["):PAINEL.index("const LB=")]
+    doc = (RAIZ / "docs" / "pedidos.md").read_text(encoding="utf-8")
+    assert "Nove pedidos para apurar a possível fabricação de voto" in aba and doc.startswith("# Pedidos para apurar a possível fabricação de voto\n")
+    for nome, texto in (("aba Pedidos", aba), ("pedidos do painel", constantes), ("docs/pedidos.md", doc)):
+        assert "voto de sócio fabricado" not in texto, nome
+        for n in ("6.028", "1.750", "1.478", "1.737", "1.063", "4.965"):
+            assert n not in texto, (nome, n)
+        assert not re.search(r"(?<![\d.,/])(207|366)(?![\d.,/])", re.sub(r"<a [^>]*>|\]\([^)]*\)", "", texto)), nome      # fora de endereço de link

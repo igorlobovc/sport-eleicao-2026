@@ -287,3 +287,11 @@ Crítica e resposta em `revisoes/2026-11-29_codex_revisao_quatro_commits.md`. Qu
 - **AGENTS.md, seção 7:** entram `src/chapa20_2024.py`, `src/lealdade_2022.py` e `src/chapa20_2022.py` antes de `src/exportar_csv.py`.
 - Testes: `test_a83_sem_complemento` e `test_roteiro_cita_todos_os_geradores`. São 38; o contador mudou no painel, no slide `metodo` e em `docs/metodo.md`.
 - Não corrigido aqui: o histórico Git, os bundles v6 e v7 e o painel publicado às 16h25 e às 19h15 ainda trazem a A83 na forma antiga.
+
+## 2026-11-29 · revisão do dossiê por gravidade e aba Tese nas cinco frentes
+
+- Revisão do commit `7e7d0b8` em `revisoes/2026-11-29_claude-code_revisao-do-dossie.md`: todos os números de `sumario`, `numeros`, `anuladas`, `regras` e `cadastro` batem com o registro; nove achados de redação e montagem, em aberto para o autor. Nenhum slide foi alterado pela revisão.
+- Aba Tese do painel na ordem do slide `numeros`: 1 faturas de regularização anuladas, 2 regra mudada depois do prazo, 3 cadastro de Isentos, 4 Contribuintes sem contrato na base, 5 voto em separado; depois, quanto vale em votos, o que pesa contra e o que prova ou derruba. Os blocos mudaram de lugar; nenhum número novo. O cartão 1 reúne o que estava na tabela de regras e na lista do cartão de dados. A frase "A exceção da Portaria 002 torna aptos 207 sócios" passa a "207 dos 366 passariam a aptos, pela estimativa do parecer", como na A17.
+- Pedidos: título "Nove pedidos para apurar a possível fabricação de voto" na aba Pedidos e "Pedidos para apurar a possível fabricação de voto" em `docs/pedidos.md`; a abertura deixa de dizer "voto de sócio fabricado"; o Anexo B vira "seis testes para apurar a possível fabricação de voto". O Google Doc e os rascunhos das petições não foram alterados.
+- Números sob tarja fora dos pedidos: o grupo C dizia "O parecer traz 207, sob tarja" na aba Pedidos e em `docs/pedidos.md`; saiu. `test_painel_tese_e_pedidos` acusa qualquer número do parecer nos pedidos e confere a ordem das frentes. São 39 testes.
+- Cabeçalho do painel: 29/11, 21h20. Nada foi publicado.

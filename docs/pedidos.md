@@ -1,8 +1,8 @@
-# Pedidos para verificar a aptidão eleitoral
+# Pedidos para apurar a possível fabricação de voto
 
-Versão de 16/11/2026, 18h, com os números medidos atualizados em 28/11/2026 para a lista oficial (resposta à auditoria matemática). Mesma versão na aba Pedidos do painel; o [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit) e os rascunhos das petições ainda estão na versão de 16/11.
+Versão de 16/11/2026, 18h, com os números medidos atualizados em 28/11/2026 para a lista oficial (resposta à auditoria matemática). Título e abertura alterados em 29/11/2026. Mesma versão na aba Pedidos do painel; o [Google Doc](https://docs.google.com/document/d/1tyRCc7tUNcf32_1hLlDnjhslCdWBT3ALEbPF4PJn3Hc/edit) e os rascunhos das petições ainda estão na versão de 16/11.
 
-O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. Antes da eleição: identificar os grupos de risco, provar o volume e pôr cada grupo em urna própria. Quem quiser mobilizar esse voto terá de fazê-lo à vista, numa urna que se impugna inteira.
+O objetivo é apurar a possível fabricação de voto e, onde ela existir, torná-la visível e fácil de impugnar. Antes da eleição: identificar os grupos de risco, medir o volume e pôr cada grupo em urna própria. Quem quiser mobilizar esse voto terá de fazê-lo à vista, numa urna que se impugna inteira.
 
 ## Grupos de risco
 
@@ -10,7 +10,7 @@ O objetivo é tornar visível e fácil de impugnar o voto de sócio fabricado. A
 |---|---|---|---|
 | A | Sem 24 meses de casa | Menos de 24 meses de sócio somados até 12/12/2026 (a consulta de aptidão do clube fala em dois anos "corrido ou alternado") | Sem medida direta: a lista oficial não traz data de admissão. Na base de 29/11/2025, 473 dos 2.074 Contribuintes da lista oficial não têm contrato (A62); 464 deles estão entre os 848 fora do caderno de 2024 e da lista de 2025 (A64). Estar fora das duas listas não é indício por si, e a base pode não guardar quem entrou depois de 16/12/2023 (A71) |
 | B | Novos isentos | Título isento cadastrado ou transferido desde 19/12/2025 | 153 nomes isentos da lista oficial não têm título isento na base de 29/11/2025; 103 são Remidos (A69) |
-| C | Regularizados depois do prazo | Apto pela regra da Portaria 002/2026-CE | O parecer traz 207, sob tarja: uso interno, até a Comissão entregar o documento inteiro |
+| C | Regularizados depois do prazo | Apto pela regra da Portaria 002/2026-CE | Sem número a citar: o parecer saiu com a contagem sob tarja. O pedido 2 pede o documento inteiro |
 | D | Novembro pago por terceiro | Mensalidade de novembro quitada por CPF diferente do titular ou por CNPJ | Sem medida: nenhuma base mostra quem pagou |
 
 ## Cronologia
@@ -188,7 +188,7 @@ Requer resposta em 3 (três) dias úteis, por decisão colegiada e fundamentada,
 | 05/11 a 27/11/2026 | Da provisória à lista oficial |
 | 28/11 a 12/12/2026 | Da lista oficial ao voto |
 
-## Anexo B: seis testes da auditoria
+## Anexo B: seis testes para apurar a possível fabricação de voto
 
 | Teste | Sinal de alerta |
 |---|---|
