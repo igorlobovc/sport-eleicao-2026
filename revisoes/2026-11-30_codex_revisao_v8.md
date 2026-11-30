@@ -57,7 +57,7 @@ Três travas, para a correção não depender de quem edita:
 
 Dois limites:
 
-- **Exceção declarada.** O arquivo traz 203 linhas e 202 nomes. A diferença é a repetição de um nome no documento de 2022, que é público. Não tratei como contagem de pessoas; se deve sair, decide o Igor.
+- **Exceção declarada, depois retirada.** O arquivo trazia o total de linhas ao lado do total de nomes, com diferença menor que 5. Tratei como exceção e perguntei ao Igor, que decidiu suprimir em 30/11: o total de linhas saiu da A83 na branch `dados/a83-so-nomes`, e este parágrafo foi reescrito sem o número.
 - **Alcance.** A conferência cobre o que se monta por diferença de recortes aninhados dentro deste arquivo e dos textos da A83. Não cruza a A83 com outras afirmações e não certifica anonimização. `AGENTS.md` não foi alterado: a regra do complemento segue na conferência e nos testes, não no texto das regras.
 
 ### 2 · Relatório e histórico

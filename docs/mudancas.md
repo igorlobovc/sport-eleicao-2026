@@ -251,7 +251,7 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 ## 2026-11-29 · referência de 2022 (A83)
 
 - Fonte de cinco páginas baixada do arquivo público e registrada no manifesto, junto do CSV nominal OCR reservado. Não havia texto extraível; leitura local automática reconciliada entre motores, sem conferência nominal página a página.
-- A83 e `dados/chapa20_2022.json`: 203 registros, 202 nomes; comparação com 2018, caderno, oficial e relações de 2026, com unidades e modos de casamento. O cabeçalho repetido do bloco final foi mantido como limite, sem normalização silenciosa para suplentes.
+- A83 e `dados/chapa20_2022.json`: 202 nomes [total de linhas retirado em 30/11/2026 por Claude Code, por decisão do Igor: a diferença para os nomes é menor que 5]; comparação com 2018, caderno, oficial e relações de 2026, com unidades e modos de casamento. O cabeçalho repetido do bloco final foi mantido como limite, sem normalização silenciosa para suplentes.
 - CSV agregado, quadro do painel e slide novo mostram os recortes completo e sem direção/natos. Planilhas de correção manual ficam em fontes/, com células de correção vazias; não foram incluídas no Git.
 
 - Validação integrada: 36 testes passaram, zero pulados; PDF com 18 slides, sem conteúdo sobre rodapé ou fora da largura. A verificação do painel ficou retida em fonte externa e será repetida em modo offline explícito na etapa de entrega local.
@@ -281,7 +281,7 @@ Crítica e resposta em `revisoes/2026-11-29_codex_auditoria.md`. O veredito do C
 
 Crítica e resposta em `revisoes/2026-11-29_codex_revisao_quatro_commits.md`. Quatro achados, quatro aceitos. Nenhum número já publicado mudou de valor; saíram números da A83.
 
-- **A83, máscara:** a direção tinha menos de 5 linhas e saía por subtração do total, dos natos e dos dois blocos. Direção e natos passam a uma linha só (20). Pelo mesmo motivo, só eletivos fica apenas no recorte do Conselho (19/27; saem 19 e 30 da relação completa) e o modo da correspondência vira exato ou aproximado. `dados/chapa20_2022.json`, `dados/csv/chapa20_2022_comparacao.csv`, registro, painel e `docs/fontes.md`.
+- **A83, máscara:** a direção tinha menos de 5 linhas e saía por subtração do total, dos natos e dos dois blocos. Direção e natos passam a uma linha só. Pelo mesmo motivo, só eletivos fica apenas no recorte do Conselho (19/27; saem 19 e 30 da relação completa) e o modo da correspondência vira exato ou aproximado. `dados/chapa20_2022.json`, `dados/csv/chapa20_2022_comparacao.csv`, registro, painel e `docs/fontes.md`.
 - **A83, unidade:** "nomes de 2022 com pelo menos uma correspondência". Um mesmo nome do outro lado pode servir a mais de um; acontece em quatro dos cinco alvos.
 - **A81:** linha de "O que mudou", pedido 1 da aba Pedidos e pergunta da Tese alinhados ao tempo somado, ao início e fim de cada vínculo e à condição de adimplência de 24/09 omitida em 12/10. Pedido 1 de `docs/pedidos.md` com o mesmo título.
 - **AGENTS.md, seção 7:** entram `src/chapa20_2024.py`, `src/lealdade_2022.py` e `src/chapa20_2022.py` antes de `src/exportar_csv.py`.
@@ -313,7 +313,7 @@ Crítica e resposta em `revisoes/2026-11-30_codex_revisao_v8.md`. Nenhum número
 - **O que sai agora:** relação completa (202 nomes) contra as cinco fontes inteiras: 157, 158, 102, 37 e 46, com as exatas. Conselho sem direção e natos (183) e os seus dois blocos, só contra os cargos eletivos das chapas de 2026: 19 e 27. Faixa no caderno, só contra as listas de 2018 e a lista oficial; a faixa Isentos sai sem essas duas células, listadas em `suprimido`.
 - **O que saiu do registro, do painel, de `docs/fontes.md`, do CSV e do JSON:** o Conselho contra 2018, caderno, oficial e relações completas das chapas; os dois blocos contra as mesmas fontes; a faixa contra o caderno e as chapas.
 - **Conferência:** `carregar.recuperaveis` toma todas as células publicadas e fecha a família por diferença de recortes aninhados, nos dois eixos (recorte e alvo), até não surgir recorte novo. `src/chapa20_2022.py` confere a estrutura declarada contra a fonte e não grava se houver contagem de 1 a 4 recuperável. `test_a83_sem_complemento` roda a mesma conferência sobre o arquivo versionado, sem fontes, e exige que todo número do registro, do cartão do painel e da linha de `docs/fontes.md` seja célula conferida. `test_recuperaveis_acusa_subtracao` prova o detector com números inventados. `test_chapa20_2022` devolve as comparações antigas e exige que o gerador se recuse a gravar. São 40 testes.
-- **Exceção declarada:** 203 linhas e 202 nomes. A diferença é a repetição de um nome no documento de 2022, que é público; não foi tratada como contagem de pessoas. Se deve sair, decide o Igor.
+- **Exceção declarada, depois retirada:** o arquivo trazia o total de linhas ao lado do total de nomes, com diferença menor que 5. O Igor decidiu suprimir em 30/11; ver "A83: só nomes".
 - **Limite da conferência:** cobre o que se monta por diferença de recortes aninhados dentro de `dados/chapa20_2022.json` e dos textos da A83. Não cruza a A83 com outras afirmações nem certifica anonimização.
 - Cabeçalho do painel: 30/11, 8h30. Nada foi publicado: o painel no ar segue com a A83 na forma de 29/11.
 
