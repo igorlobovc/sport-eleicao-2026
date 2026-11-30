@@ -45,10 +45,10 @@ Um Google Doc por pedido, já no formato de petição, aberto a quem tiver o lin
 
 Dados para identificar e contar cada grupo. Protocolar agora, uma petição por pedido, com resposta pedida em 3 dias úteis.
 
-### Pedido 1. Lista oficial em planilha, com admissão, início do plano e regra de aptidão
+### Pedido 1. Lista oficial em planilha, com admissão, início e fim de cada vínculo e regra de aptidão
 
 - Grupos: A, C
-- Lógica: A listagem provisória só traz nome e categoria. Com data de admissão, início do plano e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 473 Contribuintes da lista oficial sem contrato na base de 29/11/2025 e os 42 nomes de Isento que perderam uma linha entre 04/11 e 27/11 (A62, A72).
+- Lógica: A lista oficial só traz nome e categoria. O tempo de sócio é somado, corrido ou alternado, e a nota de 24/09 condiciona a soma do plano anterior à adimplência desse período, condição que a nota de 12/10 omite (A81). Com data de admissão, início e fim de cada vínculo, adimplência do plano anterior e regra de aptidão, cada sócio cai ou não nos grupos A e C. É o que confere os 473 Contribuintes da lista oficial sem contrato na base de 29/11/2025 e os 42 nomes de Isento que perderam uma linha entre 04/11 e 27/11 (A62, A72).
 - Fundamento: Estatuto, arts. 107 e 110; [Portaria 047/2026](https://sportrecife.com.br/wp-content/uploads/2026/10/Portaria-no-047.2026-PREXEC-calendario-e-normas-regulamentares-Eleicao-trienio-2027-2029-assinada-publicacao.pdf), que exige sócio desde 12/12/2024; [caderno de 2024](https://sportrecife.com.br/wp-content/uploads/2024/12/Lista-Geral-Bienio-25-26.pdf), entregue com esses campos; [Decisão 001/2024](https://drive.google.com/file/d/1J-ESFm0jdaKko08rA-g80BRphkaaq8Ms/view) da Comissão.
 - Objeto: Lista de sócios aptos em planilha, com a regra de aptidão de cada sócio.
 - Requer:
