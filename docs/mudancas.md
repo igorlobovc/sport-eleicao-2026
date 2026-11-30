@@ -329,3 +329,14 @@ Parecer do Codex de 30/11, achado 2.
 - Os bundles v6 a v10 carregam esses commits, porque partem de `46d2878`. O patch e o painel v10 não trazem a forma antiga. Os patches v6 a v8 e os painéis gravados em Downloads até a v8 trazem.
 - O painel publicado (artefato e site com senha) traz a forma de 29/11.
 - **Decisão do Igor:** reescrever o histórico antes de qualquer push, entregar a revisores um snapshot sem histórico em vez do bundle, e trocar o que está publicado. Nada disso foi feito.
+
+## 2026-11-30 · A83: só nomes; o total de linhas não sai
+
+Decisão do Igor em 30/11, sobre a exceção que a resposta ao Codex tinha deixado declarada.
+
+- A A83 trazia o total de linhas do documento de 2022 ao lado do total de nomes. Há nome repetido, e a diferença é menor que 5: a contagem saía por subtração.
+- Agora tudo sai em nomes: 202, dos quais direção e natos 19 (juntos), primeiro bloco de titulares 133 e bloco final 50. O total de linhas e as linhas por seção saíram de `dados/chapa20_2022.json`, do registro, do cartão e do quadro de mudanças do painel e de `docs/fontes.md`.
+- Nenhum número novo: o 19 é a diferença entre 202 e 183, que já saíam.
+- `test_chapa20_2022` lê o total de linhas da fonte na hora do teste e exige que ele não apareça em nenhuma saída da A83; o número não está escrito em teste algum. `test_a83_sem_complemento` recusa, nos textos da A83, qualquer número que não seja célula conferida. Continuam 40 testes.
+- O total também foi retirado, com nota entre colchetes, das entradas antigas deste arquivo e de três arquivos de `revisoes/`, um deles com texto do Codex.
+- Histórico: o total segue nos commits de `aba03bd` a `ad04160`, nos bundles v6 a v10, nos patches e painéis gravados em Downloads até a v10 e no painel publicado. Reescrever o histórico e trocar o que está publicado continuam decisão do Igor.

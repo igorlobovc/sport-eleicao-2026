@@ -1,13 +1,7 @@
 {
  "fonte": "Relação final Chapa 20 Sport do Futuro de 2022; cópia arquivada, cinco páginas; leitura OCR automática sem conferência página a página",
  "unidade": "nomes de 2022 com pelo menos uma correspondência no alvo",
- "registros": 203,
  "nomes_distintos": 202,
- "por_secao_em_linhas": {
-  "direcao_e_natos": 20,
-  "titular": 133,
-  "bloco_final": 50
- },
  "relacao_completa": {
   "nomes": 202,
   "com_correspondencia": {
@@ -26,6 +20,10 @@
   }
  },
  "por_secao_em_nomes": {
+  "direcao_e_natos": {
+   "nomes": 19,
+   "com_correspondencia": {}
+  },
   "titular": {
    "nomes": 133,
    "com_correspondencia": {
@@ -102,5 +100,5 @@
    "motivo": "a contagem ou o seu complemento é menor que 5"
   }
  ],
- "limite": "203 são linhas e 202 são nomes normalizados, não pessoas identificadas. Direção e natos somam 20 linhas e saem juntos. O bloco final tem 50 linhas e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. A unidade é o nome de 2022 com pelo menos uma correspondência no alvo: cada nome é consultado sozinho, e um mesmo nome do alvo pode servir a mais de um nome de 2022, de modo que a contagem não é de pares um a um nem de pessoas. Cruzamento exato ou aproximado (grafia ou parcial) usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão. Supressão complementar: a relação completa é comparada com as cinco fontes inteiras; o Conselho sem direção e natos e os seus dois blocos, só com os cargos eletivos das chapas de 2026; a faixa no caderno de 2024, só com as listas de 2018 e a lista oficial. Comparar o Conselho com as mesmas fontes da relação completa, ou a faixa com as chapas, entregaria por subtração contagens de 1 a 4. Pela mesma razão não sai a célula listada em \"suprimido\". A faixa é a do nome correspondente no caderno de 2024; quem não tem correspondência no caderno fica sem faixa."
+ "limite": "202 são nomes normalizados, não pessoas identificadas. O total de linhas do documento não é publicado: há nome repetido, e a diferença para os nomes é menor que 5. Direção e natos saem juntos. O bloco final tem 50 nomes e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. A unidade é o nome de 2022 com pelo menos uma correspondência no alvo: cada nome é consultado sozinho, e um mesmo nome do alvo pode servir a mais de um nome de 2022, de modo que a contagem não é de pares um a um nem de pessoas. Cruzamento exato ou aproximado (grafia ou parcial) usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão. Supressão complementar: a relação completa é comparada com as cinco fontes inteiras; o Conselho sem direção e natos e os seus dois blocos, só com os cargos eletivos das chapas de 2026; a faixa no caderno de 2024, só com as listas de 2018 e a lista oficial. Comparar o Conselho com as mesmas fontes da relação completa, ou a faixa com as chapas, entregaria por subtração contagens de 1 a 4. Pela mesma razão não sai a célula listada em \"suprimido\". A faixa é a do nome correspondente no caderno de 2024; quem não tem correspondência no caderno fica sem faixa."
 }

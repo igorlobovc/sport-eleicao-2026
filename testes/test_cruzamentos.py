@@ -1,5 +1,5 @@
 """Recalcula das fontes os números do registro de afirmações. Precisa de fontes/ preenchida (ver fontes/MANIFESTO.csv)."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 import pytest
 RAIZ = Path(__file__).resolve().parents[1]
@@ -321,9 +321,9 @@ def test_chapa20_2022(monkeypatch):
     import carregar, chapa20_2022
     if not (carregar.FONTES / "chapa20_2022_final.csv").exists(): pytest.skip("fonte fora do repositório")
     r = chapa20_2022.main()                                     # confere UNIVERSOS contra a fonte e só devolve se nada for recuperável
-    assert r["registros"] == 203 and r["nomes_distintos"] == 202
-    s = r["por_secao_em_linhas"]
-    assert s == {"direcao_e_natos": 20, "titular": 133, "bloco_final": 50} and sum(s.values()) == r["registros"]
+    assert r["nomes_distintos"] == 202 and "registros" not in r and "por_secao_em_linhas" not in r
+    s = {k: v["nomes"] for k, v in r["por_secao_em_nomes"].items()}
+    assert s == {"direcao_e_natos": 19, "titular": 133, "bloco_final": 50} and sum(s.values()) == r["nomes_distintos"]
     assert carregar.mascarar(r) == r and chapa20_2022.recuperaveis(r) == []
     rc, cs = r["relacao_completa"], r["conselho_sem_direcao_e_natos"]
     assert rc["nomes"] == 202 and cs["nomes"] == 183
@@ -331,7 +331,7 @@ def test_chapa20_2022(monkeypatch):
     # o Conselho e os seus blocos só contra os cargos eletivos; a faixa só contra 2018 e a oficial, e a faixa Isentos não sai
     assert cs["com_correspondencia"] == {"chapa10_2026_eletivos": 19, "chapa20_2026_eletivos": 27}
     assert {k: v["com_correspondencia"] for k, v in r["por_secao_em_nomes"].items()} == \
-        {"titular": {"chapa10_2026_eletivos": 14, "chapa20_2026_eletivos": 19}, "bloco_final": {"chapa10_2026_eletivos": 5, "chapa20_2026_eletivos": 8}}
+        {"direcao_e_natos": {}, "titular": {"chapa10_2026_eletivos": 14, "chapa20_2026_eletivos": 19}, "bloco_final": {"chapa10_2026_eletivos": 5, "chapa20_2026_eletivos": 8}}
     assert {k: (v["nomes"], v["com_correspondencia"]) for k, v in r["por_faixa_no_caderno_2024"].items()} == \
         {"C": (58, {"listas_2018": 42, "lista_oficial_2026": 25}), "I": (45, {}), "P": (55, {"listas_2018": 47, "lista_oficial_2026": 26})}
     assert [(x["recorte"], x["alvo"]) for x in r["suprimido"]] == [("faixa_I", "listas_2018"), ("faixa_I", "lista_oficial_2026")]
@@ -339,9 +339,24 @@ def test_chapa20_2022(monkeypatch):
     # unidade: nome de 2022 com pelo menos uma correspondência; o mesmo nome do alvo serve a mais de um em quatro dos cinco alvos
     assert r["unidade"].startswith("nomes de 2022 com pelo menos uma correspondência")
     assert r["alvo_serve_a_mais_de_um_nome"] == {"listas_2018": True, "caderno_2024": False, "lista_oficial_2026": True, "chapa10_2026_completa": True, "chapa20_2026_completa": True}
-    # as linhas que o arquivo junta: a parcela pequena existe na fonte e não aparece em nenhuma chave nem sobra de nenhuma soma
+    # o que existe na fonte e não sai: a direção sozinha, e o total de linhas, que difere dos nomes por menos de 5.
+    # Os números vêm da fonte na hora do teste; nenhum deles está escrito aqui nem em arquivo versionado da A83.
     tipos = [x["tipo"] for x in chapa20_2022.registros()]
-    assert 0 < tipos.count("direcao") < 5 and tipos.count("direcao") + tipos.count("nato") == s["direcao_e_natos"]
+    assert 0 < tipos.count("direcao") < 5 and 0 < len(tipos) - r["nomes_distintos"] < 5
+    total_linhas, linhas_dn = len(tipos), tipos.count("direcao") + tipos.count("nato")
+    raiz = carregar.RAIZ
+    painel = (raiz / "painel" / "index.html").read_text(encoding="utf-8")
+    fontes_md = (raiz / "docs" / "fontes.md").read_text(encoding="utf-8")
+    saidas = {"dados/chapa20_2022.json": (raiz / "dados" / "chapa20_2022.json").read_text(encoding="utf-8"),
+              "dados/csv": (raiz / "dados" / "csv" / "chapa20_2022_comparacao.csv").read_text(encoding="utf-8"),
+              "registro": next(l for l in (raiz / "afirmacoes" / "afirmacoes.csv").read_text(encoding="utf-8").splitlines() if l.startswith("A83,")),
+              "painel, cartão": painel[painel.index("Chapa 20 Sport do Futuro (A83)"):].split("</section>")[0],
+              "painel, quadro de mudanças": next(l for l in painel.splitlines() if 'data-af="A83"' in l),
+              "painel, registro embutido": re.search(r'\["A83".*?\]', painel).group(0),
+              "docs/fontes.md": fontes_md[fontes_md.index("Chapa 20 Sport do Futuro (A83)"):].split("\n## ")[0]}
+    for nome, saida in saidas.items():
+        assert not re.search(rf"(?<![\d.,/]){total_linhas}(?![\d.,/])", saida), nome
+        assert not re.search(rf"natos\D{{0,25}}{linhas_dn}\b|\b{linhas_dn} (linhas|registros)", saida), nome
     # controle com a fonte: com as comparações da v8 de volta, o gerador acha a contagem pequena e se recusa a gravar
     for recortes in (("conselho_sem_direcao_e_natos",), ("faixa_C", "faixa_I", "faixa_P")):
         with monkeypatch.context() as mp:

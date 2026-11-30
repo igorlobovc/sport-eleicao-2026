@@ -13,7 +13,9 @@ def registros():
         return [dict(nome=c.norm(r['nome']),tok=c.tokens(r['nome']),tipo=r['secao']) for r in csv.DictReader(file)]
 
 
-# Direção e natos saem numa linha só: a direção tem menos de 5 linhas, e publicar natos e total a entregaria por subtração.
+# Direção e natos saem juntos: a direção tem menos de 5 linhas, e publicar natos e total a entregaria por subtração.
+# Tudo sai em nomes. O total de linhas do documento não sai: há nome repetido, e a diferença para os nomes é menor que 5
+# (decisão do Igor de 30/11/2026).
 SECAO={'direcao':'direcao_e_natos','nato':'direcao_e_natos'}
 UNIDADE='nomes de 2022 com pelo menos uma correspondência no alvo'
 
@@ -27,11 +29,11 @@ UNIDADE='nomes de 2022 com pelo menos uma correspondência no alvo'
 COMPLETOS=('listas_2018','caderno_2024','lista_oficial_2026','chapa10_2026_completa','chapa20_2026_completa')
 SO_ELETIVOS=('chapa10_2026_eletivos','chapa20_2026_eletivos')
 NA_FAIXA=('listas_2018','lista_oficial_2026')
-ALVOS={'relacao_completa':COMPLETOS,'conselho_sem_direcao_e_natos':SO_ELETIVOS,'titular':SO_ELETIVOS,'bloco_final':SO_ELETIVOS,'faixa_C':NA_FAIXA,'faixa_I':NA_FAIXA,'faixa_P':NA_FAIXA}
+ALVOS={'relacao_completa':COMPLETOS,'direcao_e_natos':(),'conselho_sem_direcao_e_natos':SO_ELETIVOS,'titular':SO_ELETIVOS,'bloco_final':SO_ELETIVOS,'faixa_C':NA_FAIXA,'faixa_I':NA_FAIXA,'faixa_P':NA_FAIXA}
 # Estrutura dos recortes, para a conferência de subtração: cada nome de 2022 está num só átomo (seção, faixa no caderno).
 SECOES=('direcao_e_natos','titular','bloco_final');FAIXAS=('C','I','P','sem_faixa')
 ATOMOS=[(s,f) for s in SECOES for f in FAIXAS]
-UNIVERSOS={'relacao_completa':set(ATOMOS),'conselho_sem_direcao_e_natos':{a for a in ATOMOS if a[0]!='direcao_e_natos'},
+UNIVERSOS={'relacao_completa':set(ATOMOS),'direcao_e_natos':{a for a in ATOMOS if a[0]=='direcao_e_natos'},'conselho_sem_direcao_e_natos':{a for a in ATOMOS if a[0]!='direcao_e_natos'},
            'titular':{a for a in ATOMOS if a[0]=='titular'},'bloco_final':{a for a in ATOMOS if a[0]=='bloco_final'},
            **{'faixa_'+f:{a for a in ATOMOS if a[1]==f} for f in 'CIP'}}
 MOTIVO='a contagem ou o seu complemento é menor que 5'
@@ -81,7 +83,8 @@ def main():
     por_secao={s:{r['nome'] for r in raw if r['secao']==s} for s in ('titular','bloco_final')}
     kmap={r['nome']:r['faixa'] for r in targets['caderno_2024']}
     faixa={n:kmap[matches['caderno_2024'][n][0]] if n in com['caderno_2024'] else 'sem_faixa' for n in unique}
-    nomes={'relacao_completa':set(unique),'conselho_sem_direcao_e_natos':por_secao['titular']|por_secao['bloco_final'],**por_secao,
+    conselho=por_secao['titular']|por_secao['bloco_final']
+    nomes={'relacao_completa':set(unique),'direcao_e_natos':set(unique)-conselho,'conselho_sem_direcao_e_natos':conselho,**por_secao,
            **{'faixa_'+f:{n for n in unique if faixa[n]==f} for f in sorted(set(faixa.values())-{'sem_faixa'})}}
     # A estrutura declarada em UNIVERSOS é a dos dados: cada recorte é a união dos seus átomos, e só eletivos cabe na relação completa.
     assert not por_secao['titular']&por_secao['bloco_final'] and set(nomes)==set(UNIVERSOS)
@@ -103,14 +106,14 @@ def main():
         usados=collections.Counter(name for name,mode in matches[k].values() if name)
         return any(v>1 for v in usados.values())
     out=dict(fonte='Relação final Chapa 20 Sport do Futuro de 2022; cópia arquivada, cinco páginas; leitura OCR automática sem conferência página a página',
-             unidade=UNIDADE,registros=len(raw),nomes_distintos=len(unique),por_secao_em_linhas=dict(collections.Counter(r['secao'] for r in raw)),
+             unidade=UNIDADE,nomes_distintos=len(unique),
              relacao_completa=count('relacao_completa'),conselho_sem_direcao_e_natos=count('conselho_sem_direcao_e_natos'),
-             por_secao_em_nomes={s:count(s) for s in ('titular','bloco_final')},
+             por_secao_em_nomes={s:count(s) for s in SECOES},
              por_faixa_no_caderno_2024={u[len('faixa_'):]:count(u) for u in sorted(nomes) if u.startswith('faixa_')},
              modo_da_correspondencia={k:modos(k) for k in COMPLETOS},
              alvo_serve_a_mais_de_um_nome={k:reutiliza(k) for k in COMPLETOS},
              suprimido=suprimido,
-             limite='203 são linhas e 202 são nomes normalizados, não pessoas identificadas. Direção e natos somam 20 linhas e saem juntos. O bloco final tem 50 linhas e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. A unidade é o nome de 2022 com pelo menos uma correspondência no alvo: cada nome é consultado sozinho, e um mesmo nome do alvo pode servir a mais de um nome de 2022, de modo que a contagem não é de pares um a um nem de pessoas. Cruzamento exato ou aproximado (grafia ou parcial) usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão. Supressão complementar: a relação completa é comparada com as cinco fontes inteiras; o Conselho sem direção e natos e os seus dois blocos, só com os cargos eletivos das chapas de 2026; a faixa no caderno de 2024, só com as listas de 2018 e a lista oficial. Comparar o Conselho com as mesmas fontes da relação completa, ou a faixa com as chapas, entregaria por subtração contagens de 1 a 4. Pela mesma razão não sai a célula listada em "suprimido". A faixa é a do nome correspondente no caderno de 2024; quem não tem correspondência no caderno fica sem faixa.')
+             limite='202 são nomes normalizados, não pessoas identificadas. O total de linhas do documento não é publicado: há nome repetido, e a diferença para os nomes é menor que 5. Direção e natos saem juntos. O bloco final tem 50 nomes e cabeçalho que repete Titulares; não foi silenciosamente convertido em suplentes. A unidade é o nome de 2022 com pelo menos uma correspondência no alvo: cada nome é consultado sozinho, e um mesmo nome do alvo pode servir a mais de um nome de 2022, de modo que a contagem não é de pares um a um nem de pessoas. Cruzamento exato ou aproximado (grafia ou parcial) usa o mesmo Casador das comparações de chapas. OCR e homônimos geram falsos negativos/positivos. Listas de 2018 têm origem não validada. Presença não demonstra continuidade, voto, pagamento ou concessão de título; ausência não demonstra inaptidão. Supressão complementar: a relação completa é comparada com as cinco fontes inteiras; o Conselho sem direção e natos e os seus dois blocos, só com os cargos eletivos das chapas de 2026; a faixa no caderno de 2024, só com as listas de 2018 e a lista oficial. Comparar o Conselho com as mesmas fontes da relação completa, ou a faixa com as chapas, entregaria por subtração contagens de 1 a 4. Pela mesma razão não sai a célula listada em "suprimido". A faixa é a do nome correspondente no caderno de 2024; quem não tem correspondência no caderno fica sem faixa.')
     falhas=recuperaveis(out)
     if falhas:raise RuntimeError(f'A83: contagem de 1 a 4 recuperável por subtração em {falhas}')
     c.gravar('chapa20_2022.json',out)

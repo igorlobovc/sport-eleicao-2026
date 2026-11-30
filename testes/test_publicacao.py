@@ -115,8 +115,8 @@ def test_a83_sem_complemento():
     """A83: nenhuma contagem de 1 a 4 sai de dados/, do CSV, do registro, do painel ou de docs/, nem escrita nem por subtração.
     Lê o que está versionado, que é o que o leitor tem. Não parte de somas escolhidas: toma todas as células do arquivo e fecha a
     família por diferença (carregar.recuperaveis), com a estrutura dos recortes declarada em src/chapa20_2022.py, que o gerador
-    confere contra a fonte. Exceção declarada: linhas e nomes são unidades diferentes (203 e 202), e a diferença é a repetição
-    de um nome num documento público, não uma contagem de pessoas."""
+    confere contra a fonte. Tudo sai em nomes: o total de linhas do documento não é publicado, porque a diferença para os nomes
+    é menor que 5 (test_chapa20_2022 confere contra a fonte que ele não aparece em saída nenhuma)."""
     import carregar, chapa20_2022 as g
     d = json.loads((RAIZ / "dados" / "chapa20_2022.json").read_text(encoding="utf-8"))
     texto = json.dumps(d, ensure_ascii=False)
@@ -126,7 +126,7 @@ def test_a83_sem_complemento():
     assert not any(0 < x < 5 for x in inteiros(d))
     # todo número do arquivo entra na conferência: bloco novo no arquivo acusa aqui antes de sair sem ser conferido
     tabelas = ("relacao_completa", "conselho_sem_direcao_e_natos", "por_secao_em_nomes", "por_faixa_no_caderno_2024")
-    assert set(d) == {"fonte", "unidade", "registros", "nomes_distintos", "por_secao_em_linhas", "modo_da_correspondencia",
+    assert set(d) == {"fonte", "unidade", "nomes_distintos", "modo_da_correspondencia",
                       "alvo_serve_a_mais_de_um_nome", "suprimido", "limite", *tabelas}
     cel = g.celulas(d)
     assert {u for u, _ in cel} <= set(g.UNIVERSOS) and set(g.ALVOS) == set(g.UNIVERSOS)
@@ -135,12 +135,10 @@ def test_a83_sem_complemento():
     # o que o gerador suprimiu não está no arquivo, e cada recorte só traz os alvos que o desenho permite
     assert all((s["recorte"], s["alvo"]) not in cel for s in d["suprimido"])
     assert all(a == "*" or a.split("#")[0] in g.ALVOS[u] for u, a in cel)
-    # as linhas, na sua unidade: as seções somam o total e nenhuma parcela sai por subtração
-    linhas = d["por_secao_em_linhas"]
-    assert set(linhas) == {"direcao_e_natos", "titular", "bloco_final"} and sum(linhas.values()) == d["registros"]
-    assert carregar.recuperaveis({("linhas", "*"): d["registros"], **{(s, "*"): n for s, n in linhas.items()}},
-                                 {"linhas": set(linhas), **{s: {s} for s in linhas}}) == []
-    assert d["nomes_distintos"] == cel[("relacao_completa", "*")]
+    # as três seções, em nomes, somam a relação completa; nenhuma contagem em linhas
+    secoes = {s: v["nomes"] for s, v in d["por_secao_em_nomes"].items()}
+    assert set(secoes) == {"direcao_e_natos", "titular", "bloco_final"} and sum(secoes.values()) == d["nomes_distintos"] == cel[("relacao_completa", "*")]
+    assert "registros" not in texto and "em_linhas" not in texto
     # as outras saídas: tabela em CSV, registro, cartão do painel e docs/fontes.md
     tabela = list(csv.DictReader((RAIZ / "dados" / "csv" / "chapa20_2022_comparacao.csv").open(encoding="utf-8", newline="")))
     assert {(r["universo"], r["alvo"]): int(r["com_pelo_menos_uma_correspondencia"]) for r in tabela} == \
@@ -150,15 +148,16 @@ def test_a83_sem_complemento():
     painel = (RAIZ / "painel" / "index.html").read_text(encoding="utf-8")
     cartao = painel[painel.index("Chapa 20 Sport do Futuro (A83)"):]; cartao = re.sub(r"<[^>]+>", " ", cartao[:cartao.index("</section>")])
     fontes = (RAIZ / "docs" / "fontes.md").read_text(encoding="utf-8")
-    fontes = next(l for l in fontes[fontes.index("Chapa 20 Sport do Futuro (A83)"):].splitlines() if l.startswith("- 203 registros"))
+    fontes = next(l for l in fontes[fontes.index("Chapa 20 Sport do Futuro (A83)"):].splitlines() if l.startswith(f"- {d['nomes_distintos']} nomes"))
     # nesses textos, todo número é uma célula conferida acima, ou é ano, data, número de chapa, o 5 do limite ou o 83 do código
-    publicados = set(cel.values()) | set(linhas.values()) | {d["registros"]}
+    publicados = set(cel.values())
     fora_de_conta = {2018, 2022, 2024, 2026, 10, 20, 5, 83}
     for nome, saida in (("registro", reg["valor"] + " " + reg["limite"]), ("painel", cartao), ("docs/fontes.md", fontes)):
         numeros = {int(x) for x in re.findall(r"\d+", re.sub(r"\d{1,2}/\d{1,2}(/\d{4})?", " ", saida))}
         assert numeros <= publicados | fora_de_conta, (nome, sorted(numeros - publicados - fora_de_conta))
         assert not re.search(r"dire[cç][aã]o:? menos de 5", saida.lower()), nome
-        assert f"{linhas['direcao_e_natos']}" in saida and "pelo menos uma correspondência" in saida, nome
+        assert re.search(rf"natos\D{{0,12}}{secoes['direcao_e_natos']}\b", saida) and "pelo menos uma correspondência" in saida, nome
+        assert "linhas do documento não é publicado" in saida, nome
     assert "localizados" not in reg["valor"] and "pode servir a mais de um" in reg["limite"] and "pode servir a mais de um" in cartao
 
 
